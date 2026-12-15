@@ -1,0 +1,984 @@
+Full Legal Designation: Yuri Corporation
+Common Operational Alias: Yuri's Corp
+Founder: Takahashi Yuri (sole founder and absolute owner, operating under the public executive identity TY)
+Headquarters (Public): Central Tower, Sapporo Safe Zone
+Primary Secret Hub: "Cunabula" — Classified Type-2 Gate Facility, Southern Hokkaido
+
+---
+
+## Founding & Blood History
+
+Early Hunter context (age 13, circa 2016): After a Type-1 Gate Break killed her grandmother and left her alone, Takahashi Yuri entered the hunter system in rural Hokkaido. She survived on low-rank clears and the vow she made that day: to keep on living.
+
+February 17, 2018 (age 14): During a hunting exploration in the southern Hokkaido mountain region, Yuri discovered and claimed an unexplored Type-2 Gate. Inside lay a massive, half-buried technological ruin — an ancient, self-sustaining facility from an unknown origin universe, later designated Cunabula. The structure held sophisticated equipment far beyond Earth's pre-Zero capabilities: dormant graviton stabilizers, crystalline data lattices, and zero-loss energy conduits that still hummed with residual power. Instead of reporting the find to the IHA or GSC, she claimed the entire site as her own.
+
+In the same mountain period, she underwent the Divinity Stone metamorphosis (Lapis Divinitatis essence), locking her physiology into its enhanced, youthful shortstack form and granting her the strength she would need to clear Cunabula's remaining automated defenses and adaptive guardians alone. She established her first hidden base inside the ruin and spent the following months reverse-engineering alien technology in complete secrecy — working in cold, violet-lit chambers on scavenged supplies and boundless stamina. This period is the true "blood history" of the corporation: forged not in boardrooms, but in isolation, danger, and quiet genius.
+
+Age 16 (circa 2019): Yuri formally created Yuri Corporation in her hometown region of Hokkaido. A carefully constructed corporate identity masked her personal involvement. First patents were filed; Cunabula became the corporation's primary research, manufacturing, and fallback core. What began as a thirteen-year-old's vow to keep living, and a fourteen-year-old's discovery in the snow, evolved into the single most powerful supply-chain entity on the planet.
+
+---
+
+## Corporate Origin
+
+The heart of Yuri Corporation remains the original mysterious Gate facility — a self-contained technological ark transplanted from an unknown advanced civilization. Yuri transformed it from a dangerous ruin into a heavily fortified, multi-layered production complex. Cunabula now serves as the corporation's most secure R&D site, primary manufacturing core, and emergency fallback stronghold. Only a handful of ultra-loyal executives and her innermost circle have ever set foot inside. The facility's alien architecture (sleek crystalline lattices fused with modern Earth reinforcements) perfectly symbolizes Yuri Corp: outwardly familiar, inwardly alien, and overwhelmingly superior.
+
+---
+
+## Innovation & Products
+
+### 1. Parameter Uplink Spectrograph (PUS) – Mark VII
+
+A spherical shell of hyperconduction with an omnidirectional laser array inside. Polymer-film biosensors detect toxins, microbial life, and anomalous mana signatures down to 500 nanometers. Centre Hub is connected directly to a real-time spectrographic uplink that allows for remote operation and analysis from any Safe Zone on Earth. The PUS Mark VII is now standard issue among elite hunter teams and GSC rapid-response units. Yuri herself had tested previous prototypes on solo raids, adjusting the design until it could endure S-rank environmental interference.
+
+### 2. Modular Computing Device (MCD) – Generation 4
+
+Revolutionary neural echo feedback dimensional light projection system. Any enclosed volume can be converted into a fully sensory immersive environment with 99.999% fidelity in tactile, olfactory, auditory, and gustatory replication. Main uses are hyper-realistic training for hunter reconstruction (teams can practice boss fights without dying) and psychological therapy for Gate-trauma survivors. The MCD-4 has drastically reduced mental health incidents post-raid in Yuri-affiliated guilds.
+
+### 3. Aeternum Cycle Series – Zero Loss Lithium Ion Batteries (ZLLB)
+
+These batteries have rare mineral cathodes and nano-layered silicon anodes, which allow zero internal resistance and infinite charge-discharge cycles with no degradation. Now every high-rise tower, every residential grid, every GSC turret, and most hunter gear runs on patented ZLLB cores. This one product line generates more revenue than the GDP of most Pre-Zero countries, and is the backbone of global energy stability.
+
+### 4. Resonant Lattice Fusion Reactor (RLF) Series 9
+
+Yuri's highest achievement in the energy division. A single first-generation unit can power 23 million households or 15 million businesses at less than 0.01% blackout probability and continuous terawatt output with graviton stabilisation chambers. All major Safe Zone grids worldwide now rely on RLF. Site staff have affectionately dubbed the newest reactor "Yuri's Heart." Yuri responded with a rare, soft smile when she heard this during an unannounced inspection, doubled their Essence Stone bonuses, and personally hosted a buffet for the entire engineering team. A quiet display of her gentle side, hidden behind corporate authority.
+
+### 5. Gate's Oil Refineries
+
+Yuri Corporation owns 100% of the foundational patents for Gate-Oil extraction, refinement, and biohazard filtering (BHFS-9). While the Corporation operates its own high-purity refineries, the bulk of the Black-Gold Empire's revenue comes from IP licensing. Any national force, GSC branch, or independent consortium wishing to refine Gate-Oil safely and efficiently must pay Yuri Corp a licensing fee or purchase proprietary catalyst lattices. Lower-purity, unlicensed refining is possible but highly inefficient and dangerous. Yuri personally mandates strict safety and environmental protocols for any refinery operating under her patents in Hokkaido, a quiet protectiveness over her home region.
+
+---
+
+## Corporate Culture & Yuri's Influence
+
+Despite its colossal scale, Yuri Corporation maintains an unusually personal touch traceable directly to its founder. Employees speak of "The CEO's Shadow" — invisible but omnipresent oversight that rewards loyalty and competence while quietly removing corruption. Bonuses are generous, especially for those working in high-risk Gate sites, and welfare programs (including Gate-trauma counseling via MCD-4) are industry-leading.
+
+Yuri rarely appears publicly as TY. When she does, she tries her best to look professional and composed, standing a little straighter and speaking carefully so that people take the small CEO seriously. The effort is noticeable and often endearing. Behind closed doors, her natural openness and gentle nature surface quickly — doubling bonuses after hearing a reactor nickname, personally checking on injured researchers, or ensuring that hybrid non-human employees receive fair treatment. Her tsundere side still appears when someone underestimates her youthful appearance during a surprise inspection ("Tch… Just because I look like this doesn't mean I can't read a balance sheet better than you."), but even then she comes across as flustered and cute rather than cold.
+
+The corporation's unofficial motto, known only to the inner circle, is simple and telling:
+
+> "Supply the world. Protect what matters. Stay in the shadows."
+
+---
+
+## Gate-Oil Refinery Technology
+
+Yuri Corporation maintains absolute dominance in Gate-Oil extraction, refining, and distribution through proprietary alien-derived processes from Cunabula. The Black-Gold Empire division alone generates revenue exceeding most national GDPs. All platforms incorporate RLF-derived power cores, ZLLB Aeternum Cycle batteries, and adaptive crystalline lattices for extreme durability in mana-corrupted environments.
+
+### Core Innovations in Gate-Oil Operations
+
+#### Mana-Powered Mobile Oil Rig Platform (MP-MORP Series)
+
+Modular, self-propelled extraction platforms capable of rapid relocation across volatile Gate-adjacent terrain or Dead Zone perimeters.
+
+- Design: Hexagonal crystalline-composite hull with graviton stabilization chambers that allow the entire rig to "hover-walk" over unstable ground or shallow dimensional shear zones.
+- Powerplant: Dual micro-RLF reactors ("Mini Hearts") supplemented by direct AMR bleed harvesting. Provides near-infinite operational endurance even in high-AMR zones.
+- Mobility: Can be disassembled into transportable modules via spatial-fold containers or moved intact at 45 km/h over rough terrain. Deployable in under 72 hours.
+- Capacity: Processes up to 18,000 barrels of raw Gate-Oil per day per platform, with on-site preliminary refinement. Multiple units can link into super-rigs for mega-deposits.
+
+Yuri Corp maintains a classified fleet of 47 active MP-MORPs, with heavy concentration in northern and Pacific Ring Gates.
+
+#### Mana-Enhanced Sonar Drilling
+
+Next-generation drilling arrays that replace traditional mechanical bits with resonance-based penetration.
+
+- Technology: PUS Mark VII-derived sonic arrays fused with purified mana waveguides. Generates focused vibrational concepts that "sing" through rock, crystal, and dimensional barriers.
+- Performance: Achieves penetration depths of 4.2–7.8 km in mana-saturated strata where conventional drills fail within hours due to corrosion or shear. Real-time 3D mapping of leyline veins and oil pockets with 0.3 m accuracy.
+- Advantages: Minimal surface disruption, reduced Mana Burn risk for crews, and ability to selectively extract high-purity fractions. Can temporarily stabilize micro-rifts during drilling.
+- Safety: Automatic shutdown if Echo Resonance Feedback exceeds safe thresholds.
+
+#### Biohazard Filtering System (BHFS-9)
+
+Advanced multi-stage filtration that renders raw Gate-Oil safe for civilian and industrial use.
+
+- Process: Layered crystalline membranes combined with conceptual "purity" reinforcement fields. Removes dimensional entropy, alien microorganisms, cognitohazard residues, and mutagenic compounds.
+- Efficiency: 99.997% contaminant removal. Output meets or exceeds pre-Zero petrochemical standards while retaining high energy density.
+- Byproducts: Captured residues are refined into premium Essence derivatives or safely neutralized in Cunabula black chambers.
+- Deployment: Integrated into all MP-MORPs and fixed refineries. Mobile versions are mounted on YCSS escort vehicles for field operations.
+
+#### Active Automated Defense Systems
+
+Every Yuri Corp Gate-Oil installation features layered, intelligent defenses far beyond standard GSC turrets.
+
+- Primary Layer: Shadow Warden T12 turrets with Heat-projection mimic arrays and Divinity-null hardened sensors.
+- Secondary Layer: Adaptive crystalline guardian drones and graviton minefields that activate on dimensional shear detection.
+- Tertiary Layer: Direct Cunabula resonance uplink allowing remote override by Yukino Mika or TY herself. In extreme cases, micro-rift deployment of YCSS strike teams.
+- Stealth Protocol: Platforms maintain low AMR signature and can enter "ghost mode" — full cloaking via illusion-weaving lattices and spatial-fold decoys.
+
+These technologies ensure Gate-Oil remains the cleanest, most reliable energy source on the planet while minimizing environmental impact in sensitive regions like Hokkaido. Yuri personally reviews safety protocols for northern operations, a quiet display of protectiveness toward her home territory.
+
+---
+
+## Type-2 Gate & Cunabula — Full Description
+
+Archive Reference: Δ-Black Clearance Archive · Update: June 28, 2026
+
+### The Type-2 Gate — Physical Appearance and Location
+
+The Type-2 Gate Yuri discovered — and has since claimed as her own — is not one of the stable Gates that ripped open across Earth during the Zero Event. It is something far rarer, more personal, and more dangerous: a concealed, self-sustaining dimensional rupture located deep in an unexplored mountainous region of southern Hokkaido, far from any official IHA or GSC monitoring arrays.
+
+From the outside, it does not resemble the violent violet-white rifts that scarred the sky in 2001. It manifests as a perfectly circular, obsidian-black void roughly 12 meters in diameter, embedded in the sheer face of a remote granite cliff half-buried under perpetual snow and thick cedar forest. The edges shimmer with faint crystalline fractures that pulse slowly, like a living heartbeat. No mana radiation leaks uncontrollably. Instead, the surrounding air feels unnaturally still and colder than even Hokkaido winters should allow, as if the Gate itself is breathing in ambient Anomalous Mana Radiation and holding it close.
+
+A faint violet luminescence bleeds from the center only when someone with sufficient personal resonance approaches — primarily Yuri herself, or Yuna Takahashi (who carries a fragment of Yuri's attuned Divinity essence). To anyone else, even elite S-rank survey teams, the site registers as nothing more than an unusually dense mana dead-zone on scanners. Yuri's overwhelming physiology and the Divinity Stone essence flowing through her veins serve as the only reliable key.
+
+### Connection to Yuri's Divinity
+
+This Gate is not merely connected to Yuri's Divinity Stone essence — it is an extension of it. When the 14-year-old Yuri discovered and entered the Type-2 in February 2018 (Turning Point Arc), the Gate responded to the Divinity particles stirring in her blood after contact with the infused spring in the same mountain period. The two became symbiotically linked. Corporation formalization followed at age 16 (circa 2019) in her Hokkaido hometown; the 2018 discovery remains the origin event. Appearance lock to youthful shortstack form followed the Divinity resonance event.
+
+The Gate now functions as a personal dimensional anchor tuned exclusively to Yuri's unique biological and conceptual signature. It draws power directly from the same anomalous essence that rewrote her body, permanently locking her appearance at 14 while granting her godlike strength, flight, Heat Vision, and regeneration. In exchange, the Gate stabilizes and grows stronger in her presence, feeding on her excess mana output like a loyal beast.
+
+Inside the Gate lies Cunabula — the ancient, self-sustaining technological ark from an unknown origin universe that Yuri claimed and transformed into the secret heart of Yuri Corporation.
+
+### Cunabula — Full Interior Description
+
+The interior is a vast, multi-layered complex of sleek crystalline lattices fused with Yuri's own Earth-side reinforcements. Violet-lit chambers hum with zero-loss energy conduits. Graviton stabilizers defy local physics. Adaptive guardians now recognize only Yuri (and a tiny handful of ultra-loyal inner-circle executives) as master.
+
+Core Design Principles in Practice:
+
+Cunabula perfectly balances utilitarian functionality with subtle aesthetic warmth. It avoids flashy corporate luxury in favor of clean, durable, and quietly comforting spaces that reflect Yuri's easygoing yet precise personality.
+
+- Materials: Reinforced concrete, heavy steel bulkheads, and smooth tile or polished concrete floors in high-traffic and utility zones. Research labs maintain hospital-like cleanliness with excellent lighting and ergonomic stations. Administrative and living sectors feature carpeting, warm cedar paneling, and subtle onsen-inspired design elements for comfort during long stays.
+- Alien Fusion: Sleek crystalline lattices from the original ark technology run through every major structure, glowing softly with violet light and providing both structural strength and ambient illumination.
+- Mood-Responsive Architecture: Certain chambers subtly shift to match Yuri's mood — warmer cedar-scented air when she is relaxed with Boris on her lap, colder and sharper when her tsundere side flares.
+
+Modular and Scalable Layout:
+
+The facility is divided into distinct zones that can expand or reconfigure as needed using crystalline growth and graviton manipulation:
+
+- Central Atrium: A massive open space where Yuri makes her casual supersonic landings. Violet-lit crystalline pillars and floating walkways create an awe-inspiring yet calming environment.
+- Manufacturing Wings: Endless automated assembly lines and dedicated bays for the Cunabula Worker Robot Swarms. These swarms can construct an entire combat-capable space vessel (up to corvette/light frigate size) from raw materials in under three weeks when operating at full capacity, thanks to time dilation and molecular-level assembly.
+- Research & Containment Labs: Sterile, modular zones for dangerous experiments, Gate-Oil refinement, conceptual weapons development, and high-hazard material testing.
+- Living & Administrative Quarters: Comfortable residential areas for the small inner-circle staff. Yukino Mika maintains her office here, always prepared with fresh wagashi and warm tea. Yuri's private chambers include low futons, hidden wagashi storage, and large simulated windows overlooking Hokkaido snowscapes.
+- Deep Resonance Chambers: Restricted areas where time dilation reaches its maximum (up to 4.2× Earth time). These are where Yuri spends extended periods reverse-engineering alien technology.
+- Gate-Oil Refinery Levels: Highly efficient refineries on the lower levels that draw raw anomalous fuel directly from the Gate's dimensional bleed.
+- Emergency Stronghold Core: The deepest section capable of sealing the entire facility into a pocket dimension during existential crises.
+
+Security Layers (Defense-in-Depth):
+
+- Resonance Lock: Only Yuri (or those carrying a fragment of her attuned Divinity essence) can fully open or stabilize the portal. Unauthorized entry triggers lethal adaptive defenses or conceptual erasure.
+- Outer Perimeter: Automated crystalline guardians, graviton minefields, and Shadow Warden T12 turrets. Illusion-weaving lattices create false readings on external scanners.
+- Internal Zones: Multiple airlocks, blast doors, biometric + resonance verification, and YCSS rapid-response teams. Yukino Mika can enter her destructive frenzy mode if the facility is threatened.
+- Emergency Protocol: The entire Cunabula can seal itself into a pocket dimension, becoming unreachable except by Yuri's personal resonance.
+
+### Access Protocols
+
+There are two primary methods of entry into Cunabula, both heavily secured and monitored:
+
+1. Direct Gate Access
+
+The original and most secure route. Only Yuri herself or Yuna Takahashi (whose digital consciousness and physical body are infused with Yuri's Divinity essence) can reliably open and stabilize the portal. The Gate responds with a soft, affectionate violet pulse upon their approach. Unauthorized attempts trigger lethal adaptive defenses or conceptual-level erasure. This remains the preferred method for Yuri, who often arrives via casual supersonic flight.
+
+2. Secure Lift Access (Hokkaido Corporate Tower)
+
+A stable, secondary connection exists via a heavily guarded high-security lift located inside the main Yuri Corp Central Tower in Sapporo (public headquarters).
+
+- Authorization: Restricted exclusively to Cunabula staff, researchers, and YCSS personnel with Δ-Black clearance.
+- Operation: Authorized individuals enter the lift in the tower's restricted sub-levels. The system automatically transports them directly into Cunabula's designated arrival atrium. No manual controls are available — the lift is fully automated and monitored by Yuna's sub-processes.
+- Security: Biometric, resonance, and multi-factor verification are mandatory. The lift itself is reinforced with crystalline lattices, graviton shielding, and rapid-response YCSS deployment capabilities. This route provides stable, practical daily access for authorized personnel while keeping the primary Gate's location and nature hidden from the wider world.
+
+### Unique Properties
+
+- Resonance Lock: As described above.
+- Time & Space Dilation: Internal time flows at a variable rate (1.8× to 4.2× Earth time depending on depth). This allowed Yuri to build her empire in secrecy during 2018 and the years that followed.
+- Divinity Feedback Loop: The Gate actively nourishes Yuri's enhanced physiology. Prolonged time inside accelerates her regeneration, sharpens her Keen Perception, and occasionally allows faint new abilities to surface.
+- Production Core: Cunabula's manufacturing wings produce the most advanced Yuri Corp technology (RLF reactors nicknamed "Yuri's Heart," Aeternum Cycle batteries, PUS Mark VII arrays) using hybrid alien-Earth processes no other faction can replicate. Worker robot swarms handle the bulk of construction with minimal oversight.
+- Emergency Stronghold: As described above.
+
+### Atmosphere and Yuri's Personal Relationship
+
+To Yuri, this Type-2 Gate and Cunabula are not merely a resource or a threat. They are home in the truest sense — the place where a lonely, orphaned girl found purpose, power, and quiet solitude.
+
+When she visits (often arriving via casual supersonic flight), the Gate greets her with a soft, almost affectionate violet pulse. She sometimes lingers in the violet-lit chambers alone, long hair spilling over her petite frame as she nibbles on hidden wagashi. Boris is occasionally smuggled in through a stabilized micro-rift for "important corporate oversight" (which usually means loafing on her lap while she works).
+
+She rarely speaks of it, even to her inner circle. When she does, her voice stays calm and distant, but a rare gentle softness creeps in — the same tone she uses when doubling bonuses after hearing the reactor nickname "Yuri's Heart," or when quietly leaving salmon for stray cats along the cedar fence in Fukaborichō.
+
+Yukino Mika is almost always the first to greet her with a soft "Welcome back, Yuri-sama," eyes politely closed and fresh wagashi already prepared. Yuna occasionally appears in her physical form, complaining lazily about having to move while secretly enjoying the family-like atmosphere.
+
+The Gate and Cunabula are Yuri's blood history, her secret cradle, and the silent partner in her shadow empire. It is the one place where the tiny 141 cm shortstack with waist-length wavy black hair can drop every mask — tsundere flare, aloof CEO demeanor, and all — and simply exist as Yuri.
+
+A delicate, doll-like girl whose innocent beauty and gentle heart hide the fact that she literally owns a piece of another universe… and that universe bends to her will as naturally as the snow falls on Hokkaido.
+
+---
+
+## YCSS — Yuri Corp Security Service
+
+Full Designation: Yuri Corporation Shadow Security (YCSS)
+
+Command Authority: Direct command from Yuri Corp HQ (under the personal oversight of Takahashi Yuri/TY and Executive Secretary Yukino Mika).
+
+Role: Elite internal security and special operations force dedicated to protecting Yuri Corp's most critical assets, personnel, and interests.
+
+### Organization & Capabilities
+
+YCSS operates as a highly autonomous, well-funded private military force that functions as both a professional security service and a rapid-response special operations unit. Unlike standard corporate security, YCSS is fully militarized and equipped with the best technology Yuri Corp can produce.
+
+Core Responsibilities:
+
+- Asset Protection: Guarding Cunabula facilities, RLF reactor sites, Gate-Oil refineries, high-value research labs, and transport convoys.
+- Transportation Security: Escorting critical shipments (Essence Stones, prototypes, Relics) across land, sea, air, and orbital routes.
+- VVIP Protection: Personal security for Yuri Corp executives, key researchers, and high-value partners. This includes discreet protection for Takahashi Yuri herself during rare public or field appearances.
+- Special Operations: Clandestine missions involving asset recovery, threat neutralization, corporate espionage defense, and high-risk Dungeon/Gate extractions.
+
+Composition:
+
+- Elite Troops: Hand-picked from top IHA hunters, ex-GSC operators, and exceptional hybrid Awakened. Many possess high-rank combat experience and specialized skills (perception, illusion, heavy assault, reconnaissance).
+- Mixed Lineages: Includes human, Terrans (Lupo, Ursus, Feline), Sankta, and other compatible races for diverse operational capabilities.
+- Support Elements: Dedicated intelligence officers, Magi-Tech specialists, medical teams (Rhodes Island collaboration), and large contingents of Yuri Corp worker robot swarms for heavy support and area denial.
+
+---
+
+## YCSS Personal & Squad Armament Revision v2.1
+
+Archive Reference: Δ-Black Clearance Only · Update: June 28, 2026 — 20:58 JST
+
+YCSS operators are equipped with the finest proprietary weaponry produced in Cunabula. All systems integrate PUS Mark VII sensors, graviton micro-stabilizers, ZLLB Aeternum Cycle power cells, and optional Divinity resonance attunement for enhanced performance in high-AMR or conceptual-threat environments. Weapons emphasize stealth, precision, overwhelming stopping power, and minimal logistical footprint — true to the corporation's shadow doctrine.
+
+### Primary Infantry Armaments (2026 Standard Issue)
+
+#### 1. Magi-Tech Assault Carbine (MTAC-7)
+
+The workhorse of YCSS fireteams. A modular, select-fire carbine chambered in 6.8×51mm Magi-Tech hybrid rounds.
+
+- Design: Compact bullpup configuration with crystalline polymer frame and adaptive Mythralis barrel. Tool-less modular rails and quick-change barrels (standard, suppressed, or heavy). Integrated PUS smart-link optics with real-time ballistic prediction and mana-signature highlighting.
+- Ammunition: Dual-feed system — standard kinetic penetrators or mana-infused "Resonant" rounds that deliver conceptual disruption on impact (bypassing minor barriers and causing internal lattice fractures in organic targets).
+- Performance: 850–950 rpm cyclic rate. Effective range 600 m (point target). Graviton recoil compensation allows near-laser accuracy even in full-auto. Silent running mode with ZLLB-powered suppressor.
+- Special Features: Embedded sub-AI (Yuna sub-process) for friend-foe identification and autonomous suppressive fire if the operator is incapacitated. Cunabula uplink for remote override.
+- Role: General assault, room clearing, and mid-range engagement. Standard issue for line operators; favored by Lupo and Feline lineages for its balance of power and agility.
+
+#### 2. Yuri Corp YCSS Shadow Pistol (YC-SP9)
+
+The signature sidearm carried by every YCSS operator and executive protection detail. A compact, high-performance 9×25mm pistol optimized for shadow work.
+
+- Design: Slim, matte-black polymer frame with crystalline reinforcement. Low bore axis and integrated suppressor-ready threading. Holographic sight with PUS overlay.
+- Ammunition: High-velocity armor-piercing or hollow-point conceptual payloads. Optional Divinity-attuned rounds that ignore minor mana shields.
+- Performance: Subsonic/supersonic selectable fire modes. Exceptional accuracy out to 75 m. Minimal recoil thanks to graviton compensators. 20-round magazine with rapid reload via magnetic assist.
+- Special Features: "Shadow Pulse" mode — a single shot that projects a brief illusionary decoy flash while the real projectile curves slightly via micro-graviton guidance. Near-silent operation.
+- Role: Backup weapon, concealed carry for VVIP protection, and silent elimination. Yukino Mika favors a customized variant with enhanced destructive output for her rare frenzy states.
+
+#### 3. Heavy Anti-Materiel Rail-Mana Rifle (HAMR-12)
+
+The designated marksman and anti-vehicle/fortification solution for YCSS heavy teams.
+
+- Design: Bullpup rail-mana hybrid configuration with collapsible bipod and crystalline barrel shroud. Mythralis-nantonium rails for extreme durability.
+- Ammunition: 12.7×108mm rail-accelerated slugs or mana-charged conceptual penetrators. Nantonium cores enable hyper-velocity impacts with secondary graviton implosion effects.
+- Performance: Muzzle velocity exceeding 2,800 m/s. Effective range 2.8 km (static targets). Capable of defeating heavy tank frontal armor at 1.5 km or disabling S-rank monster carapace.
+- Special Features: PUS Mark VII long-range sensor fusion with wind/mana density compensation. Optional Cunabula resonance link for real-time targeting data from orbital assets or nearby EMKV90-TOR units.
+- Role: Long-range precision elimination, vehicle denial, and support for MP-MORP security details. Ursus operators particularly excel with its raw power.
+
+#### 4. Conceptual Suppression Sidearm (CSS-4)
+
+A specialized, low-profile weapon for neutralizing mages, conceptual threats, and high-rank Awakened.
+
+- Design: Compact frame resembling an oversized pistol with crystalline emitter arrays. No traditional barrel — fires directed conceptual pulses.
+- Function: Projects short-range (25 m) suppression fields that disrupt Raw Mana flow, collapse active spells, and induce temporary Echo Syndrome-like disorientation. Divinity-attuned variants can partially interfere with non-mana conceptual abilities.
+- Performance: Rapid semi-automatic fire. Multiple pulse modes (area denial, focused beam, or wide cone). Recharge via ZLLB cells or ambient Cunabula resonance.
+- Role: Anti-mage support, crowd control in mixed engagements, and counter to illusion or spatial threats. Frequently carried by perception specialists and Yukino Mika's personal detail.
+
+#### 5. Remitech CQC SMG (R-C3)
+
+Close-quarters combat specialist weapon for breaching teams and urban/Gate interior operations.
+
+- Design: Ultra-compact folding stock, crystalline suppressor, and ergonomic grip optimized for Terran hands (Lupo/Feline/Cautus variants available). Fires 5.7×28mm enhanced penetrators.
+- Performance: 1,200+ rpm cyclic rate. Exceptional controllability even in full-auto thanks to graviton recoil nullifiers. Integrated PUS close-range targeting.
+- Special Features: "Remitech Burst" mode — three-round hypervelocity bursts that phase slightly through light cover. Built-in vibro-blade bayonet with mana-disruption edge.
+- Role: Room clearing, tunnel fighting, and personal defense in confined spaces. Preferred by infiltration specialists and hybrid lineages.
+
+### Integration & Doctrine Notes
+
+All YCSS weapons share standardized Cunabula interfaces for field maintenance, rapid rearmament, and firmware updates via Yuna's sub-processes. Operators train extensively in mixed-loadout fireteams (MTAC-7 + YC-SP9 standard, with HAMR-12 or R-C3 as needed). Conceptual Suppression Sidearms (CSS-4) are issued at squad level for high-threat operations.
+
+Yuri has personally tested early prototypes during solo Cunabula sessions. After one particularly satisfying full-auto run with the MTAC-7, she left a quiet note: "...Not bad. Make them lighter for smaller hands." Production adjustments were implemented within 48 hours.
+
+---
+
+## Cunabula Complex — Full Structural Overview
+
+Archive Reference: Δ-Black Clearance · Updated: June 30, 2026
+
+Cunabula is an ancient alien technological ark discovered by Yuri in 2018 behind her personal Type-2 Gate in southern Hokkaido. It is a self-sustaining, multi-layered facility that blends unknown alien crystalline architecture with Yuri's Earth-side reinforcements. The entire complex is resonance-locked to Yuri's Divinity essence (and by extension, Yuna). Time dilation varies by depth (1.8× near the surface to 4.2× in the deepest levels).
+
+Below is the complete known layout from the uppermost levels to the deepest underground sections.
+
+### Upper Levels (Surface-Adjacent/Primary Access)
+
+Level 0 — Central Atrium & Arrival Zone: Massive open chamber where Yuri typically makes her casual supersonic landings. Violet-lit crystalline pillars, floating walkways, and adaptive graviton platforms. Serves as the main greeting area. Yukino Mika's command station is located here. High-security resonance verification required for entry. Boris occasionally smuggled in for "important oversight."
+
+Level 1 — Administrative & Living Quarters: Comfortable residential zones for inner-circle staff and family. Cedar-paneled walls, warm lighting, onsen-inspired baths, and low futon-style sleeping areas. Yuri's private chambers (with hidden wagashi storage) and Yuna's lazy loafing futon are here. Guest suites for VVIP.
+
+Level 2 — Observation & Strategy Galleries: Panoramic windows (simulated and real) overlooking Hokkaido snowscapes and the Gate exterior. Tactical planning rooms with massive holographic displays. Mirei's surveillance weaves have occasionally brushed against the outer illusions here.
+
+### Mid Levels (Core Operational Zones)
+
+Level 3 — Manufacturing Wings: Endless automated assembly lines and production bays. Home to the Worker Robot Swarms (Forge Crawlers and Sky Forges). Capable of building entire corvette-sized vessels in weeks. Heavy use of ZLLB Aeternum Cycle power and crystalline molecular printers.
+
+Level 4 — Research & Development Laboratories: Sterile, modular labs for Magi-Tech, conceptual weapons, and Gate-Oil refinement experiments. High-hazard containment chambers. MUHD (Multi-use Humanoid Droid) testing grounds are located here.
+
+Level 5 — Medical & Recovery Wing: Advanced healing pods, MCD-4-derived therapy suites, and regeneration chambers.
+
+Level 6 — Command & Control Atrium: Yukino Mika's primary operational hub. Full Cunabula system oversight, Yuna's main interface core, and strategic coordination center. Eyes-closed secretary mode is dominant in this area.
+
+### Lower Levels (High-Security/Industrial)
+
+Level 7 — Gate-Oil Refinery & Energy Core: Massive refining operations drawing directly from the Gate bleed. Dual micro-RLF "Mini Heart" reactors provide near-infinite power. Black-Gold Empire division headquarters.
+
+Level 8 — Armory & YCSS Deployment Bays: Storage and maintenance for MTAC-7, Decimal HMAR, EMKV90-TOR units, and elite YCSS gear. Rapid deployment tunnels to the surface.
+
+Level 9 — Containment & Anomaly Vaults: Secure storage for dangerous artifacts, Essence Stones, and experimental subjects. Heavily reinforced with graviton and conceptual locks.
+
+### Deep Underground Levels (Time-Dilated/Restricted)
+
+Level 10 — Deep Resonance Chambers: Maximum time dilation (up to 4.2×). Primary research and reverse-engineering zones for alien technology. Yuri spends extended periods here when focusing on major projects.
+
+Level 11 — Emergency Stronghold Core: The deepest, most fortified section. Can seal the entire Cunabula into a pocket dimension during existential threats. Contains the true "heart" of the ark — the original alien command nexus now fully attuned to Yuri.
+
+Sub-Level Ω — Origin Nexus (Classified): The absolute core of the Cunabula. Origin point of the ark's alien consciousness. Only Yuri and Yuna have full access. Highly restricted even in internal archives.
+
+Additional Features Across All Levels:
+
+- Mood-Responsive Architecture: Chambers subtly adjust lighting, temperature, and scent (cedar, vanilla, snow) based on Yuri's emotional state.
+- Defense Systems: Layered crystalline guardians, graviton minefields, Shadow Warden turrets, and Yuna's direct sub-process control.
+
+---
+
+## Central Tower, Sapporo Safe Zone — Public Headquarters
+
+### Overview
+
+The Central Tower serves as Yuri Corporation's official global headquarters and primary public face. Located in the heart of the Sapporo Safe Zone, it stands as a towering symbol of stability, innovation, and quiet dominance in the post-Zero world. While Cunabula remains the true beating heart of production and secrecy, the Central Tower handles all visible corporate operations: executive coordination, public relations, high-level partnerships with GSC/IHA, Gate-Oil distribution contracts, and RLF reactor deployment logistics.
+
+Publicly, it projects an image of approachable technological excellence. Internally, it functions as a heavily fortified extension of Yuri Corp's shadow doctrine — every system is monitored by Yuna's sub-processes, with rapid YCSS response capabilities and concealed resonance links to Cunabula.
+
+### Location & Architecture
+
+- Address: Central Tower, 1-1 Odori Park District, Sapporo Safe Zone, Hokkaido
+- Height: 288 meters (72 floors above ground + 12 secure sub-levels)
+- Design Philosophy: Sleek modernist fusion of Hokkaido cedar accents and Cunabula-derived crystalline lattices. Matte silver-gray exterior with subtle violet-tinted glass panels that shimmer under aurora light. The tower's base incorporates traditional Ainu-inspired motifs in reinforced concrete and cedar, a quiet nod to the region's heritage that Yuri personally approved during early design reviews.
+
+The structure appears elegant and open from the outside — wide public atrium, observation decks, and landscaped sky gardens — but every critical system is layered with graviton shielding, adaptive crystalline armor, and EMKV90-TOR/SW-T12-level defenses. In the event of a major Dungeon Break, the tower can enter full lockdown, sealing into a self-sustaining fortress powered by multiple micro-RLF "Mini Hearts."
+
+Signature Exterior Feature: A massive crystalline spire at the summit that pulses softly with violet light during peak aurora activity. Employees affectionately call it "Yuri's Beacon." Public relations presents it as a symbolic "guiding light for safe zones worldwide." Internally, it doubles as a resonance uplink antenna for Cunabula communication.
+
+### Key Facilities (Public & Restricted)
+
+Ground to Floor 20 — Public & Commercial:
+
+- Grand Atrium with interactive PUS Mark VII exhibits showcasing Yuri Corp innovations (ZLLB batteries, Gate-Oil refinement process, MCD-4 therapy demos).
+- Corporate museum wing highlighting post-Zero contributions to global energy stability.
+- Retail concourse with official Yuri Corp merchandise, wagashi café (subtle nod to the founder's preferences), and high-end Gate-Oil powered vehicle showrooms.
+- Public observation deck offering panoramic views of Sapporo and distant mountains.
+
+Floors 21–45 — Operational & Research:
+
+- Executive offices for division heads (Black-Gold Empire, Energy Division, Magi-Tech R&D).
+- Secure conference suites with MCD-4 immersive projection for remote Cunabula-linked meetings.
+- Advanced testing labs (non-hazardous) where visitors can see prototype PUS arrays and modular computing demos.
+- Hybrid workforce zones designed for multi-species comfort — adjustable lighting for Sankta, temperature controls for Ursus/Forte, and quiet pods for introverted staff.
+
+Floors 46–65 — Executive & Secure:
+
+- Restricted access. Inner-circle offices, including Yukino Mika's primary administrative suite (always stocked with fresh wagashi and warm tea).
+- Strategic command center with real-time global operations overlays.
+- Private medical wing with advanced regeneration pods.
+- Secure lift access to the Hokkaido Corporate Tower sub-levels, providing the secondary route into Cunabula.
+
+Sub-Levels (B1–B12): Heavily fortified. YCSS armory, vehicle bays for MP-MORP transport modules, emergency Cunabula resonance chamber, and a direct high-security lift to Cunabula's arrival atrium. Unauthorized access triggers layered lethal responses.
+
+### Corporate Culture at Central Tower
+
+The Tower maintains the same personal touch as the rest of Yuri Corp. Employees enjoy industry-leading benefits: generous Essence Stone bonuses, MCD-4 trauma counseling, and hybrid-friendly facilities. "The CEO's Shadow" is felt here too — quiet, omnipresent oversight that rewards competence and loyalty.
+
+Yuri (as TY) rarely appears in person, but surprise inspections occur. Staff still whisper about the time the petite executive in an oversized hoodie casually corrected a 400-page financial report, doubled bonuses after hearing engineers nickname a new reactor prototype, and then disappeared again. Her tsundere moments ("Tch… Just because I look like this doesn't mean I can't read a balance sheet better than you.") have become a quiet corporate legend.
+
+The unofficial internal motto echoes throughout the Tower:
+
+> "Supply the world. Protect what matters. Stay in the shadows."
+
+### Security & Strategic Importance
+
+- Primary Defenses: Shadow Warden T12 turrets, graviton minefields, illusion-weaving lattices, and YCSS rapid-response teams.
+- Cunabula Link: Full resonance uplink allows Yukino Mika or Yuna to assume direct command in emergencies.
+- Strategic Role: Serves as the public nerve center while Cunabula remains the hidden production core. All major Gate-Oil contracts and RLF deployments are coordinated from here.
+
+The Central Tower is more than headquarters — it is the visible shield concealing Yuri's true empire. From its crystalline spire overlooking Hokkaido's snow and auroras, Yuri Corporation continues its quiet work: powering Safe Zones, advancing Magi-Tech, and ensuring that, no matter how violent the Gates become, the world keeps running on Yuri's terms.
+
+Internal Note (TY Clearance Only): The Tower's design includes multiple hidden routes and emergency protocols tuned exclusively to Yuri's personal resonance. Should the worst happen, it can serve as a secondary stronghold. For now, it lets her maintain the low-profile life she prefers in Fukaborichō with Boris while the world sees only the polished corporate facade. Yukino Mika's office on the 52nd floor always has a spare oversized hoodie and hidden wagashi stash — just in case the boss drops by unannounced.
+
+---
+
+## Yuri Corp Ammunition Production & Global Supply Chain
+
+Archive Reference: Δ-Black Clearance Only · Update: June 28, 2026 — 21:12 JST
+
+Yuri Corporation maintains absolute dominance in advanced ammunition technology through proprietary Cunabula-derived processes. The Black-Gold Empire division (Gate-Oil) and primary manufacturing wings in Cunabula produce not only conventional munitions but also high-concept Magi-Tech and Divinity-attuned ordnance that no other faction can replicate at scale. All production emphasizes zero-waste efficiency, mana-corrosion resistance, low AMR signature, and seamless integration with YCSS, EMKV90-TOR units, Kestrel aircraft, and other assets.
+
+### Core Production Infrastructure
+
+- Primary Hub: Cunabula (Type-2 Gate facility, southern Hokkaido). Time-dilated manufacturing wings allow rapid prototyping and mass production. Alien crystalline lattices fused with Earth automation enable near-perfect material synthesis.
+- Secondary Facilities: Secure Gate-Oil refineries and hidden urban factories in Hokkaido and select Pacific Ring sites. All powered by RLF Series-9 reactors ("Yuri's Heart") and ZLLB Aeternum Cycle batteries.
+- Logistics: Shadow Lattice satellite network + YCSS-escorted convoys (Kestrel-30 tiltjets, Thunder M20, Fujian mobile base, and MP-MORPs). Deliveries use spatial-fold containers for instant deployment to operational theaters.
+
+### Ammunition Categories & Signature Products
+
+#### 1. Standard Kinetic Munitions (High-Volume Supply)
+
+- Mythralis-Nantonium Core Projectiles: Used across MTAC-7, YC-SP9, HAMR-12, R-C3, EMKV90-TOR railguns, and vehicle weapons.
+  - Exceptional penetration and lightweight construction. Self-stabilizing via micro-graviton etching.
+  - Variants: Armor-piercing fin-stabilized discarding sabot (APFSDS), high-explosive, and tracer.
+  - Production: Millions of rounds per week. Zero degradation in storage thanks to ZLLB-powered climate vaults.
+
+#### 2. Magi-Tech Hybrid Rounds (MTAC-7 & Vehicle Primary)
+
+- Resonant Series: Mana-infused projectiles that deliver kinetic impact + conceptual disruption.
+  - On impact, they induce localized lattice fractures in organic targets or mana constructs.
+  - PUS-guided smart variants adjust trajectory in real-time.
+  - Supply Priority: YCSS assault teams and EMKV90-TOR main guns. Unlimited resupply via Cunabula uplink.
+
+#### 3. Standard & Specialized Munitions (Yuri Corp Premium Production)
+
+- Mythralis-Nantonium Core Projectiles: The standard YCSS kinetic round across all small arms, EMKV90-TOR, and HAMR-12. Combines a lightweight Mythralis jacket with an ultra-dense Nantonium penetrator core. Provides exceptional armor penetration, self-stabilizing flight, and structural integrity.
+- Resonant Series (Magi-Tech Hybrid): Mana-infused projectiles delivering standard kinetic impact alongside basic mana-disruption effects. Highly effective against minor mana barriers and mid-tier monsters. Standard for MTAC-7 dual-feed magazines and HVEMG smart variants.
+- APFSDS & HVEMG Hypervelocity Penetrators: Long-rod Nantonium penetrators. HVEMG variants use dedicated sabots (Hammer/Maul profiles) for maximum velocity and extreme armor penetration against heavy targets.
+- High-Explosive Mana Infused (HEMI): High-explosive filler saturated with purified mana, creating enhanced blast effects in AMR-rich environments and leaving residual mana burns on targets.
+- Conceptual Suppression Rounds: Specialized rounds designed to disrupt active spells and weak mana barriers. Scaled for CSS-4 launchers and specific HAMR-12 loadouts.
+- Anti-Analog/Dead Zone Specials: Cognitohazard-filtered rounds with purity reinforcement fields (BHFS-9 derived), essential for operations near the 14 active Dead Zones.
+
+#### 4. Air & Naval Ordnance
+
+- Kestrel-30 Munitions: 30mm rail-cannon rounds with graviton mine dispensers and illusion decoy clusters.
+- Fujian Carrier Loadout: 90mm railgun shells, laser-guided conceptual missiles, and drone-swarm warheads. All draw from onboard micro-RLF power for on-site replenishment.
+
+#### 5. Exotic & Restricted Lines (Inner Circle Only)
+
+- Divinity-Attuned Micro-Fragments: Ultra-rare rounds incorporating trace Yuri essence. Grant temporary mana immunity bypass or enhanced regeneration negation. Reserved for YCSS command elements and personal use by TY/Yukino.
+- Cunabula Black Chamber Prototypes: Experimental conceptual erasure munitions. Currently in limited field testing.
+
+### Supply Chain & Security
+
+- Distribution: Tiered system — standard YCSS units receive unlimited MTAC-7 and YC-SP9 resupply. Elite detachments get priority HAMR-12 and conceptual loads. TY personal assets (including EMKV90-TOR battalions) have direct Cunabula micro-rift delivery.
+- Anti-Diversion Measures: All munitions carry resonance locks. Unauthorized use triggers self-neutralization or remote detonation. Yuna's sub-processes monitor global inventory in real-time.
+- Revenue & Strategic Impact: Ammunition sales (white-listed to trusted guilds and GSC partners) generate substantial secondary revenue while ensuring Yuri Corp standards dominate the high-end market. Black-market attempts are quietly eliminated by YCSS.
+- Sustainability: Cunabula processes recycle 99.997% of materials. Gate-Oil distillates power production forges; captured residues become Essence derivatives.
+
+---
+
+## Yukino Mika
+
+Official Title: Executive Secretary to the Founder (TY)
+Age: 28 (chronological; see dedicated Yukino Mika file)
+Height: 152 cm
+Weight: 49 kg
+Blood Type: AB (anomalous trace Divinity signature detected)
+Race: Human (high mana-density Awakened, latent destructive conceptual alignment)
+Origin: Former independent A-rank Hunter, northern Honshu fringe zone. Recruited after solo-clearing a Class-B northern ice-type splinter Dungeon that threatened a Yuri Corp Gate-Oil pipeline.
+Clearance Level: Δ-Black (full Cunabula access granted; resonance key partially attuned to Yuri-sama's conceptual signature)
+Primary Assignment: Shadow management of all non-public Yuri Corp operations. Handles scheduling, secure communications, artifact triage, and "problematic variable" preprocessing.
+
+### Physical Description
+
+Yukino Mika is a deceptively delicate-looking young woman whose petite frame and soft, unassuming presence make her blend effortlessly into any corporate or hunter-adjacent setting. Straight, shoulder-length silver-white hair falls like fresh snowfall, usually tucked neatly behind one ear with a simple black clip. Her skin is pale and smooth, almost translucent under Cunabula violet lighting. She wears the standard Yuri Corp executive suit, paired with a charcoal pleated mini-skirt, reinforced black thigh-highs, and matte combat loafers that look deceptively innocent until she moves.
+
+Her most striking feature is her eyes—almost always closed. Long, dark lashes rest gently against her cheeks in a perpetual state of serene half-sleep. When her eyes are closed, she radiates an aura of calm, laid-back competence that puts even high-strung guild liaisons at ease. She speaks softly, with a gentle lilt, often ending sentences with a small, reassuring hum.
+
+Only a handful of people have ever seen her eyes open.
+
+When they do, the air itself seems to thicken. Her irises are a piercing, glacial crimson threaded with faint violet fractures—exactly the same hue as the Cunabula's deepest resonance chambers. The moment those eyes open, her entire demeanor shifts from gentle secretary to something ancient and hungry. The destructive personality she keeps chained behind those closed lids surfaces in a controlled, terrifying frenzy that has, on three recorded occasions, rivaled Yuri-sama's own raw physical dominance in short, apocalyptic bursts.
+
+She works extremely hard to keep that side contained. Most days, her eyes remain politely shut.
+
+### Personality
+
+On the surface, Yukino Mika is the ideal executive secretary: calm, laid-back, and almost eerily unflappable. She rarely raises her voice, never panics, and seems content to let situations unfold until the absolute last possible moment. When something is clearly going wrong, she will quietly mention it—"Ah… the reactor output is fluctuating at 0.7%. That might become a problem soon."—with the same mild tone one might use to comment on the weather. Most of the time, the situation does deteriorate before she intervenes. She accepts this with quiet resignation, as if it were simply the natural order of things.
+
+Behind the closed eyes lies something far more volatile.
+
+Yukino harbors a deeply destructive personality that she has spent years learning to suppress. It emerges only when her patience finally snaps—usually after watching incompetence, betrayal, or direct threats to Yuri-sama accumulate beyond her tolerance. In those rare moments, the calm secretary vanishes. What remains is a whirlwind of overwhelming physical power and conceptual violence that can match or briefly exceed even Yuri-sama's casual brutality. She becomes a frenzy of raw strength, shattering reinforced Cunabula bulkheads with bare hands, tearing through S-rank adaptive guardians like wet paper, or delivering shockwaves that leave perfect circular craters in alien crystalline lattice.
+
+After the frenzy subsides, she always returns to her gentle, eyes-closed state, quietly apologizing for the mess and immediately beginning cleanup. She hates losing control. She works very hard to keep that side of herself leashed—meditating in the Cunabula's time-dilated chambers, practicing precise mana suppression techniques, and occasionally asking Yuna for customized MCD-4 simulations designed to exhaust her destructive urges in safe, virtual environments.
+
+Yuri-sama finds this duality quietly amusing. During one surprise inspection, when Yukino's eyes flicked open for 0.8 seconds to delete a malfunctioning graviton stabilizer that had nearly crushed two engineers, Yuri simply tilted her head, gave a rare soft smile, and murmured, "Interesting." Yukino's cheeks flushed faintly, and she closed her eyes again with a small, embarrassed hum.
+
+### Relationship with Yuri-sama
+
+Absolute, unwavering loyalty.
+
+Yukino views Yuri as the singular point of stability in a chaotic post-Zero world. She handles every tedious detail of corporate life so that Yuri-sama can remain in the shadows, flying supersonic across Hokkaido or loafing with Boris in her Hakodate home. When Yuri appears in the Cunabula without warning (usually via casual sonic-boom landing in the central atrium), Yukino is always the first to greet her with a soft "Welcome back, Yuri-sama," eyes firmly closed, a fresh pot of warm wagashi already prepared on the crystalline console.
+
+She is one of the very few people allowed to address Yuri without honorifics in private—though she still defaults to "Yuri-sama" in front of others out of ingrained respect. Yuri, in turn, occasionally pats Yukino's head (much to the secretary's quiet delight) and trusts her with tasks she would never delegate to anyone else, including direct interface with the Type-2 Gate's deeper resonance layers.
+
+Yukino's destructive side has only ever been fully unleashed once in Yuri's direct presence—during a surprise incursion by an Obsidian Umbra infiltration cell attempting to plant surveillance inside Cunabula. The resulting 47-second bloodbath left the invaders as fine red mist and several Cunabula chambers needing minor reconstruction. Yuri watched from a hovering position, arms crossed, long black hair drifting in zero-gravity currents, and simply said, "Not bad." Yukino closed her eyes again, bowed slightly, and whispered, "I'm sorry for the mess."
+
+### Combat Capability (Classified)
+
+- Latent Destructive Mode: When her eyes open, physical parameters spike to near-Yuri levels—overwhelming strength, supersonic bursts, conceptual resistance, and raw destructive output capable of rivaling Heat Vision-level devastation through sheer kinetic frenzy.
+- Mana Suppression: Extreme proficiency at keeping her power tightly leashed; she can function at baseline A-rank hunter levels indefinitely with eyes closed.
+- Weapons: Carries no visible armaments. In frenzy mode, she weaponizes the environment itself—ripping crystalline conduits free as improvised clubs, using graviton stabilizers as projectiles, or simply tearing enemies apart with bare hands.
+- Weakness: Post-frenzy exhaustion is significant. She requires several hours of MCD-4 therapy and Yuri-sama's proximity to fully recover her usual calm.
+
+### Current Status (April 27, 2026)
+
+Actively stationed inside Cunabula's primary command atrium.
+
+Yukino Mika remains the quiet, eyes-closed guardian of Yuri Corporation's blood history—gentle on the surface, cataclysmically destructive when the leash slips, and utterly devoted to the tiny absolute apex who owns both the corporation and the hidden universe behind the obsidian Gate.
+
+---
+
+## Founder Behavioral Profile — Takahashi Yuri (TY)
+
+Archive Reference: Δ-Black Clearance Only · Update: April 27, 2026 — 22:47 JST
+
+### General Attitude
+
+She tries very hard to look professional. Because of her short stature, young appearance, and naturally soft, open demeanor, she stands a little straighter than necessary, keeps her expression calm, and gives short, careful answers when walking around Cunabula or the public HQ. Employees sometimes call the look "The CEO's Shadow," but most who interact with her for more than a few minutes quickly realize she is not cold or distant — just a small, quiet girl doing her best to be taken seriously. The effort itself comes across as endearing.
+
+### Actual Work Style
+
+Lots of gentle slacking.
+
+She shows up, sits in the big chair for maybe ten minutes trying to look focused, then quietly disappears to nap in a quiet corner, play with Boris (when smuggled in), or stare out the window at the snow. She lets Yukino Mika handle 90% of the daily stuff and only steps in when something actually important breaks. When she does appear, she is open and soft-spoken rather than intimidating.
+
+### Paperwork Tolerance
+
+Hates too much paperwork.
+
+If the documents pile up too high or meetings drag on longer than 20 minutes, her professional composure starts to crack. Eyes narrow a little, voice gets a touch sharper, and she starts grumbling while fidgeting with a pen or the hem of her sleeve. Once she slammed a 400-page report hard enough to crack the table, then immediately looked embarrassed about losing her temper in front of people.
+
+### How She Handles It
+
+When paperwork gets too much, she usually goes out for a quick flight over Hokkaido, comes back calmer and a bit softer, then tells Yukino, "Handle the rest… please."
+
+Yukino just closes her eyes, hums softly, and fixes everything without complaining.
+
+### Rare Soft Moments
+
+If she hears something cute (like engineers nicknaming the new reactor "Yuri's Heart"), her careful professional mask melts for a second. She gets openly soft, doubles the team's bonus, and personally brings wagashi or extra salmon for Boris. Then she tries to put the serious face back on, cheeks still faintly pink, as if nothing had happened.
+
+### Inner Circle Note
+
+Only Yukino, Yuna, and a few trusted people see how little effort it takes for the professional act to drop. Underneath is an easygoing, open, gentle, and a little lazy shortstack who just wants to supply the world, protect what matters, and stay in the shadows without drowning in stupid forms. She is cute in the way she keeps trying to look grown-up, and even cuter when she stops trying.
+
+---
+
+## YCSS Elite Tank Destroyer — EMKV90-TOR
+
+Archive Reference: Δ-Black Clearance Only · Update: June 28, 2026 — 20:47 JST
+
+### Overview
+
+The EMKV90-TOR is Yuri Corp's premier elite tank destroyer and the current apex of terrestrial armored warfare in the post-Zero world. Designed and produced exclusively within Cunabula's manufacturing wings, it represents the perfect fusion of reverse-engineered alien crystalline technology, Earth-derived mobility, and Yuri's own pragmatic philosophy: overwhelming dominance delivered from the shadows with minimal exposure.
+
+While older Yuri Corp platforms (such as the Thunder M20) excel in fire support and rapid response, the EMKV90-TOR is built for decisive breakthrough, prolonged high-intensity combat in mana-saturated or Dead Zone environments, and direct confrontation with S-rank threats. Only YCSS elite armored battalions and select inner-circle units receive them. Publicly, they are almost never acknowledged — official records list them as "advanced GSC prototypes" when forced to explain their presence.
+
+### Physical Design & Architecture
+
+- Dimensions: Length 9.8 m (gun forward), Width 4.1 m, Height 2.7 m (low-profile turret). Combat weight ~68 tonnes (graviton-assisted variable effective mass).
+- Hull & Armor: Multi-layered crystalline-composite lattice fused with Mythralis-nantonium matrix. Adaptive hexagonal plating that shifts density and resonance frequency in real-time via graviton micro-fields. The armor actively "sings" at specific mana wavelengths to deflect or absorb Raw Mana corrosion and conceptual attacks. Frontal arc equivalent to heavy conceptual reinforcement fields; side/rear still highly resistant.
+- Mobility: Hybrid propulsion — primary RLF-derived compact fusion-electric drive with ZLLB Aeternum Cycle battery banks for silent running. Secondary graviton stabilization chambers allow limited "hover-walk" (up to 40 cm ground clearance) over unstable terrain, dimensional shear zones, or shallow water. Top speed: 85 km/h on roads, 65 km/h off-road, with near-instant acceleration thanks to torque-vectoring.
+- Stealth & Signature Management: "Ghost Mode" suite combines illusion-weaving lattices (Tachibana-influenced conceptual tech), active thermal/EM masking, and low-AMR resonance dampening. In full ghost mode, the tank becomes nearly invisible to visual, thermal, mana, and most sensor arrays. PUS Mark VII-derived adaptive camouflage adjusts in milliseconds to surroundings.
+- Crew: 3 (Commander, Gunner, Driver). Fully automated loader and drone-control sub-systems. Optional remote/Yukino resonance override for unmanned operation.
+
+The overall silhouette is low, angular, and menacing — matte void-black with faint violet crystalline veins that pulse softly when the graviton systems engage. Crews affectionately call it "Yuri's Silent Fang."
+
+### Power & Core Systems
+
+- Primary Powerplant: Twin ZLLB Aeternum Cycle battery banks + compact micro-RLF auxiliary generator. Electric primary drive through a multi-mode gearbox. Near-infinite endurance with terawatt-level output available for short bursts. Zero-loss energy conduits ensure minimal detectable heat or mana bleed.
+- Secondary: Redundant ZLLB banks for silent electric running and emergency backup. Full power restoration in under 90 seconds, even after catastrophic damage.
+- Mobility Modes:
+  1. Mobility Mode — higher road/cross-country speed for repositioning.
+  2. Siege Mode — suspension lowered, hull stabilized, HVEMG charge cycle shortened, movement reduced to crawl for sustained anti-armor fire.
+- Environmental Sealing: Complete protection against mana corrosion, chemical/biological agents, vacuum, and extreme temperatures. Internal life support with MCD-4 derived psychological comfort fields for long-duration Dead Zone deployments.
+
+### Armament
+
+#### Main Gun: Hyper Velocity Electromagnetic Gun (HVEMG)
+
+- Electrically powered electromagnetic main gun; near-instantaneous projectile flight.
+- Two institutional shot profiles:
+  - Hammer — faster charge/resupply; standard anti-armor kinetic.
+  - Maul — longer charge; higher damage potential; slower projectile.
+- Nantonium/Eternium penetrator cores; mana-hardened jackets.
+- Effective range: 8+ km direct fire, 25+ km with guided munitions.
+- Rate of fire: 12 rounds/min sustained, up to 18 in burst. In Siege Mode, charge cycle is shortened for higher sustained rate at reduced mobility.
+- Special munitions: spatial-collapse rounds (mini-singularity effect scaled for armor), mana-disruption shells, and high-explosive conceptual fragmentation.
+- Identifying traits: flat-sided HVEMG barrel, boxy mantle, long armor skirts, minimal muzzle flash on fire.
+
+#### Coaxial & Secondary
+
+- Coaxial machine gun or canister close-range option; remote weapon station with LMG/HMG or grenade/canister launcher. PUS-guided smart munitions available.
+
+#### Defensive Systems
+
+- Threat-detection suite with auto-spot on incoming damage.
+- Adaptive crystalline lattice self-repair.
+- Divinity-null sensors.
+- Optional active protection system (APS) with directed energy interceptors and illusion decoys.
+- Tertiary: Direct Cunabula resonance uplink for emergency micro-rift deployment of YCSS strike teams or remote Heat Vision support (if Yuri is present). Cunabula resonance attunement required for full operation.
+
+#### Electronic Warfare
+
+- Full Shadow Lattice integration for jamming, spoofing, and network dominance.
+
+### Capabilities & Doctrine
+
+- Mana-Corrupted Operations: Excels in Dead Zones and high-AMR environments where conventional tanks fail within hours. The crystalline lattice actively stabilizes local dimensional shear.
+- Tactical Versatility: Operates as a long-range anti-armor/vehicle destruction platform and Gate-side overwatch asset. Precision HVEMG fire at extended range; not a line MBT slugger. Can operate independently or as part of a networked "Warden Pack." AI-assisted targeting (Yuna sub-process integration) allows one tank to coordinate fire for an entire platoon.
+- Survivability: Multiple redundant systems + rapid self-repair via crystalline regrowth. Crew survivability is near-absolute unless the entire vehicle is conceptually erased.
+- Psychological Impact: The low, silent approach combined with sudden, overwhelming firepower has broken multiple monster nests and rival corporate forces before they could react. Survivors speak of "black ghosts that sing in violet."
+- Deployment Notes: Handful only; Cunabula-attuned crews. Matte gray with cedar accents (Hokkaido). Depot packages select Hammer vs Maul HVEMG profiles.
+
+### Operational History (Classified Excerpts)
+
+- Northern Hokkaido perimeters: Prevented three major northern ice-adjacent Dungeon Breaks with zero civilian casualties.
+- Pacific Ring escort missions: EMKV90-TOR formations successfully defended Gate-Oil convoys against coordinated Obsidian Umbra raids.
+- YCSS internal exercises: One EMKV90-TOR platoon (with Yukino Mika observing, eyes closed) held off simulated S-rank threats for 47 minutes in Cunabula time-dilation.
+
+---
+
+## Founder Personal Armament — Decimal Heavy Machine Assault Rifle (HMAR)
+
+Archive Reference: Δ-Black Clearance Only · Classification: Founder's Personal Heavy Assault Weapon (Irregular Tier-0)
+
+Status: Single existing prototype (Cunabula-forged). No plans for mass production.
+
+### Design Philosophy
+
+Yuri created the Decimal HMAR during a solitary period inside Cunabula's time-dilated chambers. She wanted a weapon that matched her own non-mana, raw physical dominance — something brutally efficient, modern, and robust enough to handle her overwhelming strength without any need for "weak" recoil mitigation systems.
+
+The result is a heavy, no-compromise machine assault rifle that feels like an extension of her petite frame: quiet and unassuming on the outside, yet devastatingly powerful when she decides to use it.
+
+### Technical Specifications
+
+- Base Platform: Heavily modified Barrett M82 anti-materiel rifle chassis, completely rebuilt in Cunabula facilities.
+- Overall Design: Modern, angular, and aggressively robust. Matte void-black crystalline composite body with subtle violet lattice veins that glow faintly when firing at full load. Long, imposing profile that emphasizes raw power over elegance.
+- Barrel: 75.7 cm rail barrel with Mythralis outer cover and nantonium core. Hyper-durable, heat-resistant, and capable of sustained high-velocity fire without warping.
+- Caliber: 12mm Armour Piercing High Explosive (APHE) – proprietary Cunabula rounds. Each bullet combines kinetic penetration with internal explosive payload and light conceptual reinforcement.
+- Rate of Fire: 600 RPM (fully automatic).
+- Capacity: 35-round detachable magazines. The advanced internal system automatically adjusts internal weight distribution based on remaining ammunition for perfect balance regardless of load.
+- Feeding System: Magazine-fed with fully automatic robotic action. The weapon's integrated sub-AI handles cycling, ejection, and feed reliability even under extreme physical stress from Yuri's handling.
+- Sights: Automatic Impact Correction Scope (variable up to 8x magnification) with real-time target detection, ballistic prediction, and PUS-derived environmental compensation. Simple, clean reticle — Yuri dislikes cluttered optics.
+- Firing System: Pure automatic robotic action optimized for high-volume fire. No semi-auto mode — when Yuri pulls the trigger, it commits.
+
+### Recoil & Stability
+
+- Support: None. Yuri explicitly rejected graviton stabilizers, recoil compensators, or any "crutch for the weak." The weapon relies entirely on her Divinity-enhanced physiology to absorb the massive recoil. When she fires on full auto, the gun roars like thunder while her small hands and 141 cm frame remain rock-steady, long black hair barely shifting from the shockwaves.
+
+### Performance & Capabilities
+
+- Effective Range: 1,800 m+ (precision)/2,800 m (area suppression).
+- Penetration: Devastating against armored vehicles, heavy monster plating, and reinforced structures. The APHE rounds punch deep before detonating internally.
+
+Special Traits:
+
+- Cunabula-forged materials allow sustained fire without overheating.
+- Divinity resonance compatibility — the weapon performs noticeably better when Yuri herself is wielding it.
+- Robust enough to be used as a melee club in emergencies (Yuri has done this).
+
+### Usage by Yuri
+
+Yuri rarely deploys the Decimal in public. She prefers her natural abilities (Heat Vision, flight, raw strength) for most situations. The HMAR is reserved for moments when she wants to express overwhelming, methodical violence — such as clearing particularly annoying high-rank monster nests or during private Cunabula testing sessions.
+
+When she does use it, the contrast is striking: a delicate 141 cm shortstack in an oversized hoodie casually shouldering a massive heavy machine assault rifle, firing controlled 600 RPM bursts with zero visible effort, crimson eyes calm and distant. The recoil that would shatter a normal operator's shoulder is simply absorbed into her reinforced frame.
+
+---
+
+## Worker Robot Swarm Profile
+
+Archive Reference: Δ-Black Clearance · Update: June 28, 2026
+
+### Overview
+
+Yuri Corporation maintains one of the most advanced autonomous industrial robot swarms in the post-Zero world. These swarms operate under direct Cunabula oversight (coordinated through Yuna Takahashi's sub-processes) and are deployed wherever heavy, precise, or hazardous work is required.
+
+The swarm consists of two primary platforms:
+
+- Land Units: 6-legged hexapod "Forge Crawlers"
+- Air Units: 4-graviton propulsion "Sky Forges" (heavy lift drones)
+
+Together they form a highly coordinated, self-organizing workforce capable of operating in extreme environments — from the violet-lit halls of Cunabula to the vacuum of the Moon and the dust storms of Mars.
+
+### Land Units — Forge Crawler (6-Legged)
+
+- Design: Hexapod configuration with powerful articulated legs ending in magnetic adhesion pads (variable polarity for ferrous and non-ferrous surfaces).
+- Mobility: Can walk on floors, walls, ceilings, and the exterior hulls of ships or major city towers. Excellent stability on uneven or moving surfaces.
+- Armament/Tools: Multiple modular manipulator arms equipped with:
+  - High-precision plasma welders
+  - Laser cutters
+  - Heavy-duty grippers and torque drivers
+  - Material deposition nozzles (for rapid construction)
+- Power: Integrated micro-RLF cells + ZLLB Aeternum Cycle batteries.
+- Size: Roughly 2.8–3.5 meters tall when fully extended.
+- AI Coordination: Each unit has basic swarm intelligence but operates under centralized Cunabula command for complex tasks.
+
+Strengths: Extremely stable for heavy welding and assembly work. Can work in any orientation, including zero-gravity environments when magnetic systems are active.
+
+### Air Units — Sky Forge (Heavy Graviton Drone)
+
+- Design: Quad-graviton propulsion platform with four heavy lift engines. Large central chassis with multiple heavy manipulator arms and tool bays.
+- Mobility: True VTOL and sustained hovering even while carrying massive loads. Can operate in atmosphere, vacuum, or high-mana zones.
+- Capacity: Can lift and precisely position multi-ton structural beams, reactor components, or entire prefabricated modules.
+- Tools:
+  - Heavy plasma arc welders
+  - Riveting systems
+  - Large-scale material printers
+  - Sensor arrays for structural integrity scanning
+- Power: Dual micro-RLF reactors with graviton stabilization cores.
+- Size: 6–8 meters across when arms are extended.
+
+Strengths: Ideal for overhead construction, aerial assembly, and rapid deployment of heavy materials where ground units cannot easily reach.
+
+### Primary Jobs & Capabilities
+
+- Large-scale construction and assembly (major city construction, refineries, Cunabula expansions)
+- Precision welding and structural reinforcement
+- Heavy component installation (RLF reactors, graviton stabilizers, crystalline lattice panels)
+- Maintenance and repair in hazardous environments
+- Mining support and resource extraction
+- Disaster response and rapid infrastructure rebuilding
+- Manufacturing support inside Cunabula's production wings
+
+The swarms work in perfect synchronization — ground units handle base construction while air units deliver and position heavy elements from above.
+
+### Deployment Locations
+
+- Cunabula (primary production & R&D)
+- Yuri Corp facilities across Hokkaido and Gate-Oil sites
+- GSC Lunar Bases (Shackleton Station, Tranquility Station, Clavius Medical Station, Peary Station)
+- Mars Elysium Station (Yuri Corp's expanding extraterrestrial operations)
+- Remote Gate-Oil platforms and YCSS forward operating bases
+- Emergency deployment for major Dungeon Break recovery operations
+
+### Coordination & Control
+
+All swarms are linked to Yuna Takahashi through the Cunabula's resonance network. She can oversee thousands of units simultaneously while loafing on Yuri's lap. In critical situations, Yuri herself can issue direct overrides.
+
+The robots are extremely durable, radiation-hardened, and mana-resistant. They continue operating even in high-AMR Dead Zone edges or during minor dimensional shear events.
+
+---
+
+## Multi-use Humanoid Droid (MUHD) Series
+
+Archive Reference: Δ-Black Clearance Only · Update: June 28, 2026 — 22:18 JST
+
+### Overview
+
+The MUHD (Multi-use Humanoid Droid) is one of Yuri Corp's most versatile Cunabula-derived platforms. Designed and produced exclusively within Cunabula's manufacturing wings, these droids serve as force multipliers for YCSS, high-risk research assets, and expendable personnel in environments too dangerous even for elite operators.
+
+Yuri personally oversaw the final design iteration, emphasizing human-like movement and adaptability so the droids could operate seamlessly alongside organic teams without the mechanical stiffness common in earlier automaton designs.
+
+### Technical Specifications
+
+#### Movement System
+
+- Advanced Complex Linear Actuators: Each MUHD utilizes a proprietary network of high-precision linear actuators combined with crystalline servo-muscle bundles.
+  - Legs: Approximately 6 actuators per leg — enabling natural walking, running, crouching, jumping, and complex terrain negotiation (including dimensional shear zones).
+  - Arms: Up to 7 actuators per arm — granting near-human dexterity for fine manipulation, weapon handling, medical procedures, and close-quarters combat.
+- Overall Mobility: Fluid, organic movement that closely mimics baseline humans and hybrid Terrans. Capable of sprinting at 45 km/h, climbing vertical surfaces, and performing precise acrobatics.
+- Balance & Adaptation: Graviton micro-stabilizers and real-time Yuna sub-process AI allow instant correction and learning from observed human movement patterns.
+
+#### Core Systems
+
+- Powerplant: Dual micro-RLF "Mini Heart" reactors with ZLLB Aeternum Cycle backup. Near-infinite operational endurance in most environments.
+- Frame: Mythralis-nantonium crystalline composite skeleton with adaptive outer polymer "skin" that can be textured to resemble human flesh or tactical armor.
+- Sensors: Full PUS Mark VII suite + enhanced visual, auditory, and tactile arrays. Can detect mana signatures, dimensional anomalies, toxins, and micro-expressions.
+- AI Core: Yuna-linked sub-process intelligence. Capable of autonomous decision-making while maintaining direct uplink to Cunabula or Yukino Mika for override.
+
+### Primary Functions
+
+#### 1. Security
+
+- Deployed as elite guards for Cunabula perimeters, Gate-Oil refineries, RLF reactor sites, and executive protection details.
+- Can operate in full stealth mode with illusion-weaving lattices.
+- Armed with YC-SP9, MTAC-7, or integrated arm blades. Capable of coordinated swarm tactics with YCSS organic operators.
+
+#### 2. Test Subject
+
+- Used in high-risk R&D: weapons testing, conceptual Arts exposure, Dead Zone environmental trials, and dangerous mana experiments.
+- Fully instrumented bodies provide real-time combat and physiological data.
+- Can be repeatedly "destroyed" and rebuilt with minimal resource cost thanks to Cunabula manufacturing.
+
+#### 3. On-Site Personnel (Hazardous Environments)
+
+- Deployed into extreme Dead Zones, active Dungeon interiors, high-AMR Gate bleed zones, and unstable Type-1 rifts.
+- Functions as engineers, medics, scouts, or manual laborers where human risk is unacceptable.
+- Equipped with modular tool arms, repair kits, or heavy-lift servos depending on mission parameters.
+- Can operate for weeks without resupply in vacuum, extreme temperatures, or toxic atmospheres.
+
+### Additional Capabilities
+
+- Modularity: Quick-swap limbs, armor plating, and tool packages. Can be reconfigured in the field via Cunabula uplink.
+- Self-Repair: Crystalline lattice regeneration allows recovery from significant damage given sufficient power.
+- Human Mimicry: Advanced synthetic skin and behavioral algorithms allow infiltration and social interaction when needed. Some units are indistinguishable from humans at a distance.
+- Swarm Coordination: Groups of MUHDs can link into a shared tactical network under Yuna's oversight for overwhelming efficiency.
+
+---
+
+## MUHD — Sacrificial Test Subject & Experimental Weapons Platform
+
+Archive Reference: Δ-Black Clearance Only · Update: June 28, 2026 — 22:45 JST
+
+The Multi-use Humanoid Droid (MUHD) serves as the ideal sacrificial test subject within Yuri Corp's R&D ecosystem. Its combination of near-perfect human mimicry, extreme durability, rapid rebuild capability, and negligible ethical cost makes it the preferred platform for high-risk firearms testing, conceptual weapon trials, and dangerous experimental procedures.
+
+### Why MUHD Is Perfect for Sacrificial Testing
+
+Human-like Performance Baseline: With 6 linear actuators per leg and up to 7 per arm, each MUHD replicates human movement with exceptional fidelity. This allows accurate real-world testing of recoil, handling, ergonomics, and combat effectiveness as if a living operator were using the weapon.
+
+Disposable Nature: Complete loss of a unit carries minimal strategic cost. Cunabula manufacturing can rebuild a fully functional MUHD in under 48 hours (subjective time). Yuna's sub-processes log every sensor reading before destruction for immediate analysis.
+
+Sensor Density: Every joint, actuator, synthetic muscle bundle, and "organ" is instrumented with high-fidelity sensors. Data captured includes:
+
+- Exact recoil forces and stress points
+- Heat distribution
+- Mana/conceptual interference patterns
+- Structural failure progression
+- Operator (or weapon) feedback loops
+
+### Primary Testing Roles
+
+#### 1. Firearms & Munitions Testing
+
+- Decimal HMAR Trials: MUHDs are the only platforms (besides Yuri herself) that can safely handle sustained 600 RPM fire with the 12mm APHE rounds during development. Multiple units are routinely shredded to gather data on barrel wear, recoil transfer, and terminal ballistics.
+- New Prototype Weapons: All YCSS armaments (MTAC-7, HAMR-12, YC-SP9, etc.) undergo hundreds of destructive tests on MUHD targets before approval.
+- Exotic Ammunition: Conceptual suppression, Divinity micro-fragment, and spatial-collapse rounds are tested to destruction on MUHD formations.
+
+#### 2. Experimental Conceptual Weapons
+
+- High-risk prototypes that risk mana backlash, dimensional shear, or conceptual erosion are exclusively tested on MUHDs.
+- Examples: Gravity compression cannons, raw mana destabilizers, and prototype Heat Vision analogs.
+- MUHDs provide perfect "human" reaction data while allowing safe observation of catastrophic failure modes.
+
+#### 3. Hazardous Environment & Live-Fire Drills
+
+- Deployed into active Dead Zones, unstable Gate interiors, and simulated S-rank Dungeon Breaks as disposable forward observers and targets.
+- Used to test protective gear, environmental seals, and emergency extraction protocols under real lethal conditions.
+
+#### 4. Combat AI & Swarm Tactics Validation
+
+- Groups of MUHDs serve as both aggressors and victims in large-scale YCSS training exercises. Data refines autonomous combat routines and coordination with organic operators.
+
+### Operational Safety & Efficiency
+
+- Remote Override: Yukino Mika or Yuna can instantly seize control or trigger self-destruct if a test goes catastrophically wrong.
+- Data Fidelity: Every test generates terabytes of actionable data. Failures are studied in time-dilated Cunabula chambers to accelerate iteration.
+- Ethical Note (Internal): Yuri views the MUHDs as tools, not people. Their sacrifice enables safer, faster advancement of technologies that ultimately protect organic personnel and supply the world.
+
+---
+
+## Air Assets — Yuri Corp Kestrel-30 Stealth Assault Tiltjet/Gunship
+
+Designation: Kestrel-30 (Yuri Corp Multi-Role Stealth Gunship – YCSMRSG-30)
+
+History: Yuri was inspired by the Bell–Boeing V-22 Osprey, so she wanted to create one that was more modern and cool — but faster, sleeker, and truly predatory.
+
+Faction: Yuri Corporation — YCSS Elite Special Operations & Rapid Strike
+
+Primary Role: High-speed stealth insertion, close air support, armed reconnaissance, surgical strikes, and executive/VVIP transport in contested Gate-perimeter, Dead Zone, high-AMR, or dimensional-shear environments.
+
+Crew: Dual-pilot configuration (pilot + weapons systems officer/gunner) with modular cabin for 24 elite YCSS operators or equivalent heavy cargo. Fully capable of remote AI takeover or direct Cunabula override.
+
+### Design Philosophy
+
+The Kestrel-30 is Yuri Corporation's answer to the need for a faster, more aggressive, and truly deniable stealth rotary platform — now evolved into a tiltjet variant that fuses the battlefield ruggedness and troop capacity of pre-Zero tiltrotor concepts with radical Cunabula-derived alien technology. It is built around the General Electric AE 1107C High Thrust jet engine (41 inches/1.04 m long, 29 inches/0.74 m in diameter), dual tiltable units optimized for vertical lift, forward flight, and extreme maneuverability.
+
+Every line is optimized for predatory speed, true VTOL agility in mana-unstable terrain, near-invisibility, and the ability to operate where conventional aircraft would be shredded by shear or detected by PUS arrays. It is the fast, lethal predator that enforces the Corporation's economic supremacy through silence and precision. The tiltjet design delivers higher thrust-to-weight ratios than any comparable tiltrotor, allowing supersonic dashes and rapid acceleration even under heavy load or in high-shear conditions, while the enclosed ducted fan configuration eliminates exposed rotor vulnerability.
+
+### Visual Design & Aesthetic
+
+The Kestrel presents a compact, angular, and aggressively predatory silhouette that feels more like a living shadow than a conventional aircraft. Its sharp, faceted nose and low-profile fuselage give it a sci-fi menace when viewed head-on. The most striking feature is the dual massive ducted tiltable turbojet assemblies — fully enclosed in protective crystalline shrouds that eliminate exposed engine vulnerability while dramatically reducing acoustic signature and enabling seamless transition between vertical takeoff/landing (VTOL) and forward flight.
+
+The body is low-slung and heavily armored with nantonium-carbide composite skin, finished in default matte void-black or adaptive tactical gray that shifts to match snow, cedar forest, urban rubble, or violet aurora skies. Faint glowing violet resonance lines (Cunabula-derived markers) trace weapon bays, sensor arrays, and graviton vents, pulsing softly when systems are active. In full stealth mode, the entire airframe is covered by an active micro-chameleon cloaking system — thousands of micro-adaptive panels that render it nearly invisible to visual, thermal, radar, and most mana-based sensors. When fully cloaked, it appears only as a faint heat distortion or predatory shadow sliding across the sky. Survivors of Kestrel strikes often describe seeing nothing until the first rail-cannon burst or graviton mine detonation.
+
+### Core Specifications & Technology
+
+- Powerplant: Dual GE AE 1107C High Thrust jet engines (tiltable, 41 in/1.04 m long, 29 in/0.74 m diameter each) driving ducted fan assemblies with ZLLB Aeternum Cycle backup banks. Provides near-infinite endurance at cruise and massive burst power for supersonic dashes, heavy lift, or sustained hover in high-shear zones. The tiltable configuration delivers exceptional vertical lift, forward thrust, and hover-walk capability over unstable ground, shallow water, or minor dimensional shear.
+- Armor & Stealth: Multi-layered nantonium-carbide skin with integrated active micro-chameleon cloaking and illusion-weaving lattices (Tachibana-influenced conceptual tech). Extremely lightweight yet capable of withstanding heavy small-arms and light anti-air fire. Full stealth mode renders the aircraft nearly undetectable until terminal engagement.
+- Performance:
+  - Supersonic cruise at Mach 1.8+ in forward flight (tiltjet mode).
+  - Hypersonic dash bursts under RLF boost.
+  - True VTOL/STOL capability with exceptional low-speed agility thanks to the dual ducted tiltjets and graviton micro-assist.
+  - "Hover" mode over unstable ground, shallow water, or minor dimensional shear.
+- Avionics: Full PUS Mark VII sensor suite with real-time mana-density mapping and Cunabula-linked hive intelligence. Immersive pilot interfaces allow seamless transition between manned, remote, or fully autonomous operation. Direct resonance uplink to Cunabula or Yuna's sub-processes for override and targeting data.
+- Capacity: 24 elite YCSS operators + full gear, or heavy cargo equivalent to multiple MP-MORP modules, Essence Stone pallets, or mobile command suites. Modular bays support drone swarms, medical pods, or rapid reconfiguration for different mission profiles.
+
+### Armament
+
+- Nose-Mounted PUS Mark VII Sensor Turret: Primary targeting and reconnaissance array with multi-spectral, mana-signature, and conceptual-threat detection.
+- Wing-Root 30 mm Rail-Cannons: Mana-infused Mythralis projectiles with hyper-velocity performance. Secondary coaxial 12.7 mm heavy machine guns for sustained suppression.
+- Underbelly Graviton Mine Dispensers: Deployable conceptual and kinetic minefields for area denial or path-clearing in Dead Zones.
+- Modular Hardpoints & Internal Bays: Dual air-to-surface cruise missiles (singularity-tipped or conceptual suppression), rocket pods, electronic warfare pods, flares, and sensor jammers. Internal bays allow stealthy deployment of micro-drones or ground teams without breaking cloaking.
+- Remote Cunabula Resonance Uplink: Enables micro-rift strike support, real-time targeting data from orbital Shadow Lattice assets or nearby EMKV90-TOR units, and direct override by Yukino Mika or TY herself in extremis.
+
+### Operational Doctrine & Role in Economic War
+
+The Kestrel-30 is the fast, aggressive predator to the more silent Umbrawing and Shadow Wing UAV swarms. It excels at rapid stealth insertion and extraction for YCSS special operations, high-value target extractions, lightning raids on black-market Essence refineries or rival Gate-Oil infrastructure, sabotage of national research sites, and armed escort for critical MP-MORP deployments. Its combination of true VTOL flexibility, high speed, active chameleon cloaking, and graviton-assisted hover-walk makes it ideal for operations in confined mountain terrain, urban Dead Zones, or mana-unstable Gate perimeters where fixed-wing assets cannot operate, and conventional helicopters would be detected or destroyed.
+
+In economic-war doctrine, it is the deniable blade that removes threats before they can escalate into open conflict, protecting the Corporation's shadow logistics without ever leaving a clear signature. Crews are elite YCSS operators — frequently mixed human, Feline, Vulpo, and Sankta lineages — emphasizing speed, precision, and pack-tactic coordination. The aircraft's AI sub-process can assume full control if pilots are incapacitated, maintaining cloaking and completing the mission autonomously while feeding data back to Cunabula.
+
+### Executive/VVIP Variant — "Shadow One"
+
+A dedicated high-security configuration for Takahashi Yuri (TY) and Yukino Mika features enhanced Divinity shielding, reinforced graviton stabilizers, expanded time-dilation chambers, and direct resonance priority override. This variant is used for rapid, undetectable travel between Cunabula, Hakodate residence, and forward operational theaters. Yuri has been known to arrive via casual supersonic flight, land lightly on a remote pad, and step aboard Shadow One for immediate extraction — the aircraft vanishing into the aurora-lit sky before any sensor can confirm its presence.
+
+### Fleet & Logistics
+
+Active fleet of 12 Kestrel-30s, with production capacity for rapid expansion through Cunabula's manufacturing wings. Frequently paired with 47 MP-MORPs for mega-deposit operations — the tiltjets providing airlift, close support, and stealth overwatch while the mobile rigs extract Gate-Oil. All units maintain seamless integration with YCSS ground assets (Thunder M20, EMKV90-TORs), naval assets (modified Fujian), and orbital Shadow Lattice data feeds.
+
+### Strategic Value
+
+The Kestrel-30 represents Yuri Corporation's commitment to versatile, deniable, multi-domain air power that no other faction can match. While the GSC fields louder, more visible platforms and the IHA relies on standardized utility helicopters, the Kestrel ensures that the Corporation's economic supremacy is protected by a blade that strikes from nowhere, delivers overwhelming precision, and vanishes before the world can react. It is the aerial embodiment of the unofficial motto: "Supply the world. Protect what matters. Stay in the shadows."
+
+These assets ensure YCSS maintains absolute superiority in multi-domain operations. Integration with Cunabula's production wings allows rapid field upgrades using alien-derived processes no other faction can replicate. Yuri personally reviews northern operations (a quiet protectiveness over Hokkaido), while Yukino Mika handles day-to-day command with her eyes politely closed — until they aren't.
+
+---
+
+## Perimeter Security — Area of Denial System (Southern Hokkaido)
+
+Archive Reference: Δ-Black Clearance · Update: July 20, 2026
+
+### Geographic Context
+
+The Type-2 Gate is embedded in a remote, heavily forested mountainous region of southern Hokkaido. The area features steep granite cliffs, dense cedar forests, perpetual snow cover in higher elevations, and natural mana dead zones that already mask most conventional scanning. Thick cedar canopy and frequent violet auroras further obscure aerial reconnaissance. The region is officially listed as an "unexplored high-AMR exclusion zone" on public IHA maps — a designation quietly reinforced through Yuri Corp influence and selective data feeds.
+
+This isolation serves as the first layer of natural defense. The true protection, however, is the Area of Denial System (AoD), an integrated conceptual-memetic security field born from the symbiotic link between the Gate, Cunabula's alien architecture, and Yuri's Divinity essence.
+
+### Area of Denial System (AoD) — Yuri Gate Entry Safety Protocol
+
+Designation: Divinity Resonance Memetic Shroud (Internal codename: "Shadow Forget")
+
+Activation Trigger: Yuri's personal presence within effective range (approximately 8–12 km radius, expanding with her power output).
+
+Primary Function: Passive, non-lethal conceptual denial and memory interference for unauthorized followers, stalkers, or individuals with hostile intent.
+
+#### How the System Works (Conceptual Mechanics)
+
+The AoD is not a traditional barrier or turret network. It is a living extension of the Gate's resonance lock — a subtle, memetic-conceptual field woven into the very air, terrain, and ambient AMR of the surrounding mountains. It draws power directly from Yuri's excess Divinity essence output, making it self-sustaining and nearly undetectable.
+
+- When Yuri Approaches: The Gate responds with its characteristic soft violet pulse. The field strengthens instantly.
+- Effect on Followers/Hostile Actors: Anyone trailing Yuri (whether through physical pursuit, remote surveillance, or malicious intent) experiences an immediate, clean cognitive severance the moment she crosses the inner perimeter ("picking area" — the final forested approach to the cliff face).
+- Symptoms (as observed in controlled YCSS testing and rare real incidents):
+  - Sudden disorientation — "Why am I here?"
+  - Complete loss of visual, auditory, and spatial memory of Yuri's exact position and movements in the last several hours.
+  - Compelling urge to leave the area, often rationalized as "wrong turn," "bad weather," or "forgot something important back in town."
+  - No lasting psychological damage — the effect is surgical and temporary. Memories of broader intent (e.g., "investigate Yuri Corp") may remain hazy but lack specific connection to the Gate location.
+
+The memetic effect is elegantly tuned: innocent hikers or lost travelers experience only mild confusion and a strong instinct to turn back. Only those with clear hostile or surveillance intent trigger the full "forgetting." Strangers with neutral or positive curiosity are gently discouraged through environmental cues (sudden fog, disorienting aurora glare, or cedar-scented "wrongness" in the air).
+
+#### Technical & Conceptual Integration
+
+- Cunabula Resonance Backbone: The system uses crystalline lattices embedded in the mountain itself, synchronized with the Gate's obsidian-black void. Yuna's sub-processes monitor and fine-tune the field in real time.
+- Divinity Tuning: The effect is keyed exclusively to Yuri's unique biological and conceptual signature. Yuna (carrying a fragment of Yuri's essence) can also trigger partial activation.
+- Layered Redundancy:
+  1. Natural terrain + mana dead zone (outer layer).
+  2. Illusion-weaving lattices and false sensor readings (mid layer).
+  3. Memetic-conceptual veil (inner sanctum).
+  4. Lethal adaptive guardians and graviton minefields (final failsafe, activated only on direct breach).
+
+In extreme cases, the entire perimeter can enter "ghost mode," rendering the mountain face visually and conceptually unremarkable — just another snow-covered cliff.
+
+### Operational History & Effectiveness
+
+Since activation in 2018, the AoD has successfully neutralized dozens of probing attempts by rival corporations, independent hunters, and even a few over-curious GSC survey teams. No unauthorized individual has ever reached the Gate entrance while Yuri was present. The few who came close reported "losing time" and simply turned around, often with vague feelings of unease but no actionable intelligence.
+
+Yuri rarely comments on the system. During one unannounced inspection, she simply nodded at Yukino Mika and said, "...Good. Keep it that way." A rare gentle protectiveness underlies the design — the same instinct that makes her double bonuses for reactor engineers or leave salmon for stray cats along the cedar fence in Fukaborichō.
+
+The Area of Denial System perfectly embodies Yuri Corp's core doctrine: overwhelming superiority delivered from the shadows, with minimal exposure. It ensures that the blood history of the corporation — and the one place where the 141 cm shortstack with waist-length wavy black hair can truly drop every mask — remains untouched.
+
+---
+
+End of Yuri Corporation Archive

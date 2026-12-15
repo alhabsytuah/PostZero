@@ -1,0 +1,225 @@
+# IFM — International Concordat of Mages
+## Institutional Codex
+### Archive Reference: IFM Charter/Geneva Spire Council Registry/Arts & Magi-Tech Standards Board
+### Classification: Δ-Clearance — Tier-1 Academic, Certification & Conceptual Research Authority
+### Status: Operational (founded 2008, Geneva Safe Zone; mature partner under 2015 Triad Protocols)
+### Current as of October 2026
+---
+
+## 1. Official Identity
+Full Designation: International Concordat of Mages (IFM)
+Common Names: The Arcane Accord, Mana Scholars, The Floating Spire, the Spire
+Classification: Tier-1 Academic & Research Consortium with binding certification authority over high-tier mage practice and Magi-Tech standards. Not a military. Not a hunter guild. Not a rights court. IFM writes the rulebook for how mana and conceptual power are understood, taught, and safely used.
+Headquarters: Floating Citadel “Geneva” (Geneva Safe Zone) — heavily warded conceptual barrier lattice; limited spatial relocation capability in extreme crisis. Shared extraterritorial neighborhood with IHRI elements; coordination with IHA Singapore is diplomatic, not co-located.
+Current Leadership: Grand Archmagus Soren Lindqvist (high Elf lineage; chronological age ~187, apparent age mid-30s; head of the Geneva Spire Council).
+Internal Motto: Understand the current. Bind the excess. Teach the rest.
+
+Where GSC breaks threats and IHA licenses the breakers, IFM defines what the power is — AMR, Raw vs Purified Mana, lineage Arts, conceptual magic, and the ethical edge of all three.
+
+---
+
+## 2. Primordial Mandate
+1. Systematic study and codification of Anomalous Mana Radiation (AMR), Raw Mana vs Purified Mana, lineage-specific Arts, and conceptual magic.
+2. Certification and ranking of high-ranking mages and Arts support specialists (parallel to, not replacing, IHA hunter licenses).
+3. Magi-Tech standards in collaboration with states, GSC, IHA, IRDA, and industrial partners — materials affinity protocols, CRF theory, focus-integrated weapons doctrine.
+4. Restricted archives — grimoires, conceptual theory, forbidden-practice indexes, and ethical guidelines for mana use.
+5. Training of support mages, healers, barrier specialists, and conceptual researchers for hunter teams, Safe Zone infrastructure, and institutional posts.
+6. Bridge work between pre-Zero Earth science and refugee arcane knowledge (high-affinity lineages: Elf, Sankta, and others).
+7. Sanction partnership with IHRI when conceptual binding is an appropriate rights-enforcement tool.
+8. Far-site research — Lunar Peary Station and selected high-isolation labs for experiments too hazardous for Earth Safe Zones.
+
+IFM does not:
+- Command national armies or SMFs (GSC)
+- Issue ordinary hunter licenses or rank/license (IHA)
+- Run civil registration or settlement (DAIRA)
+- Adjudicate interspecies rights cases (IHRI) — though it may supply expert evidence
+- Contain Class-X anomalies as a primary mission (Arcadia) — it supplies theory and dampening tech
+- Manufacture RLF/ZLLB at industrial monopoly scale (Yuri Corp)
+
+---
+
+## 3. Founding & Maturation
+| Phase | Years | Event |
+| --- | --- | --- |
+| Precursors | 2003–2007 | Post-Wave mana studies; Originium→Mana transition crisis; emergency Arts safety desks |
+| Founding | 2008 | IFM chartered in Geneva — same settlement year as NATO→GSC and Rhodes Island |
+| Academy build-out | 2009–2014 | Geneva Academy flagship; regional academies; early Magi-Tech standards with industry |
+| Triad maturation | 2015 | Triad Protocols bind GSC, IFM, and IHA into documented information-sharing and mutual oversight |
+| Steady state | 2016–2026 | Peary Station lunar research; CRF/materials boards; ongoing Irregular Tier-0 theoretical frustration |
+
+The Concordat’s culture still carries Wave-era urgency: uncontrolled Raw Mana and unexamined conceptual practice killed cities. Scholarship is not optional decoration — it is infrastructure.
+
+---
+
+## 4. Leadership & Culture
+Grand Archmagus Soren Lindqvist leads with long-view pragmatism. A high Elf who survived early Gate-era chaos on his origin worldline and arrived with the 2003 Refugee Wave, he treats post-Zero Earth as another fragile system that must be studied, stabilized, and — when necessary — gently constrained by those who understand underlying law.
+
+Internal culture:
+- Scholarly hierarchy (academy ranks, publication prestige, archive clearance)
+- Residual arrogance toward “brute-force” physical paths — tempered by hard dependence on GSC/IHA when Breaks arrive
+- Genuine fear of conceptual excess and cognitohazard spillover
+- Chronic theoretical failure regarding Irregular Tier-0 individuals (especially Takahashi Yuri): Divinity-null registers as absence to conventional mana sensors; IFM models do not fully close
+
+The Spire Council is mixed-lineage by charter but Elf- and Sankta-heavy in senior theory posts — a political fact IHRI occasionally notes and IFM occasionally defends as “affinity distribution,” not discrimination.
+
+---
+
+## 5. Organizational Structure
+| Organ | Function |
+| --- | --- |
+| Geneva Spire Council | Apex academic-political body; elects/confirms Grand Archmagus; sets binding standards |
+| Office of the Grand Archmagus | External face; Triad liaison; emergency conceptual advisories to GSC/IHA |
+| Geneva Academy (flagship) | Highest-prestige teaching and research campus; produces senior mages and theorists |
+| Regional Academies | Continental teaching network; lower-tier certification; local Magi-Tech adaptation |
+| Arts Certification Board | Issues mage/support specialist credentials recognized by IHA for team composition |
+| Materials & Magi-Tech Board | Affinity testing protocols (with IRDA/Yuri process data); CRF emitter standards |
+| Restricted Archives | Forbidden and high-risk grimoires; conceptual theory under multi-key clearance |
+| Ethics & Practice Panel | Guidelines for mana use; interface with IHRI on conceptual sanctions; Arcadia data friction |
+| Far Research Directorate | Peary Station (Luna) and selected isolation labs; vacuum/Raw Mana experiments |
+| Field Integration Office | Embeds certified support mages into hunter teams, QGRU-adjacent roles, and Safe Zone grids |
+
+---
+
+## 6. Power Systems IFM Owns Intellectually
+| Domain | IFM role |
+| --- | --- |
+| AMR (Anomalous Mana Radiation) | Measurement standards (mAE), safe-exposure guidance, grid shielding theory |
+| Raw vs Purified Mana | Classification, industrial purification theory (implementation often Yuri/municipal) |
+| Lineage Arts | Codification of Sub-Race-linked practice without treating Sub-Race as separate species |
+| Conceptual magic | High-end, high-risk domain; temporary and costly; IFM defines limits and archives failures |
+| CRF/field emitters | Theory and certification; hardware often built by industry under IFM protocol |
+| Focus-integrated weapons | Doctrine for IFM-pattern arms (e.g. Arcane Sigil, Aetherward, Starweaver) used by Arts operators |
+| Originium→Mana historical transition | Archival and medical-historical partnership with Rhodes/DAIRA records |
+
+Conceptual power is always temporary and costly. IFM’s public and private doctrine insists that long-term civilization dominance still belongs to infrastructure (RLF, ZLLB, Gate-Oil, stable grids) — not to battlefield spectacle alone.
+
+---
+
+
+## 7. Arts Equations & Runes Research
+IFM does not treat Arts as pure intuition. The Concordat maintains its own formal research programs into Arts equations and runes — mathematical and symbolic systems that describe, predict, and constrain mana and conceptual practice. These programs are institutional property of the Spire Council and the Restricted Archives, not open folk tradition.
+
+### 7.1 Arts Equations
+Definition: Formal expressions that relate caster state, environmental mana, target resistance, and effect outcome. Equations are taught at Geneva Academy and regional academies; advanced forms are clearance-gated.
+
+| Layer | What it models | Who uses it |
+| --- | --- | --- |
+| Foundation equations | AMR load, Purified vs Raw throughput, basic projection loss over distance | All certified mages |
+| Lineage-adjusted equations | Sub-Race affinity modifiers (e.g. Sarkaz Arts density, Sankta structured light, Elf spatial finesse) without treating Sub-Race as a different species | Clinical and combat instructors |
+| Operational equations | Barrier thickness vs sustained Break pressure; healing throughput vs patient AMR burden; focus-weapon coupling efficiency | Field Integration Office, hunter–mage teams |
+| Conceptual equations | Temporary rule-edit cost, duration ceilings, backlash probability, cognitohazard coupling risk | Restricted Archives; senior archmagi only |
+| Null-boundary research | Why some signatures (Divinity-null, certain Irregular Tier-0 paths) return non-classifiable or zero readings | Ongoing; unsolved; published as open problems, not closed theory |
+
+Working principles (public teaching level):
+- Mana effects are lossy — projection always pays distance, interference, and caster fatigue.
+- Conceptual effects are costlier still — temporary, personal, and capable of damaging the caster’s long-term coherence if overused.
+- Equations do not grant power by themselves; they reduce catastrophic guesswork. A poorly trained caster with a perfect formula still fails. A gifted caster without discipline still kills bystanders.
+
+Industrial interface: Materials & Magi-Tech Board translates simplified equation outputs into CRF emitter ratings, focus crystal tolerances, and ammunition “mana-accelerated” performance bands used by GSC/IHA procurement.
+
+### 7.2 Runes Research
+Definition: Symbolic operators — inscribed, projected, or focus-embedded — that stabilize, route, or constrain Arts effects. IFM runes are a standardized scholarly system, distinct from private bloodline sigils and from black-market scrap marks.
+
+| Program | Purpose |
+| --- | --- |
+| Standard Rune Lexicon (SRL) | Teaching set for barriers, healing marks, warning seals, and basic focus engraving. Published to certified instructors. |
+| Operational Rune Sets | Combat and infrastructure packs — Gate-perimeter stabilizers, ambulance-mark protocols, QGRU emergency seals. Version-controlled by Field Integration Office. |
+| Restricted Rune Indices | Conceptual anchors, temporal dampeners, cognitohazard filters, multi-key archive locks. Multi-person clearance. Misuse is IHRI-reportable. |
+| Comparative Sigil Studies | Research into lineage-traditional marks vs SRL equivalents — documentation without forced erasure of cultural practice. |
+| Anti-pattern/Null runes | Experimental marks intended to fail safely, to detect Divinity-null interference, or to collapse unstable projections. High failure rate; Peary Station heavy use. |
+
+Rules of rune practice (Concordat doctrine):
+1. A rune is a constraint and a guide, not a wish.
+2. Unregistered combat runes on public Gate runs can void IFM certification and trigger IHA review.
+3. Conceptual-tier runes require dual authorization (Archives + Ethics Panel) outside declared emergencies.
+4. Cultural lineage marks are not banned; they are not automatically SRL-equivalent. Certification exams test SRL competence first.
+
+### 7.3 Research Organs
+| Organ | Focus |
+| --- | --- |
+| Equations Bureau | Derivation, peer review, teaching editions, industrial simplification |
+| Rune Lexicon Commission | SRL updates, operational packs, restricted indices |
+| Conceptual Mathematics Circle | High-clearance equation work; backlash models; cognitohazard coupling |
+| Null-Boundary Working Group | Irregular Tier-0 and Divinity-null anomalies; joint quiet notes with IHA tracking cells |
+| Peary Analytical Section | Vacuum tests of rune stability and equation edge cases too risky for Earth |
+
+### 7.4 What IFM Claims — and What It Does Not
+Claims:
+- Arts can be taught more safely with shared equations and runes than with pure apprenticeship secrecy.
+- Standardized runes reduce friendly-fire and civilian AMR incidents.
+- Conceptual practice without formal cost models is institutional negligence.
+
+Does not claim:
+- That equations capture Divinity-null or every Irregular path.
+- That SRL replaces all lineage tradition.
+- That a certified mage is equal to a Tier-0 wild card.
+- That Magi-Tech hardware is IFM-manufactured (industry builds; IFM rates and theorizes).
+
+### 7.5 Relation to Hunter Classification
+IHA Sub-Class tags (Elemental, Conceptual, Specialized, Non-Mana, etc.) assume IFM vocabulary for Arts-capable hunters. A “Caster/B/Elemental (Fire)” license line is meaningful because IFM equations and rune packs define what “Elemental (Fire)” is supposed to do under load. Non-Mana and full Irregular paths remain outside equation closure — tracked, not solved.
+
+---
+## 8. Peary Station (Lunar Far Research)
+Designation: IFM Peary Station (Lunar north-pole sector; permanent shadow zones for sensitive observation)
+Role: Conceptual magic research, relic analysis, theoretical dimensional engineering
+Why the Moon: Experiments that risk planetary backlash — unstable Gate relics, high-AMR entities, conceptual erosion fields, potential micro-rift work — are isolated in vacuum with minimal contamination path to Earth Safe Zones.
+Limits: Not a Class-X containment primary (Arcadia Mars Areas hold that extreme). Peary is research and analysis, with high-hazard labs and kill-switch discipline.
+
+---
+
+## 9. Certification vs IHA Licensing
+| Body | Issues | Meaning |
+| --- | --- | --- |
+| IHA | Hunter license + rank (E–S) | Legal right to run Gates as a hunter |
+| IFM | Mage/Arts specialist certification | Recognized competence in Arts practice, support roles, Magi-Tech operation |
+
+A combat mage typically holds both: IHA license for Gate work, IFM certification for Arts legitimacy and team billing. Pure researchers may hold IFM credentials without an active hunter license. IFM does not replace IHA; it specializes the Arts lane.
+
+---
+
+## 10. Relationships with Other Institutions
+| Institution | Relationship |
+| --- | --- |
+| GSC | Theory and barrier support in major Breaks; IFM advisors on conceptual threats; no command authority |
+| IHA | Certification partnership; joint hunter–mage team standards; occasional rank-table arguments |
+| IHRI | Sanction partner for conceptual binding; ethics friction over experimental practice |
+| DAIRA | Minimal day-to-day; cultural Arts heritage notes for Sub-Race communities |
+| Rhodes Island | Medical-Arts boundary work (Mana Burn, Echo-adjacent injury); shared clinical language |
+| Arcadia | Uneasy data partnership. IFM wants clean theory; Arcadia supplies dirty field truth. Grand Archmagus Lindqvist has privately worried that Arcadia methods “contaminate the sample” of reality |
+| Yuri Corporation | Magi-Tech and materials dialogue; IFM cannot model Divinity-null; professional distance from Cunabula |
+| IRDA | Materials affinity boards; Gate-resource sample analysis under protocol |
+| Member states | National academies often IFM-affiliated; state Arts units draw on Concordat standards |
+
+---
+
+## 11. The Irregular Problem
+IFM’s deepest institutional embarrassment is honest:
+- Takahashi Yuri’s Divinity-null path does not fit mana taxonomies
+- Other Tier-0 Irregulars (e.g. spatial-void or fear-dominion specialists) strain Class tables
+- Sensors return null, paradox, or non-classifiable signatures
+- Concordat doctrine still requires that such individuals be studied without ownership — IFM advises, IHA tracks, GSC decides force questions
+
+The Spire publishes carefully. It does not pretend closure where there is none.
+
+---
+
+## 12. Limits & Criticisms
+- Accused of Elf/Sankta capture at senior theory ranks
+- Accused of arrogance toward physical fighters who die holding lines IFM only models
+- Slow to release practical field kits when archives prefer perfect theory
+- Peary Station cost and secrecy draw GSC and IHRI scrutiny
+- Conceptual binding partnership with IHRI raises “weaponized scholarship” objections from pure Arts libertarians
+
+IFM’s answer is structural: uncontrolled conceptual practice has already killed enough people. The Spire would rather be resented than optional.
+
+---
+
+## 13. Current Status (October 2026)
+Under Grand Archmagus Soren Lindqvist, IFM remains the preeminent authority on mana theory and conceptual magic while quietly accepting that infrastructure powers (Yuri’s energy stack, GSC force, IHA mass licensing) shape daily survival more than any single grimoire.
+
+Geneva Academy still produces the world’s most sought-after barrier specialists and Magi-Tech officers. Peary Station still runs experiments Earth will not host. The Restricted Archives still require multi-key consent. And the Concordat still cannot fully write Takahashi Yuri into its equations — a permanent reminder that the rulebook is incomplete.
+
+Understand the current. Bind the excess. Teach the rest.
+
+---
+End of IFM Codex.

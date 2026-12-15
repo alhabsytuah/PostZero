@@ -1,0 +1,128 @@
+# DAIRA — Department of Anomalous Integration & Refugee Affairs
+## Institutional Codex
+### Archive Reference: DAIRA Charter/Wave Settlement Doctrine/Integration Compliance Registry
+### Classification: Δ-Clearance — Civil Integration & Refugee Governance
+### Status: Operational (founded 2003–2004 Wave emergency authority; permanent charter confirmed under 2008 settlement architecture)
+### Current as of October 2026
+---
+
+## 1. Official Identity
+Full Designation: Department of Anomalous Integration & Refugee Affairs (DAIRA)
+Common Names: DAIRA, Integration Office, Wave Authority (historical)
+Classification: Supranational civil integration agency. Not a military force. Not a hunter licensing body. Not a human-rights court (that is IHRI). DAIRA administers people, status, and settlement — the civil machinery that turned the 2003 Refugee Wave into a governed population rather than an unmanaged crisis.
+Headquarters: Shared neutral administrative complex in the Singapore Safe Zone (extraterritorial coordination zone shared with IHA and select IHRI facilities). Regional directorates in major Safe Zone clusters (North America, Europe, East Asia, South Asia, Africa, Latin America, Oceania).
+Leadership: Rotating Director-General appointed through member-state nomination and institutional confirmation (GSC observer seat; IHRI consultative seat). Day-to-day authority is bureaucratic, not personal-charisma based.
+Motto (internal): Settle. Register. Integrate.
+
+---
+
+## 2. Mandate
+DAIRA exists to:
+1. Register Terra-origin arrivals and their descendants under Main Race (Human)/Sub-Race trait frameworks.
+2. Settle Wave and post-Wave populations under even regional doctrine so no Safe Zone bloc carries chronic overpopulation.
+3. Issue and maintain civil status documents: citizenship pathways, residency, hybrid birth registration, Variant ID coordination with IHA.
+4. Administer integration compliance programs used by IHA (integration compliance factors), municipal housing priority, and national labor rules.
+5. Preserve Wave cultural memory under civil authority (Day of the Left Behind; Monument to the Left Behind; secondary markers in refugee-dense Safe Zones).
+6. Coordinate with IHRI on anti-discrimination and rights standards, and with GSC only when settlement security is at risk.
+
+DAIRA does not:
+- License hunters (IHA)
+- Command military forces (GSC)
+- Run anomalous containment (Arcadia)
+- Set mana theory (IFM)
+- Provide primary medical doctrine (Rhodes Island) — though it consumes Rhodes medical guidance for hybrid and Sub-Race health baselines
+
+---
+
+## 3. Founding Context
+| Phase | Years | What happened |
+| --- | --- | --- |
+| Emergency intake | 2003 | Breach Engine latch; ~3.000B Terra net arrivals over almost three months; cutoff 20 August 2003 |
+| Emergency authority | 2003–2007 | Ad hoc screening, quarantine, and placement under multi-state crisis desks |
+| Permanent charter | 2008–2009 | Settlement architecture year (NATO→GSC, IFM, Rhodes). DAIRA locked as standing civil agency |
+| Maturation | 2010–2015 | Even settlement doctrine, hybrid birth registration standards, Variant ID coordination with IHA (2009+) |
+| Steady state | 2016–2026 | Routine integration, memorial culture, compliance metrics feeding licensing records and municipal systems |
+
+The agency’s legitimacy rests on having prevented the Wave from becoming permanent unmanaged camps or single-region overload. Even settlement is treated as a survival policy, not a political preference.
+
+---
+
+## 4. Organizational Structure
+| Organ | Function |
+| --- | --- |
+| Office of the Director-General | Charter execution; member-state liaison; public face |
+| Registration & Status Bureau | Main Race/Sub-Race documentation; hybrid birth records; citizenship and residency pathways |
+| Settlement & Housing Directorate | Even regional placement doctrine; Safe Zone capacity tables; municipal coordination |
+| Integration Compliance Office | Metrics shared with IHA licensing (integration factors); labor and education quota interfaces |
+| Cultural Heritage & Memorial Office | Day of the Left Behind; Monument to the Left Behind; secondary markers; oral-history archives |
+| Medical Baseline Liaison | Interfaces with Rhodes Island on Sub-Race and hybrid health standards (does not run hospitals) |
+| IHRI Coordination Desk | Rights standards, anti-discrimination compliance, appeals handoff |
+| Regional Directorates | Six-to-seven continental/cluster offices implementing settlement and registration locally |
+
+---
+
+## 5. Core Doctrines
+
+### 5.1 Main Race/Sub-Race Registration
+All recognized Terra-origin lineages are registered as Main Race: Human (Homo sapiens) with a Sub-Race trait overlay (Sarkaz, Lupo, Ursus, Sankta, etc.). DAIRA forms are the civil source of truth for status documents; IHA Variant IDs and hunter licenses must not contradict DAIRA registration without formal appeal.
+
+### 5.2 Even Regional Settlement
+Safe Zone population load is managed by capacity, not raw land area. DAIRA/GSC joint tables prevent chronic overpopulation in any single bloc. Relocation incentives and housing priority are the soft tools; emergency redistribution is rare and politically costly.
+
+### 5.3 Hybrid Birth Registration
+Hybrid children (Human × Terran Sub-Race, or Sub-Race × Sub-Race under shared Main Race) are registered at birth. Roughly 42% of 2026 births are hybrid. DAIRA treats hybrid status as ordinary civil fact, not anomaly.
+
+### 5.4 Integration Compliance
+“Integration compliance” is a measurable administrative score used by:
+- IHA hunter rank, licensing standing, and municipal allocation calculations
+- Municipal housing and school priority
+- Some national employment rules in sensitive sectors
+
+It is not a loyalty test and not a combat rank. Abuse of compliance metrics is a recurring IHRI audit topic.
+
+### 5.5 Weaponized Coexistence Quotas
+Historical phrase for negotiated employment and service-sector participation targets for Terran and hybrid populations. Administered with IHRI oversight. DAIRA implements; IHRI judges fairness; IHA applies related license accommodations (gear, tails, ears, horns).
+
+---
+
+## 6. Relationships with Other Institutions
+| Institution | Relationship |
+| --- | --- |
+| IHRI | Closest partner. IHRI sets rights standards; DAIRA implements civil programs. Tension when compliance metrics feel punitive. Full partner codex: `IHRI Codex.txt`. |
+| IHA | Operational partner on Variant ID, hunter gear accommodations, and integration compliance factors. DAIRA does not license hunters. |
+| GSC | Security backstop when settlement areas face Gate Break or unrest. DAIRA has no command authority over GSC branches. |
+| Rhodes Island | Medical baseline and hybrid health guidance. DAIRA does not practice medicine. |
+| IFM | Minimal; cultural Arts heritage notes only. |
+| Arcadia | Almost none. Anomalous persons who are also refugees are still DAIRA civil subjects; containment is Arcadia’s lane. |
+| Yuri Corp/IRDA | Employer-side coordination on large Terran/hybrid workforces at Type-3 and industrial sites. DAIRA does not regulate corporate labor law beyond status documentation. |
+| Member states | DAIRA operates through national civil services. States retain citizenship law; DAIRA standardizes Wave-origin status recognition across borders. |
+
+---
+
+## 7. Memorial Culture
+| Element | Authority |
+| --- | --- |
+| Day of the Left Behind (20 August) | DAIRA Cultural Heritage Office |
+| Monument to the Left Behind | Primary monument under DAIRA; secondary markers in major refugee-dense Safe Zones |
+| Oral-history and family-search archives | DAIRA + municipal partners |
+
+Cutoff trauma (20 August 2003) remains central to Terra-origin identity. DAIRA’s role is civil remembrance, not military ceremony.
+
+---
+
+## 8. Limits & Criticisms
+- Accused by pure-stock factions of favoring Terran placement.
+- Accused by Terran advocacy groups of turning integration into a soft surveillance score.
+- Cannot override national citizenship refusal; can only standardize recognition of Wave-origin status.
+- Cannot stop private discrimination; IHRI litigation and municipal law carry that load.
+- Has no answer for Class-X anomalies wearing a refugee’s face — that is Arcadia + GSC.
+
+---
+
+## 9. Current Status (October 2026)
+DAIRA is a mature, unglamorous, indispensable bureaucracy. Global population 9.800 billion (Humans 5.100B/Terrans 3.650B/Hybrids 1.050B) sits on settlement tables DAIRA still maintains. Hybrid births continue at high share. The Wave is history; the paperwork is permanent.
+
+Secure the status. Settle the people. Keep the lists honest.
+
+---
+End of DAIRA Codex.
