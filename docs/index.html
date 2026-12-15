@@ -415,6 +415,51 @@
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
     .backdrop { display: none; }
 
+    /* ---------- Hover preview card (dossier) ---------- */
+    .hovercard {
+      position: fixed; z-index: 80; left: 0; top: 0; width: min(390px, calc(100vw - 24px)); max-height: calc(100vh - 24px);
+      padding: 15px 17px 13px; border-radius: 14px; pointer-events: none; overflow: hidden;
+      background: color-mix(in srgb, var(--panel) 91%, transparent);
+      -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+      border: 1px solid var(--line-2); box-shadow: var(--shadow);
+      opacity: 0; transform: translateY(6px) scale(.97); transition: opacity .18s, transform .24s var(--ease);
+    }
+    .hovercard.show { opacity: 1; transform: none; }
+    .hovercard::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, var(--cyan), var(--violet)); }
+    .hovercard.scan::after {
+      content: ""; position: absolute; left: 0; right: 0; top: -80px; height: 80px; pointer-events: none;
+      background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--cyan) 18%, transparent) 70%, color-mix(in srgb, var(--cyan) 50%, transparent));
+      animation: hc-scan .85s .05s var(--ease) 1 both;
+    }
+    @keyframes hc-scan { from { transform: translateY(0); opacity: 1; } to { transform: translateY(600px); opacity: 0; } }
+    .hc-top { display: flex; align-items: center; gap: 8px; font-size: .76rem; color: var(--faint); }
+    .hc-top .ico { width: 24px; height: 24px; border-radius: 7px; }
+    .hc-top .ico svg { width: 14px; height: 14px; }
+    .hc-top .badge { margin: 0 0 0 auto; }
+    .hc-title { margin: 9px 0 0; font-family: var(--font-display); font-weight: 600; font-size: 1.14rem; line-height: 1.25; color: var(--text); }
+    .hc-sec { margin-top: 10px; animation: hc-rise .38s var(--d, 0s) var(--ease) both; }
+    @keyframes hc-rise { from { opacity: 0; transform: translateY(6px); } }
+    .hc-ex { margin: 0; font-size: .86rem; line-height: 1.55; color: var(--dim); display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+    .hc-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; margin: 0; padding: 9px 12px; font-size: .8rem; border: 1px solid var(--line); border-radius: 9px; background: var(--panel-2); }
+    .hc-facts dt { color: var(--faint); }
+    .hc-facts dd { margin: 0; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hc-h { display: block; margin-bottom: 5px; font-family: var(--font-display); font-size: .74rem; color: var(--faint); }
+    .hc-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .hc-chip { max-width: 100%; padding: 2px 9px; border-radius: 999px; font-size: .74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 1px solid var(--line-2); background: var(--panel-2); color: var(--dim); }
+    .hc-chip.rel { border-color: color-mix(in srgb, var(--cyan) 40%, var(--line)); color: var(--text); }
+    .hc-chip.dim { border-style: dashed; color: var(--faint); }
+    .hc-meta { display: flex; flex-wrap: wrap; gap: 3px 12px; font-size: .75rem; color: var(--faint); }
+    .hc-tr { color: var(--cyan); }
+    .hc-ment { display: flex; align-items: center; gap: 7px; font-size: .78rem; color: var(--violet); }
+    :root[data-theme="dark"] .hc-ment { color: color-mix(in srgb, var(--violet) 70%, #fff); }
+    .hc-ment svg { width: 15px; height: 15px; flex: none; }
+    .hc-foot { display: flex; align-items: center; gap: 6px; margin-top: 12px; padding-top: 9px; border-top: 1px solid var(--line); font-size: .74rem; color: var(--faint); }
+    .hc-foot svg { width: 13px; height: 13px; color: var(--cyan); }
+    .hc-skel { display: grid; gap: 7px; margin-top: 12px; }
+    .hc-skel i { display: block; height: 9px; border-radius: 5px; background: linear-gradient(90deg, var(--panel-2), color-mix(in srgb, var(--cyan) 18%, var(--panel-2)), var(--panel-2)); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; }
+    .hc-skel i:nth-child(2) { width: 88%; } .hc-skel i:nth-child(3) { width: 58%; }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+
     /* ---------- Responsive ---------- */
     @media (max-width: 1180px) {
       .layout { grid-template-columns: 260px minmax(0, 1fr); }
@@ -500,6 +545,7 @@
   <button class="icon-btn to-top" id="toTop" type="button" aria-label="Back to top">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
   </button>
+  <div class="hovercard" id="hovercard" role="tooltip" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status"></div>
   <noscript><p style="padding:24px">This wiki needs JavaScript to load articles from GitHub.<br>Wiki ini membutuhkan JavaScript untuk memuat artikel dari GitHub.</p></noscript>
 
@@ -563,7 +609,7 @@
       lang: (() => { try { const l = localStorage.getItem("pz:lang"); if (l === "id" || l === "en") return l; } catch (e) {} return /^id\b/i.test(navigator.language || "") ? "id" : "en"; })()
     };
     const $ = (id) => document.getElementById(id);
-    const main = $("main"), rail = $("rail"), sidebar = $("sidebar");
+    const main = $("main"), rail = $("rail"), sidebar = $("sidebar"), hc = $("hovercard");
     let reduceMotion = document.documentElement.dataset.motion === "off";
     const savedMotion = () => { try { return localStorage.getItem("pz:motion"); } catch (e) { return null; } };
 
@@ -607,7 +653,11 @@
         toastCopied: "Link copied", toastCopyFail: "Copy failed", toastAnimOn: "Animations on", toastAnimOff: "Animations off",
         clangAria: "Article language", clangOrig: "Original", clangId: "Indonesian", statusTrans: "Indonesian translations",
         trNote: "Machine-translated into Indonesian by AI from the English original, so some phrasing may be off.", trBack: "View original",
-        noTrNote: "This article hasn't been translated yet, so it's shown in English."
+        noTrNote: "This article hasn't been translated yet, so it's shown in English.",
+        hcTr: "Indonesian translation available",
+        hcOutline: "In this article", hcRelated: "Related", hcMore: "+{n} more", hcOpen: "Click to read",
+        hcMentioned: (v) => `Mentioned in ${v.n} other article${v.n === 1 ? "" : "s"}`,
+        hcSections: (v) => `${v.n} section${v.n === 1 ? "" : "s"}`, hcTables: (v) => `${v.n} table${v.n === 1 ? "" : "s"}`
       },
       id: {
         "sec:World & Lore": "Dunia & Lore", "sec:Factions & Organizations": "Faksi & Organisasi",
@@ -647,7 +697,10 @@
         toastCopied: "Tautan disalin", toastCopyFail: "Gagal menyalin", toastAnimOn: "Animasi diaktifkan", toastAnimOff: "Animasi dimatikan",
         clangAria: "Bahasa artikel", clangOrig: "Asli", clangId: "Indonesia", statusTrans: "Terjemahan Indonesia",
         trNote: "Diterjemahkan otomatis oleh AI dari versi bahasa Inggris, jadi sebagian bahasanya mungkin terasa kurang pas.", trBack: "Lihat versi asli",
-        noTrNote: "Artikel ini belum diterjemahkan, jadi ditampilkan dalam bahasa aslinya (Inggris)."
+        noTrNote: "Artikel ini belum diterjemahkan, jadi ditampilkan dalam bahasa aslinya (Inggris).",
+        hcTr: "Tersedia dalam bahasa Indonesia",
+        hcOutline: "Isi artikel", hcRelated: "Terkait", hcMore: "+{n} lagi", hcOpen: "Klik untuk membaca",
+        hcMentioned: "Disebut di {n} artikel lain", hcSections: "{n} bagian", hcTables: "{n} tabel"
       }
     };
     function t(key, vars) {
@@ -791,7 +844,7 @@
           </div>
           <div class="grp-body"><ul>${items.map((f) => {
             const dup = S.dupTitles.has(cleanTitle(f).toLowerCase());
-            return `<li><a href="#file=${enc(f)}" class="${f === S.activeFile ? "active" : ""}" title="${esc(cleanTitle(f))}"><span>${esc(cleanTitle(f))}</span>${dup ? `<span class="tag">${isTxt(f) ? "txt" : "md"}</span>` : ""}</a></li>`;
+            return `<li><a href="#file=${enc(f)}" class="${f === S.activeFile ? "active" : ""}"><span>${esc(cleanTitle(f))}</span>${dup ? `<span class="tag">${isTxt(f) ? "txt" : "md"}</span>` : ""}</a></li>`;
           }).join("")}</ul></div>
         </section>`;
       }
@@ -811,6 +864,7 @@
     }
 
     function route() {
+      hcHide();
       document.body.classList.remove("drawer-open");
       closeResults();
       const h = location.hash;
@@ -1210,6 +1264,194 @@
     }
 
     /* ================= Events ================= */
+    /* ================= Hover preview card (dossier) ================= */
+    const hcState = { file: null, el: null, timer: 0, hideTimer: 0, x: 0, y: 0 };
+    const hcCache = new Map();
+
+    const mdClean = (x) => x
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+      .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, a, b) => b || a)
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+      .replace(/<[^>]+>/g, "").replace(/[*_`~]/g, "").replace(/\s+/g, " ").trim();
+    const cutTo = (x, n) => (x.length > n ? x.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : x);
+
+    // "**Role:** value", "- **Role**: value" or "Role: value"
+    function factOf(line) {
+      let m = line.match(/^\s*(?:[-*+]\s+)?\*\*\s*([^*:]{2,28}?)\s*:?\s*\*\*\s*:?\s*(\S.*)$/);
+      if (!m) m = line.match(/^\s*(?:[-*+]\s+)?([A-Z][\w &/'-]{1,26}):\s+(\S.*)$/);
+      if (!m || /^https?/i.test(m[1]) || !/[\p{L}\p{N}]/u.test(m[2])) return null;
+      return [mdClean(m[1]).replace(/:$/, ""), mdClean(m[2])];
+    }
+
+    function excerpt(src, max) {
+      const paras = src.split(/\n\s*\n/).map((raw) => {
+        const lines = raw.split("\n").filter((l) => !/^\s*(#{1,6}\s|\||[-*_]{3,}\s*$)/.test(l));
+        if (lines.filter((l) => factOf(l)).length >= 2) return null;       // a block of key: value lines is not a summary
+        const plain = mdClean(lines.map((l) => l.replace(/^\s*>\s?/, "")).join(" ").replace(/(^|\s)(?:[-+]|\d+\.)\s+/g, "$1"));
+        return plain.length >= 40 ? { plain, list: /^\s*(?:[-*+]|\d+\.)\s/.test(raw) } : null;
+      }).filter(Boolean);
+      const pick = paras.find((p) => !p.list) || paras[0];
+      return pick ? cutTo(pick.plain, max) : "";
+    }
+
+    function analyze(key, text) {
+      if (hcCache.has(key)) return hcCache.get(key);
+      const src = text.replace(/^\uFEFF/, "").replace(/^---[\s\S]*?\n---\s*\n/, "").replace(/```[\s\S]*?```|~~~[\s\S]*?~~~/g, "");
+      const lines = src.split("\n");
+
+      const h2 = [], h3 = [];
+      for (const l of lines) {
+        let m = l.match(/^##\s+(.+?)\s*#*\s*$/); if (m) h2.push(cutTo(mdClean(m[1]).replace(/^\d+[.)]\s+/, ""), 34));
+        else if ((m = l.match(/^###\s+(.+?)\s*#*\s*$/))) h3.push(cutTo(mdClean(m[1]).replace(/^\d+[.)]\s+/, ""), 34));
+      }
+      const outline = (h2.length ? h2 : h3).filter(Boolean);
+
+      const facts = [], seen = new Set();
+      const add = (k, v) => {
+        if (facts.length >= 4 || !k || !v || k.length > 28 || v.length < 2 || seen.has(k.toLowerCase())) return;
+        seen.add(k.toLowerCase()); facts.push([k, cutTo(v, 58)]);
+      };
+      for (const l of lines.slice(0, 140)) { const f = factOf(l); if (f) add(f[0], f[1]); }
+      if (facts.length < 3) {           // two-column table: first column is the label
+        const start = lines.findIndex((l, i) => i < 120 && /^\s*\|.*\|\s*$/.test(l));
+        if (start >= 0) {
+          const rows = [];
+          for (let i = start; i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i]); i++) {
+            if (/^[\s|:-]+$/.test(lines[i])) continue;
+            rows.push(lines[i].trim().replace(/^\||\|$/g, "").split("|").map((c) => mdClean(c)));
+          }
+          if (rows.length > 1 && rows[0].length === 2) rows.slice(1).forEach((r) => add(r[0], r[1]));
+        }
+      }
+
+      const res = {
+        ex: excerpt(src, 320), facts, outline,
+        sections: h2.length || h3.length,
+        tables: lines.filter((l) => l.includes("|") && /^[\s|:-]+$/.test(l) && l.includes("---")).length,
+        words: (text.trim().match(/\S+/g) || []).length
+      };
+      hcCache.set(key, res);
+      return res;
+    }
+
+    // other articles whose (multi-word) titles appear in this text, most mentioned first
+    function relatedTo(file, text) {
+      const out = [];
+      for (const f of S.files) {
+        const title = cleanTitle(f);
+        if (f === file || !title.includes(" ") || title.length < 6) continue;
+        let n = 0, i = -1;
+        while ((i = text.indexOf(title, i + 1)) !== -1 && n < 50) n++;
+        if (n) out.push({ f, n });
+      }
+      return out.sort((a, b) => b.n - a.n).slice(0, 4);
+    }
+    // how many other (already loaded) articles mention this one by name
+    function mentionedIn(file) {
+      const title = cleanTitle(file);
+      if (!title.includes(" ")) return 0;
+      let n = 0;
+      for (const f of S.files) { if (f === file) continue; const tx = S.text.get(f); if (tx && tx.includes(title)) n++; }
+      return n;
+    }
+
+    function hcPlace() {
+      const el = hcState.el; if (!el) return;
+      const r = el.getBoundingClientRect(), w = hc.offsetWidth, h = hc.offsetHeight, vw = innerWidth, vh = innerHeight;
+      const side = !!el.closest("#sidebar");
+      let x, y;
+      if (side) { x = r.right + 14; y = r.top + r.height / 2 - h / 2; }
+      else {
+        x = hcState.x + 14;
+        y = r.height < 70 ? r.bottom + 10 : hcState.y + 18;
+        if (y + h > vh - 12) y = r.height < 70 ? r.top - h - 10 : hcState.y - h - 14;
+      }
+      if (x + w > vw - 12) x = side ? Math.max(12, r.left - w - 14) : Math.max(12, hcState.x - w - 14);
+      x = Math.min(Math.max(12, x), Math.max(12, vw - w - 12));
+      y = Math.min(Math.max(side ? 68 : 12, y), Math.max(12, vh - h - 12));
+      hc.style.left = Math.round(x) + "px"; hc.style.top = Math.round(y) + "px";
+    }
+
+    const HC_RADAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>';
+    const HC_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+    function hcShow(file, el) {
+      hcState.file = file; hcState.el = el;
+      const cat = categorize(file), sec = secOf(cat), hasTr = S.trans.has(file);
+      const lang = S.lang === "id" && hasTr ? "id" : "en";
+      const key = lang === "id" ? "id:" + file : file;
+      const head = `<div class="hc-top">${sec ? `<span class="ico">${ICONS[sec.icon]}</span>` : ""}<span>${esc(catName(cat))}</span><span class="badge">${isTxt(file) ? "TXT" : "Markdown"}</span></div>
+        <div class="hc-title">${esc(cleanTitle(file))}</div>`;
+
+      const fill = (text) => {
+        if (hcState.file !== file) return;
+        const a = analyze(key, text), rel = relatedTo(file, text), ment = mentionedIn(file);
+        let i = 0;
+        const block = (h) => `<div class="hc-sec" style="--d:${(0.05 * i++).toFixed(2)}s">${h}</div>`;
+        const chips = a.outline.slice(0, 5), more = a.outline.length - chips.length;
+        const stats = [t("minRead", { m: Math.max(1, Math.round(a.words / 200)) }), t("words", { w: a.words.toLocaleString() })];
+        if (a.sections) stats.push(t("hcSections", { n: a.sections }));
+        if (a.tables) stats.push(t("hcTables", { n: a.tables }));
+        hc.innerHTML = head
+          + (a.ex ? block(`<p class="hc-ex">${esc(a.ex)}</p>`) : "")
+          + (a.facts.length ? block(`<dl class="hc-facts">${a.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`) : "")
+          + (chips.length ? block(`<span class="hc-h">${esc(t("hcOutline"))}</span><div class="hc-chips">${chips.map((o) => `<span class="hc-chip">${esc(o)}</span>`).join("")}${more > 0 ? `<span class="hc-chip dim">${esc(t("hcMore", { n: more }))}</span>` : ""}</div>`) : "")
+          + (rel.length ? block(`<span class="hc-h">${esc(t("hcRelated"))}</span><div class="hc-chips">${rel.map((r) => `<span class="hc-chip rel">${esc(cleanTitle(r.f))}</span>`).join("")}</div>`) : "")
+          + block(`<div class="hc-meta">${stats.map((x) => `<span>${esc(x)}</span>`).join("")}${hasTr ? `<span class="hc-tr">${esc(t("hcTr"))}</span>` : ""}</div>`)
+          + (ment ? block(`<div class="hc-ment">${HC_RADAR}<span>${esc(t("hcMentioned", { n: ment }))}</span></div>`) : "")
+          + `<div class="hc-foot">${HC_ARROW}<span>${esc(t("hcOpen"))}</span></div>`;
+        hcPlace();
+      };
+
+      if (S.text.has(key)) fill(S.text.get(key));
+      else {
+        hc.innerHTML = head + `<div class="hc-skel"><i></i><i></i><i></i></div>`;
+        getText(file, lang).then(fill).catch(() => { if (hcState.file === file) { const sk = hc.querySelector(".hc-skel"); if (sk) sk.remove(); hcPlace(); } });
+      }
+      hcPlace();
+      hc.classList.remove("scan"); void hc.offsetWidth; hc.classList.add("scan");
+      hc.classList.add("show");
+    }
+
+    function hcHide() {
+      clearTimeout(hcState.timer); clearTimeout(hcState.hideTimer);
+      hcState.file = null; hcState.el = null;
+      hc.classList.remove("show");
+    }
+
+    function initHoverCard() {
+      const link = (n) => (n && n.closest ? n.closest('a[href^="#file="]') : null);
+      const fileOf = (a) => { try { return findFile(decodeURIComponent(a.getAttribute("href").slice(6))); } catch (e) { return null; } };
+      if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        document.addEventListener("pointerover", (e) => {
+          hcState.x = e.clientX; hcState.y = e.clientY;
+          const a = link(e.target); if (!a) return;
+          clearTimeout(hcState.hideTimer);
+          if (a === hcState.el) return;
+          const f = fileOf(a); if (!f) return;
+          clearTimeout(hcState.timer);
+          hcState.timer = setTimeout(() => hcShow(f, a), hc.classList.contains("show") ? 50 : 280);
+        });
+        document.addEventListener("pointerout", (e) => {
+          const a = link(e.target); if (!a || a.contains(e.relatedTarget)) return;
+          clearTimeout(hcState.timer);
+          hcState.hideTimer = setTimeout(hcHide, 80);
+        });
+      }
+      // keyboard users get the same preview on focus
+      document.addEventListener("focusin", (e) => {
+        const a = link(e.target); if (!a || !a.matches(":focus-visible")) return;
+        const f = fileOf(a); if (!f) return;
+        const r = a.getBoundingClientRect(); hcState.x = r.left + 20; hcState.y = r.bottom;
+        hcShow(f, a);
+      });
+      document.addEventListener("focusout", (e) => { if (link(e.target)) hcHide(); });
+      window.addEventListener("scroll", hcHide, { passive: true });
+      sidebar.addEventListener("scroll", hcHide, { passive: true });
+      document.addEventListener("pointerdown", hcHide);
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") hcHide(); });
+    }
+
     function applyStatic() {
       document.documentElement.lang = S.lang;
       const set = (id, attrs) => { const el = $(id); if (el) for (const k in attrs) el.setAttribute(k, attrs[k]); };
@@ -1229,7 +1471,7 @@
     }
 
     function setLang(lang) {
-      S.lang = lang;
+      S.lang = lang; hcHide();
       try { localStorage.setItem("pz:lang", lang); } catch (e) {}
       applyStatic(); buildNav(); updateNav(); closeResults();
       if (!S.files.length) return;
@@ -1340,6 +1582,7 @@
       applyStatic();
       buildNav();
       bind();
+      initHoverCard();
       S.files = (await loadFileList()).filter((f) => !EXCLUDE.has(f));
       buildIndexMaps();
       await loadManifest();
