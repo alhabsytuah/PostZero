@@ -513,11 +513,14 @@
       "Major Entities & International Level Groups Appendix.md", "Major Gates Location Registry.md",
       "Mars Habitable Complex Proposal.md", "Military Data.md", "Mizuno Group.md", "NemTex USA.md", "Otoboshi Group.md",
       "Post-Zero Extended Periodic Table.md", "README.md", "Refugees Races.md", "Rhodes Island Pharmaceuticals.md",
-      "Ryuuge Kisaki.txt", "S-Rank Hunters Registry.md", "S-Rank Hunters Registry.txt", "Sorasaki Hina.txt",
+      "Ryuuge Kisaki.txt", "S-Rank Hunters Registry.md", "Sorasaki Hina.txt",
       "Suzuran (Lisa).md", "Tachibana Conglomerate Group.md", "Tachibana Mirei.txt", "Tamara Mizuki.txt", "Terminology.md",
       "Terra Origin Universe Codex.txt", "The House.md", "The Multiverse Theory Index.md", "Timeline Chronology Codex.md",
       "Vehicle.md", "World Setting.md", "Yukino Mika.txt", "Yuna Takahashi.txt", "Yuri Takahashi.txt", "Yuri's Corporation.txt"
     ];
+
+    // Files hidden from the wiki (e.g. duplicates of another article)
+    const EXCLUDE = new Set(["S-Rank Hunters Registry.txt"]);
 
     const CHARACTERS = new Set([
       "yukino mika", "yuna takahashi", "yuri takahashi", "tachibana mirei",
@@ -1144,7 +1147,7 @@
     async function init() {
       buildNav();
       bind();
-      S.files = await loadFileList();
+      S.files = (await loadFileList()).filter((f) => !EXCLUDE.has(f));
       buildIndexMaps();
       route();
       startIndexing();
