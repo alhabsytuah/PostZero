@@ -373,6 +373,13 @@
     .content-body tbody tr:hover { background: color-mix(in srgb, var(--cyan) 6%, transparent); }
     .raw { margin: 0; white-space: pre-wrap; word-break: break-word; font-family: var(--font-mono); font-size: .88rem; line-height: 1.65; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
 
+    .tr-note {
+      display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      margin: 0 0 18px; padding: 10px 14px; border-radius: 10px; font-size: .88rem; color: var(--dim);
+      border: 1px solid color-mix(in srgb, var(--violet) 40%, var(--line));
+      background: color-mix(in srgb, var(--violet) 9%, transparent);
+    }
+    .tr-note.plain { border-color: var(--line); background: var(--panel-2); }
     .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 34px; }
     .pager a { display: block; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--text); transition: border-color .25s, transform .25s var(--ease); }
     .pager a:hover { border-color: var(--cyan); text-decoration: none; transform: translateY(-2px); }
@@ -552,7 +559,7 @@
       activeFile: "", activeCat: "", query: "",
       collapsed: new Set(), view: {}, token: 0,
       indexDone: 0, indexTotal: 0,
-      stopGate: null, spy: null, onScroll: null, selRes: -1,
+      stopGate: null, spy: null, onScroll: null, selRes: -1, trans: new Set(), clang: {},
       lang: (() => { try { const l = localStorage.getItem("pz:lang"); if (l === "id" || l === "en") return l; } catch (e) {} return /^id\b/i.test(navigator.language || "") ? "id" : "en"; })()
     };
     const $ = (id) => document.getElementById(id);
@@ -589,7 +596,7 @@
         catEmpty: "No articles in this section match your filter.", sectionTitle: "Section",
         showing: "Showing {a} of {b} articles", backHome: "Back to home",
         errCrumb: "Error", errBody: "This file could not be loaded from GitHub ({e}). Check your connection, or confirm the file still exists in the repository.",
-        retry: "Try again", openGh: "Open on GitHub",
+        retry: "Try again",
         badgeTxt: "TXT document", badgeMd: "Markdown codex", minRead: "{m} min read", words: "{w} words",
         viewMode: "View mode", fmt: "Formatted", raw: "Raw", copyLink: "Copy link",
         pagerAria: "Neighbouring articles", prev: "Previous", next: "Next",
@@ -597,7 +604,10 @@
         details: "Article details", fileLbl: "File", sectionLbl: "Section", lengthLbl: "Length",
         nfTitle: "Article not found", nfBody: "There is no file named {name} in the repository list.",
         resMore: "{n} matches, showing the first 12. ", resPending: "Still indexing article text ({a} of {b}).", resDone: "All article text is searchable.",
-        toastCopied: "Link copied", toastCopyFail: "Copy failed", toastAnimOn: "Animations on", toastAnimOff: "Animations off"
+        toastCopied: "Link copied", toastCopyFail: "Copy failed", toastAnimOn: "Animations on", toastAnimOff: "Animations off",
+        clangAria: "Article language", clangOrig: "Original", clangId: "Indonesian", statusTrans: "Indonesian translations",
+        trNote: "Machine-translated into Indonesian by AI from the English original, so some phrasing may be off.", trBack: "View original",
+        noTrNote: "This article hasn't been translated yet, so it's shown in English."
       },
       id: {
         "sec:World & Lore": "Dunia & Lore", "sec:Factions & Organizations": "Faksi & Organisasi",
@@ -626,7 +636,7 @@
         catEmpty: "Tidak ada artikel di bagian ini yang cocok dengan filtermu.", sectionTitle: "Bagian",
         showing: "Menampilkan {a} dari {b} artikel", backHome: "Kembali ke beranda",
         errCrumb: "Terjadi kesalahan", errBody: "File ini tidak bisa dimuat dari GitHub ({e}). Periksa koneksi internetmu, atau pastikan file-nya masih ada di repositori.",
-        retry: "Coba lagi", openGh: "Buka di GitHub",
+        retry: "Coba lagi",
         badgeTxt: "Dokumen TXT", badgeMd: "Codex Markdown", minRead: "{m} menit baca", words: "{w} kata",
         viewMode: "Mode tampilan", fmt: "Terformat", raw: "Mentah", copyLink: "Salin tautan",
         pagerAria: "Artikel sebelum dan sesudahnya", prev: "Sebelumnya", next: "Berikutnya",
@@ -634,7 +644,10 @@
         details: "Detail artikel", fileLbl: "File", sectionLbl: "Bagian", lengthLbl: "Panjang",
         nfTitle: "Artikel tidak ditemukan", nfBody: "Tidak ada file bernama {name} di daftar repositori.",
         resMore: "{n} hasil, menampilkan 12 teratas. ", resPending: "Isi artikel masih diindeks ({a} dari {b}).", resDone: "Seluruh isi artikel sudah bisa dicari.",
-        toastCopied: "Tautan disalin", toastCopyFail: "Gagal menyalin", toastAnimOn: "Animasi diaktifkan", toastAnimOff: "Animasi dimatikan"
+        toastCopied: "Tautan disalin", toastCopyFail: "Gagal menyalin", toastAnimOn: "Animasi diaktifkan", toastAnimOff: "Animasi dimatikan",
+        clangAria: "Bahasa artikel", clangOrig: "Asli", clangId: "Indonesia", statusTrans: "Terjemahan Indonesia",
+        trNote: "Diterjemahkan otomatis oleh AI dari versi bahasa Inggris, jadi sebagian bahasanya mungkin terasa kurang pas.", trBack: "Lihat versi asli",
+        noTrNote: "Artikel ini belum diterjemahkan, jadi ditampilkan dalam bahasa aslinya (Inggris)."
       }
     };
     function t(key, vars) {
@@ -682,16 +695,29 @@
     }
 
     /* ================= Data ================= */
-    function getText(file) {
-      if (S.text.has(file)) return Promise.resolve(S.text.get(file));
+    // lang "id" reads translations/id/<file>; anything else reads the English original
+    function getText(file, lang) {
+      const key = lang === "id" ? "id:" + file : file;
+      if (S.text.has(key)) return Promise.resolve(S.text.get(key));
       getText.q = getText.q || new Map();
-      if (getText.q.has(file)) return getText.q.get(file);
-      const p = fetch(RAW + enc(file))
+      if (getText.q.has(key)) return getText.q.get(key);
+      const url = RAW + (lang === "id" ? "translations/id/" : "") + enc(file);
+      const p = fetch(url)
         .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
-        .then((t) => { S.text.set(file, t); getText.q.delete(file); return t; })
-        .catch((e) => { getText.q.delete(file); throw e; });
-      getText.q.set(file, p);
+        .then((txt) => { S.text.set(key, txt); getText.q.delete(key); return txt; })
+        .catch((e) => { getText.q.delete(key); throw e; });
+      getText.q.set(key, p);
       return p;
+    }
+
+    async function loadManifest() {
+      S.trans = new Set();
+      try {
+        const r = await fetch(RAW + "translations/id/manifest.json");
+        if (!r.ok) return;
+        const m = await r.json();
+        Object.keys(m.files || {}).forEach((f) => { if (S.files.includes(f)) S.trans.add(f); });
+      } catch (e) { /* no translations published yet */ }
     }
 
     async function loadFileList() {
@@ -720,13 +746,15 @@
     }
 
     function startIndexing() {
-      const queue = S.files.filter((f) => !S.text.has(f));
-      S.indexTotal = S.files.length; S.indexDone = S.files.length - queue.length;
+      const tasks = S.files.map((f) => [f, "en"]);
+      S.files.forEach((f) => { if (S.trans.has(f)) tasks.push([f, "id"]); });
+      const queue = tasks.filter(([f, l]) => !S.text.has(l === "id" ? "id:" + f : f));
+      S.indexTotal = tasks.length; S.indexDone = tasks.length - queue.length;
       updateIndexStatus();
       const worker = async () => {
         while (queue.length) {
-          const f = queue.shift();
-          try { await getText(f); } catch (e) { S.failed.add(f); }
+          const [f, l] = queue.shift();
+          try { await getText(f, l); } catch (e) { S.failed.add(l + ":" + f); }
           S.indexDone++; updateIndexStatus();
         }
       };
@@ -844,10 +872,7 @@
           ${SECTIONS.map((s) => `<p>${esc(secShort(s.id))}: <b>${filesIn(s.id).length}</b></p>`).join("")}
           <p>${esc(t("statusFileList"))}: <b>${esc(S.source === "live" ? t("fileLive") : t("fileSnap"))}</b></p>
           <p>${esc(t("statusSearch"))}: <b class="idx-status"></b></p>
-        </div>
-        <div class="box">
-          <h3>${esc(t("sourceTitle"))}</h3>
-          <p><a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">${OWNER}/${REPO}</a></p>
+          <p>${esc(t("statusTrans"))}: <b>${S.trans.size}/${S.files.length}</b></p>
         </div>`;
       updateIndexStatus();
       window.scrollTo(0, 0);
@@ -998,7 +1023,7 @@
         let p; try { p = decodeURIComponent(href.split("#")[0].split("?")[0]); } catch (e) { p = href; }
         const f = findFile(p.replace(/^\.?\//, "").split("/").pop());
         if (f) a.setAttribute("href", `#file=${enc(f)}`);
-        else { a.setAttribute("href", `${REPO_URL}/blob/${BRANCH}/${p.replace(/^\.?\//, "")}`); a.target = "_blank"; a.rel = "noopener noreferrer"; }
+        else a.replaceWith(document.createTextNode(a.textContent)); // not a wiki article: show as plain text, no outbound link
       });
       box.querySelectorAll("img[src]").forEach((img) => {
         const s = img.getAttribute("src");
@@ -1020,20 +1045,28 @@
         rail.innerHTML = "";
       }
 
+      const hasTr = S.trans.has(file);
+      let eff = S.clang[file] || (S.lang === "id" && hasTr ? "id" : "en");
+      if (eff === "id" && !hasTr) eff = "en";
       let text;
-      try { text = await getText(file); }
+      try {
+        try { text = await getText(file, eff); }
+        catch (e1) { if (eff !== "id") throw e1; eff = "en"; text = await getText(file, "en"); }
+      }
       catch (err) {
         if (token !== S.token) return;
         setView(`<div class="article"><div class="crumb"><a href="#home">PostZero Wiki</a> &rsaquo; ${esc(t("errCrumb"))}</div>
           <h1 class="article-title">${esc(cleanTitle(file))}</h1>
           <p style="color:var(--dim)">${esc(t("errBody", { e: err.message }))}</p>
-          <p><button class="btn small" type="button" data-retry>${esc(t("retry"))}</button>
-          <a class="btn small" href="${REPO_URL}/blob/${BRANCH}/${enc(file)}" target="_blank" rel="noopener noreferrer">${esc(t("openGh"))}</a></p></div>`);
+          <p><button class="btn small" type="button" data-retry>${esc(t("retry"))}</button></p></div>`);
         return;
       }
       if (token !== S.token) return;
 
       const plain = isTxt(file);
+      const note = eff === "id"
+        ? `<div class="tr-note"><span>${esc(t("trNote"))}</span><button class="btn small" type="button" data-clang="en">${esc(t("trBack"))}</button></div>`
+        : (S.lang === "id" && !hasTr ? `<div class="tr-note plain"><span>${esc(t("noTrNote"))}</span></div>` : "");
       const mode = S.view[file] || (plain ? "raw" : "formatted");
       const body = mode === "raw" ? `<pre class="raw">${esc(text)}</pre>` : renderMarkdown(text, plain);
       const words = (text.trim().match(/\S+/g) || []).length;
@@ -1053,12 +1086,15 @@
               <span class="badge">${esc(t("words", { w: words.toLocaleString() }))}</span>
             </div>
             <div class="article-actions">
+              ${hasTr ? `<div class="seg" role="group" aria-label="${esc(t("clangAria"))}"><button type="button" data-clang="en" aria-pressed="${eff === "en"}">${esc(t("clangOrig"))}</button><button type="button" data-clang="id" aria-pressed="${eff === "id"}">${esc(t("clangId"))}</button></div>` : ""}
               <div class="seg" role="group" aria-label="${esc(t("viewMode"))}">
                 <button type="button" data-view="formatted" aria-pressed="${mode === "formatted"}">${esc(t("fmt"))}</button>
                 <button type="button" data-view="raw" aria-pressed="${mode === "raw"}">${esc(t("raw"))}</button>
               </div>
+              <button class="btn small" type="button" data-copy>${esc(t("copyLink"))}</button>
             </div>
           </header>
+          ${note}
           <div id="tocInline"></div>
           <div class="content-body" id="body">${body}</div>
           <nav class="pager" aria-label="${esc(t("pagerAria"))}">
@@ -1137,9 +1173,12 @@
       for (const f of S.files) {
         const t = cleanTitle(f).toLowerCase(), ti = t.indexOf(ql);
         let score = ti === 0 ? 0 : ti > 0 ? 1 : null, snip = "";
-        if (ql.length >= 2 && S.text.has(f)) {
-          const txt = S.text.get(f), i = txt.toLowerCase().indexOf(ql);
-          if (i >= 0) { snip = snippet(txt, i, ql.length); if (score === null) score = 2; }
+        if (ql.length >= 2) {
+          for (const key of (S.lang === "id" ? ["id:" + f, f] : [f, "id:" + f])) {
+            const txt = S.text.get(key); if (!txt) continue;
+            const i = txt.toLowerCase().indexOf(ql);
+            if (i >= 0) { snip = snippet(txt, i, ql.length); if (score === null) score = 2; break; }
+          }
         }
         if (score !== null) res.push({ f, score, snip });
       }
@@ -1237,37 +1276,40 @@
       });
       document.addEventListener("click", (e) => {
         if (!e.target.closest(".search-wrap")) closeResults();
-        const t = e.target.closest("[data-toggle],[data-jump],[data-anchor],[data-view],[data-copy],[data-random],[data-scroll],[data-retry],[data-motion-on],a.res");
+        const tg = e.target.closest("[data-toggle],[data-jump],[data-anchor],[data-view],[data-copy],[data-random],[data-scroll],[data-retry],[data-motion-on],[data-clang],a.res");
         if (e.target.closest("#sidebar a, .portal a, .cat-card, .pager a")) document.body.classList.remove("drawer-open");
-        if (!t) return;
-        if (t.matches("a.res")) { closeResults(); return; }
-        if (t.dataset.toggle) {
-          const id = t.dataset.toggle;
+        if (!tg) return;
+        if (tg.matches("a.res")) { closeResults(); return; }
+        if (tg.dataset.toggle) {
+          const id = tg.dataset.toggle;
           if (S.collapsed.has(id)) S.collapsed.delete(id); else S.collapsed.add(id);
-          t.closest(".grp").classList.toggle("collapsed", S.collapsed.has(id));
-          t.setAttribute("aria-expanded", String(!S.collapsed.has(id)));
-        } else if (t.dataset.jump !== undefined) {
+          tg.closest(".grp").classList.toggle("collapsed", S.collapsed.has(id));
+          tg.setAttribute("aria-expanded", String(!S.collapsed.has(id)));
+        } else if (tg.dataset.jump !== undefined) {
           e.preventDefault();
-          document.getElementById(t.dataset.jump)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-        } else if (t.dataset.anchor !== undefined) {
+          document.getElementById(tg.dataset.jump)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        } else if (tg.dataset.anchor !== undefined) {
           e.preventDefault();
-          let a = t.dataset.anchor; try { a = decodeURIComponent(a); } catch (er) {}
-          const el = document.getElementById("h-" + slug(a)) || document.getElementById(a);
+          let a = tg.dataset.anchor; try { a = decodeURIComponent(a); } catch (er) {}
+          let el = document.getElementById("h-" + slug(a)) || document.getElementById(a);
+          if (!el) { const k = slug(tg.textContent); el = [...document.querySelectorAll("#body h1,#body h2,#body h3,#body h4")].find((h) => slug(h.textContent) === k) || null; }
           if (el) el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-        } else if (t.dataset.view) {
-          S.view[S.activeFile] = t.dataset.view; renderArticle(S.activeFile, true);
-        } else if (t.hasAttribute("data-copy")) {
+        } else if (tg.dataset.view) {
+          S.view[S.activeFile] = tg.dataset.view; renderArticle(S.activeFile, true);
+        } else if (tg.dataset.clang) {
+          S.clang[S.activeFile] = tg.dataset.clang; renderArticle(S.activeFile, true);
+        } else if (tg.hasAttribute("data-copy")) {
           const done = () => toast(t("toastCopied"));
           if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, () => toast(t("toastCopyFail")));
           else { const ta = document.createElement("textarea"); ta.value = location.href; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (er) { toast(t("toastCopyFail")); } ta.remove(); }
-        } else if (t.hasAttribute("data-random")) {
+        } else if (tg.hasAttribute("data-random")) {
           const pool = S.files.filter((f) => f !== S.activeFile && categorize(f) !== "General");
           location.hash = `#file=${enc(pool[Math.floor(Math.random() * pool.length)])}`;
-        } else if (t.dataset.scroll) {
-          document.getElementById(t.dataset.scroll)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
-        } else if (t.hasAttribute("data-motion-on")) {
+        } else if (tg.dataset.scroll) {
+          document.getElementById(tg.dataset.scroll)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+        } else if (tg.hasAttribute("data-motion-on")) {
           setMotion(true);
-        } else if (t.hasAttribute("data-retry")) {
+        } else if (tg.hasAttribute("data-retry")) {
           renderArticle(S.activeFile);
         }
       });
@@ -1300,6 +1342,7 @@
       bind();
       S.files = (await loadFileList()).filter((f) => !EXCLUDE.has(f));
       buildIndexMaps();
+      await loadManifest();
       route();
       startIndexing();
     }
