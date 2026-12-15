@@ -591,7 +591,7 @@
         errCrumb: "Error", errBody: "This file could not be loaded from GitHub ({e}). Check your connection, or confirm the file still exists in the repository.",
         retry: "Try again", openGh: "Open on GitHub",
         badgeTxt: "TXT document", badgeMd: "Markdown codex", minRead: "{m} min read", words: "{w} words",
-        viewMode: "View mode", fmt: "Formatted", raw: "Raw", copyLink: "Copy link", editGh: "Edit on GitHub",
+        viewMode: "View mode", fmt: "Formatted", raw: "Raw", copyLink: "Copy link",
         pagerAria: "Neighbouring articles", prev: "Previous", next: "Next",
         contents: "Contents", tocRaw: "Switch to the formatted view to see the contents.", tocNone: "This article has no headings.",
         details: "Article details", fileLbl: "File", sectionLbl: "Section", lengthLbl: "Length",
@@ -628,7 +628,7 @@
         errCrumb: "Terjadi kesalahan", errBody: "File ini tidak bisa dimuat dari GitHub ({e}). Periksa koneksi internetmu, atau pastikan file-nya masih ada di repositori.",
         retry: "Coba lagi", openGh: "Buka di GitHub",
         badgeTxt: "Dokumen TXT", badgeMd: "Codex Markdown", minRead: "{m} menit baca", words: "{w} kata",
-        viewMode: "Mode tampilan", fmt: "Terformat", raw: "Mentah", copyLink: "Salin tautan", editGh: "Edit di GitHub",
+        viewMode: "Mode tampilan", fmt: "Terformat", raw: "Mentah", copyLink: "Salin tautan",
         pagerAria: "Artikel sebelum dan sesudahnya", prev: "Sebelumnya", next: "Berikutnya",
         contents: "Daftar isi", tocRaw: "Beralih ke tampilan terformat untuk melihat daftar isi.", tocNone: "Artikel ini tidak memiliki judul bagian.",
         details: "Detail artikel", fileLbl: "File", sectionLbl: "Bagian", lengthLbl: "Panjang",
@@ -1057,8 +1057,6 @@
                 <button type="button" data-view="formatted" aria-pressed="${mode === "formatted"}">${esc(t("fmt"))}</button>
                 <button type="button" data-view="raw" aria-pressed="${mode === "raw"}">${esc(t("raw"))}</button>
               </div>
-              <button class="btn small" type="button" data-copy>${esc(t("copyLink"))}</button>
-              <a class="btn small" href="${REPO_URL}/edit/${BRANCH}/${enc(file)}" target="_blank" rel="noopener noreferrer">${esc(t("editGh"))}</a>
             </div>
           </header>
           <div id="tocInline"></div>
