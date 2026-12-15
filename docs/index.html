@@ -127,6 +127,7 @@
     .icon-btn:hover { border-color: var(--cyan); }
     .icon-btn:active { transform: scale(.94); }
     .icon-btn svg { width: 18px; height: 18px; }
+    .lang-btn { width: auto; padding: 0 11px; font-family: var(--font-mono); font-size: .78rem; font-weight: 500; letter-spacing: .02em; }
     .brand {
       display: flex; align-items: center; gap: 10px; color: var(--text);
       font-family: var(--font-display); font-weight: 700; font-size: 1.18rem; letter-spacing: .01em;
@@ -455,7 +456,7 @@
     <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open article list">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
-    <a class="brand" href="#home" aria-label="PostZero Wiki home">
+    <a class="brand" id="brandLink" href="#home" aria-label="PostZero Wiki home">
       <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
         <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3de0ff"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs>
         <circle class="ring-o" cx="16" cy="16" r="14" stroke="url(#bg)" stroke-width="2" stroke-dasharray="14 7 3 7"/>
@@ -471,6 +472,7 @@
       <span class="kbd" aria-hidden="true">/</span>
       <div class="results" id="results" role="listbox" aria-label="Search results"></div>
     </div>
+    <button class="icon-btn lang-btn" id="langBtn" type="button"></button>
     <button class="icon-btn" id="motionBtn" type="button" aria-label="Toggle animations" title="Animations on/off">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="m-on"><path d="M8 5v14M16 5v14"/></g><g class="m-off"><path d="M7 4l13 8-13 8z"/></g></svg>
     </button>
@@ -483,7 +485,7 @@
   <div class="layout">
     <aside class="sidebar" id="sidebar" aria-label="Articles"></aside>
     <main class="main" id="main">
-      <div class="state"><div class="loader"></div>Loading the PostZero archive...</div>
+      <div class="state"><div class="loader"></div><span id="loadingText">Loading the PostZero archive...</span></div>
     </main>
     <aside class="rail" id="rail"></aside>
   </div>
@@ -492,7 +494,7 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
   </button>
   <div class="toast" id="toast" role="status"></div>
-  <noscript><p style="padding:24px">This wiki needs JavaScript to load articles from GitHub.</p></noscript>
+  <noscript><p style="padding:24px">This wiki needs JavaScript to load articles from GitHub.<br>Wiki ini membutuhkan JavaScript untuk memuat artikel dari GitHub.</p></noscript>
 
   <script>
   (() => {
@@ -550,12 +552,99 @@
       activeFile: "", activeCat: "", query: "",
       collapsed: new Set(), view: {}, token: 0,
       indexDone: 0, indexTotal: 0,
-      stopGate: null, spy: null, onScroll: null, selRes: -1
+      stopGate: null, spy: null, onScroll: null, selRes: -1,
+      lang: (() => { try { const l = localStorage.getItem("pz:lang"); if (l === "id" || l === "en") return l; } catch (e) {} return /^id\b/i.test(navigator.language || "") ? "id" : "en"; })()
     };
     const $ = (id) => document.getElementById(id);
     const main = $("main"), rail = $("rail"), sidebar = $("sidebar");
     let reduceMotion = document.documentElement.dataset.motion === "off";
     const savedMotion = () => { try { return localStorage.getItem("pz:motion"); } catch (e) { return null; } };
+
+    /* ================= Language ================= */
+    const I18N = {
+      en: {
+        "sec:World & Lore": "World & Lore", "sec:Factions & Organizations": "Factions & Organizations",
+        "sec:Characters": "Characters", "sec:Military, Tech & Vehicles": "Military, Tech & Vehicles",
+        "short:World & Lore": "Lore", "short:Factions & Organizations": "Factions",
+        "short:Characters": "Characters", "short:Military, Tech & Vehicles": "Tech",
+        "blurb:World & Lore": "Gates, Dead Zones, timelines, and the science of the post-Zero Earth.",
+        "blurb:Factions & Organizations": "Corporations, guilds, agencies, and the powers behind them.",
+        "blurb:Characters": "Profiles of the people who shape events.",
+        "blurb:Military, Tech & Vehicles": "Hunters, military forces, vessels, and magi-tech.",
+        home: "Home", about: "About", loadingArchive: "Loading the PostZero archive...", loading: "Loading {name}...",
+        menuOpen: "Open article list", brandAria: "PostZero Wiki home", navAria: "Sections",
+        searchPh: "Search titles and lore text", searchAria: "Search the wiki", resultsAria: "Search results",
+        motionAria: "Toggle animations", themeAria: "Toggle light or dark theme", sidebarAria: "Articles",
+        toTop: "Back to top", langAria: "Switch to Indonesian",
+        toggleGroup: "Toggle {name}", noMatch: 'No articles match "{q}".',
+        heroSub: "An encyclopedic archive of the PostZero Earth universe, chronicling Dimensional Cascade Zero, Mana Arts, Gates, Dead Zones, and the factions shaping the post-2001 world.",
+        browse: "Browse the lore", random: "Open a random article",
+        statArticles: "articles", statSections: "sections", statCharacters: "characters",
+        motionHint: "Animations are paused because your device asks for reduced motion. Play them",
+        viewAll: "All {n}",
+        statusTitle: "Archive status", statusArticles: "Articles", statusFileList: "File list",
+        fileLive: "live from GitHub", fileSnap: "built-in snapshot", statusSearch: "Text search",
+        idxReady: "ready", idxProgress: "indexing {a}/{b}", sourceTitle: "Source",
+        catSummary: (v) => `${v.blurb} ${v.n} article${v.n === 1 ? "" : "s"}${v.q ? ` matching "${v.q}"` : ""}.`,
+        catEmpty: "No articles in this section match your filter.", sectionTitle: "Section",
+        showing: "Showing {a} of {b} articles", backHome: "Back to home",
+        errCrumb: "Error", errBody: "This file could not be loaded from GitHub ({e}). Check your connection, or confirm the file still exists in the repository.",
+        retry: "Try again", openGh: "Open on GitHub",
+        badgeTxt: "TXT document", badgeMd: "Markdown codex", minRead: "{m} min read", words: "{w} words",
+        viewMode: "View mode", fmt: "Formatted", raw: "Raw", copyLink: "Copy link", editGh: "Edit on GitHub",
+        pagerAria: "Neighbouring articles", prev: "Previous", next: "Next",
+        contents: "Contents", tocRaw: "Switch to the formatted view to see the contents.", tocNone: "This article has no headings.",
+        details: "Article details", fileLbl: "File", sectionLbl: "Section", lengthLbl: "Length",
+        nfTitle: "Article not found", nfBody: "There is no file named {name} in the repository list.",
+        resMore: "{n} matches, showing the first 12. ", resPending: "Still indexing article text ({a} of {b}).", resDone: "All article text is searchable.",
+        toastCopied: "Link copied", toastCopyFail: "Copy failed", toastAnimOn: "Animations on", toastAnimOff: "Animations off"
+      },
+      id: {
+        "sec:World & Lore": "Dunia & Lore", "sec:Factions & Organizations": "Faksi & Organisasi",
+        "sec:Characters": "Karakter", "sec:Military, Tech & Vehicles": "Militer, Teknologi & Kendaraan",
+        "short:World & Lore": "Lore", "short:Factions & Organizations": "Faksi",
+        "short:Characters": "Karakter", "short:Military, Tech & Vehicles": "Teknologi",
+        "blurb:World & Lore": "Gate, Dead Zone, lini masa, dan sains di balik Bumi pasca-Zero.",
+        "blurb:Factions & Organizations": "Korporasi, guild, badan, dan kekuatan yang bermain di belakang mereka.",
+        "blurb:Characters": "Profil orang-orang yang menggerakkan jalannya peristiwa.",
+        "blurb:Military, Tech & Vehicles": "Hunter, pasukan militer, kapal, dan teknologi magi.",
+        home: "Beranda", about: "Tentang", loadingArchive: "Memuat arsip PostZero...", loading: "Memuat {name}...",
+        menuOpen: "Buka daftar artikel", brandAria: "Beranda PostZero Wiki", navAria: "Bagian situs",
+        searchPh: "Cari judul dan isi lore", searchAria: "Cari di wiki", resultsAria: "Hasil pencarian",
+        motionAria: "Aktifkan atau matikan animasi", themeAria: "Ganti tema terang atau gelap", sidebarAria: "Daftar artikel",
+        toTop: "Kembali ke atas", langAria: "Ganti ke bahasa Inggris",
+        toggleGroup: "Buka atau tutup {name}", noMatch: 'Tidak ada artikel yang cocok dengan "{q}".',
+        heroSub: "Arsip ensiklopedis semesta Bumi PostZero: menelusuri Dimensional Cascade Zero, Mana Arts, Gate, Dead Zone, serta faksi-faksi yang membentuk dunia pasca-2001.",
+        browse: "Jelajahi lore", random: "Buka artikel acak",
+        statArticles: "artikel", statSections: "bagian", statCharacters: "karakter",
+        motionHint: "Animasi dijeda karena perangkatmu meminta pengurangan gerakan. Putar animasi",
+        viewAll: "Semua {n}",
+        statusTitle: "Status arsip", statusArticles: "Artikel", statusFileList: "Daftar file",
+        fileLive: "langsung dari GitHub", fileSnap: "salinan bawaan", statusSearch: "Pencarian isi",
+        idxReady: "siap", idxProgress: "mengindeks {a}/{b}", sourceTitle: "Sumber",
+        catSummary: (v) => `${v.blurb} ${v.n} artikel${v.q ? ` yang cocok dengan "${v.q}"` : ""}.`,
+        catEmpty: "Tidak ada artikel di bagian ini yang cocok dengan filtermu.", sectionTitle: "Bagian",
+        showing: "Menampilkan {a} dari {b} artikel", backHome: "Kembali ke beranda",
+        errCrumb: "Terjadi kesalahan", errBody: "File ini tidak bisa dimuat dari GitHub ({e}). Periksa koneksi internetmu, atau pastikan file-nya masih ada di repositori.",
+        retry: "Coba lagi", openGh: "Buka di GitHub",
+        badgeTxt: "Dokumen TXT", badgeMd: "Codex Markdown", minRead: "{m} menit baca", words: "{w} kata",
+        viewMode: "Mode tampilan", fmt: "Terformat", raw: "Mentah", copyLink: "Salin tautan", editGh: "Edit di GitHub",
+        pagerAria: "Artikel sebelum dan sesudahnya", prev: "Sebelumnya", next: "Berikutnya",
+        contents: "Daftar isi", tocRaw: "Beralih ke tampilan terformat untuk melihat daftar isi.", tocNone: "Artikel ini tidak memiliki judul bagian.",
+        details: "Detail artikel", fileLbl: "File", sectionLbl: "Bagian", lengthLbl: "Panjang",
+        nfTitle: "Artikel tidak ditemukan", nfBody: "Tidak ada file bernama {name} di daftar repositori.",
+        resMore: "{n} hasil, menampilkan 12 teratas. ", resPending: "Isi artikel masih diindeks ({a} dari {b}).", resDone: "Seluruh isi artikel sudah bisa dicari.",
+        toastCopied: "Tautan disalin", toastCopyFail: "Gagal menyalin", toastAnimOn: "Animasi diaktifkan", toastAnimOff: "Animasi dimatikan"
+      }
+    };
+    function t(key, vars) {
+      let v = (I18N[S.lang] || I18N.en)[key];
+      if (v === undefined) v = I18N.en[key];
+      if (v === undefined) return key;
+      if (typeof v === "function") return v(vars || {});
+      if (vars) for (const k in vars) v = v.split("{" + k + "}").join(String(vars[k]));
+      return v;
+    }
 
     /* ================= Helpers ================= */
     const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
@@ -576,7 +665,10 @@
     }
     const sortFiles = (a, b) => cleanTitle(a).localeCompare(cleanTitle(b), undefined, { sensitivity: "base" }) || a.localeCompare(b);
     const filesIn = (cat) => S.files.filter((f) => categorize(f) === cat).sort(sortFiles);
-    const catName = (id) => (id === "General" ? "About" : id);
+    const secName = (id) => t("sec:" + id);
+    const secShort = (id) => t("short:" + id);
+    const secBlurb = (id) => t("blurb:" + id);
+    const catName = (id) => (id === "General" ? t("about") : secName(id));
 
     function findFile(name) {
       if (S.files.includes(name)) return name;
@@ -643,8 +735,8 @@
 
     /* ================= Navigation ================= */
     function buildNav() {
-      $("topNav").innerHTML = `<a href="#home" data-nav="">Home</a>` +
-        SECTIONS.map((s) => `<a href="#category=${enc(s.id)}" data-nav="${esc(s.id)}">${esc(s.short)}</a>`).join("");
+      $("topNav").innerHTML = `<a href="#home" data-nav="">${esc(t("home"))}</a>` +
+        SECTIONS.map((s) => `<a href="#category=${enc(s.id)}" data-nav="${esc(s.id)}">${esc(secShort(s.id))}</a>`).join("");
     }
     function updateNav() {
       document.querySelectorAll("#topNav a").forEach((a) => {
@@ -667,7 +759,7 @@
           <div class="grp-head">
             ${secOf(id) ? `<a class="grp-link" href="#category=${enc(id)}">${esc(name)}</a>` : `<span class="grp-link">${esc(name)}</span>`}
             <span class="count">${items.length}</span>
-            <button class="grp-toggle" type="button" data-toggle="${esc(id)}" aria-expanded="${!collapsed}" aria-label="Toggle ${esc(name)}">${ICONS.chev}</button>
+            <button class="grp-toggle" type="button" data-toggle="${esc(id)}" aria-expanded="${!collapsed}" aria-label="${esc(t("toggleGroup", { name }))}">${ICONS.chev}</button>
           </div>
           <div class="grp-body"><ul>${items.map((f) => {
             const dup = S.dupTitles.has(cleanTitle(f).toLowerCase());
@@ -675,7 +767,7 @@
           }).join("")}</ul></div>
         </section>`;
       }
-      sidebar.innerHTML = html || `<div class="side-empty">No articles match "${esc(S.query)}".</div>`;
+      sidebar.innerHTML = html || `<div class="side-empty">${esc(t("noMatch", { q: S.query }))}</div>`;
       const act = sidebar.querySelector("a.active");
       if (act && !renderSidebar.noScroll) act.scrollIntoView({ block: "nearest" });
     }
@@ -718,17 +810,17 @@
           <canvas class="gate" id="gate" aria-hidden="true"></canvas>
           <div class="hero-copy">
             <h1 class="rise" style="--d:.1s">PostZero Wiki</h1>
-            <p class="hero-sub rise" style="--d:.25s">An encyclopedic archive of the PostZero Earth universe, chronicling Dimensional Cascade Zero, Mana Arts, Gates, Dead Zones, and the factions shaping the post-2001 world.</p>
+            <p class="hero-sub rise" style="--d:.25s">${esc(t("heroSub"))}</p>
             <div class="hero-actions rise" style="--d:.4s">
-              <button class="btn primary" type="button" data-scroll="portals">Browse the lore</button>
-              <button class="btn" type="button" data-random>Open a random article</button>
+              <button class="btn primary" type="button" data-scroll="portals">${esc(t("browse"))}</button>
+              <button class="btn" type="button" data-random>${esc(t("random"))}</button>
             </div>
             <ul class="hero-stats rise" style="--d:.55s">
-              <li><b data-count="${total}">0</b>articles</li>
-              <li><b data-count="${SECTIONS.length}">0</b>sections</li>
-              <li><b data-count="${people}">0</b>characters</li>
+              <li><b data-count="${total}">0</b>${esc(t("statArticles"))}</li>
+              <li><b data-count="${SECTIONS.length}">0</b>${esc(t("statSections"))}</li>
+              <li><b data-count="${people}">0</b>${esc(t("statCharacters"))}</li>
             </ul>
-            ${reduceMotion && !savedMotion() ? `<button class="motion-hint rise" style="--d:.7s" type="button" data-motion-on>Animations are paused because your device asks for reduced motion. Play them</button>` : ""}
+            ${reduceMotion && !savedMotion() ? `<button class="motion-hint rise" style="--d:.7s" type="button" data-motion-on>${esc(t("motionHint"))}</button>` : ""}
           </div>
         </section>
         <section id="portals" class="portal-grid">
@@ -737,24 +829,24 @@
             return `<article class="portal glow">
               <div class="portal-head">
                 <span class="ico">${ICONS[s.icon]}</span>
-                <h2><a href="#category=${enc(s.id)}">${esc(s.id)}</a></h2>
-                <a class="view-all" href="#category=${enc(s.id)}">All ${items.length}</a>
+                <h2><a href="#category=${enc(s.id)}">${esc(secName(s.id))}</a></h2>
+                <a class="view-all" href="#category=${enc(s.id)}">${esc(t("viewAll", { n: items.length }))}</a>
               </div>
-              <p class="blurb">${esc(s.blurb)}</p>
+              <p class="blurb">${esc(secBlurb(s.id))}</p>
               <ul>${items.slice(0, 6).map((f) => `<li><a href="#file=${enc(f)}">${esc(cleanTitle(f))}</a></li>`).join("")}</ul>
             </article>`;
           }).join("")}
         </section>`);
       rail.innerHTML = `
         <div class="box">
-          <h3>Archive status</h3>
-          <p>Articles: <b>${total}</b></p>
-          ${SECTIONS.map((s) => `<p>${esc(s.short)}: <b>${filesIn(s.id).length}</b></p>`).join("")}
-          <p>File list: <b>${S.source === "live" ? "live from GitHub" : "built-in snapshot"}</b></p>
-          <p>Text search: <b class="idx-status"></b></p>
+          <h3>${esc(t("statusTitle"))}</h3>
+          <p>${esc(t("statusArticles"))}: <b>${total}</b></p>
+          ${SECTIONS.map((s) => `<p>${esc(secShort(s.id))}: <b>${filesIn(s.id).length}</b></p>`).join("")}
+          <p>${esc(t("statusFileList"))}: <b>${esc(S.source === "live" ? t("fileLive") : t("fileSnap"))}</b></p>
+          <p>${esc(t("statusSearch"))}: <b class="idx-status"></b></p>
         </div>
         <div class="box">
-          <h3>Source</h3>
+          <h3>${esc(t("sourceTitle"))}</h3>
           <p><a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">${OWNER}/${REPO}</a></p>
         </div>`;
       updateIndexStatus();
@@ -849,29 +941,29 @@
       teardown();
       S.token++; S.activeFile = ""; S.activeCat = cat;
       const sec = secOf(cat);
-      document.title = `${cat} | PostZero Wiki`;
+      document.title = `${secName(cat)} | PostZero Wiki`;
       updateNav(); renderSidebar();
       const q = S.query.trim().toLowerCase();
       const files = filesIn(cat).filter((f) => !q || cleanTitle(f).toLowerCase().includes(q));
       setView(`
-        <div class="crumb"><a href="#home">PostZero Wiki</a> &rsaquo; ${esc(cat)}</div>
+        <div class="crumb"><a href="#home">PostZero Wiki</a> &rsaquo; ${esc(secName(cat))}</div>
         <div class="cat-hero">
           <span class="ico">${ICONS[sec.icon]}</span>
-          <div><h1>${esc(cat)}</h1><p>${esc(sec.blurb)} ${files.length} article${files.length === 1 ? "" : "s"}${q ? ` matching "${esc(S.query)}"` : ""}.</p></div>
+          <div><h1>${esc(secName(cat))}</h1><p>${esc(t("catSummary", { blurb: secBlurb(cat), n: files.length, q: q ? S.query : "" }))}</p></div>
         </div>
         <div class="cat-grid">
           ${files.length ? files.map((f) => `
             <a class="cat-card glow" href="#file=${enc(f)}">
               <b>${esc(cleanTitle(f))}</b>
               <span><span class="badge">${isTxt(f) ? "TXT" : "Markdown"}</span></span>
-            </a>`).join("") : `<div class="state">No articles in this section match your filter.</div>`}
+            </a>`).join("") : `<div class="state">${esc(t("catEmpty"))}</div>`}
         </div>`);
       rail.innerHTML = `
         <div class="box">
-          <h3>Section</h3>
-          <p><b>${esc(cat)}</b></p>
-          <p>Showing ${files.length} of ${filesIn(cat).length} articles</p>
-          <a class="btn small" href="#home">Back to home</a>
+          <h3>${esc(t("sectionTitle"))}</h3>
+          <p><b>${esc(secName(cat))}</b></p>
+          <p>${esc(t("showing", { a: files.length, b: filesIn(cat).length }))}</p>
+          <a class="btn small" href="#home">${esc(t("backHome"))}</a>
         </div>`;
       if (!renderCategory.keepScroll) window.scrollTo(0, 0);
     }
@@ -924,7 +1016,7 @@
       document.title = `${cleanTitle(file)} | PostZero Wiki`;
       updateNav(); renderSidebar();
       if (!keep) {
-        setView(`<div class="state"><div class="loader"></div>Loading ${esc(cleanTitle(file))}...</div>`);
+        setView(`<div class="state"><div class="loader"></div>${esc(t("loading", { name: cleanTitle(file) }))}</div>`);
         rail.innerHTML = "";
       }
 
@@ -932,11 +1024,11 @@
       try { text = await getText(file); }
       catch (err) {
         if (token !== S.token) return;
-        setView(`<div class="article"><div class="crumb"><a href="#home">PostZero Wiki</a> &rsaquo; Error</div>
+        setView(`<div class="article"><div class="crumb"><a href="#home">PostZero Wiki</a> &rsaquo; ${esc(t("errCrumb"))}</div>
           <h1 class="article-title">${esc(cleanTitle(file))}</h1>
-          <p style="color:var(--dim)">This file could not be loaded from GitHub (${esc(err.message)}). Check your connection, or confirm the file still exists in the repository.</p>
-          <p><button class="btn small" type="button" data-retry>Try again</button>
-          <a class="btn small" href="${REPO_URL}/blob/${BRANCH}/${enc(file)}" target="_blank" rel="noopener noreferrer">Open on GitHub</a></p></div>`);
+          <p style="color:var(--dim)">${esc(t("errBody", { e: err.message }))}</p>
+          <p><button class="btn small" type="button" data-retry>${esc(t("retry"))}</button>
+          <a class="btn small" href="${REPO_URL}/blob/${BRANCH}/${enc(file)}" target="_blank" rel="noopener noreferrer">${esc(t("openGh"))}</a></p></div>`);
         return;
       }
       if (token !== S.token) return;
@@ -951,29 +1043,29 @@
 
       setView(`
         <article class="article">
-          <div class="crumb"><a href="#home">PostZero Wiki</a> &rsaquo; ${secOf(cat) ? `<a href="#category=${enc(cat)}">${esc(cat)}</a>` : esc(catName(cat))} &rsaquo; ${esc(cleanTitle(file))}</div>
+          <div class="crumb"><a href="#home">PostZero Wiki</a> &rsaquo; ${secOf(cat) ? `<a href="#category=${enc(cat)}">${esc(catName(cat))}</a>` : esc(catName(cat))} &rsaquo; ${esc(cleanTitle(file))}</div>
           <header class="article-head">
             <div>
               <h1 class="article-title">${esc(cleanTitle(file))}</h1>
-              <span class="badge">${plain ? "TXT document" : "Markdown codex"}</span>
+              <span class="badge">${esc(plain ? t("badgeTxt") : t("badgeMd"))}</span>
               <span class="badge">${esc(catName(cat))}</span>
-              <span class="badge">${mins} min read</span>
-              <span class="badge">${words.toLocaleString()} words</span>
+              <span class="badge">${esc(t("minRead", { m: mins }))}</span>
+              <span class="badge">${esc(t("words", { w: words.toLocaleString() }))}</span>
             </div>
             <div class="article-actions">
-              <div class="seg" role="group" aria-label="View mode">
-                <button type="button" data-view="formatted" aria-pressed="${mode === "formatted"}">Formatted</button>
-                <button type="button" data-view="raw" aria-pressed="${mode === "raw"}">Raw</button>
+              <div class="seg" role="group" aria-label="${esc(t("viewMode"))}">
+                <button type="button" data-view="formatted" aria-pressed="${mode === "formatted"}">${esc(t("fmt"))}</button>
+                <button type="button" data-view="raw" aria-pressed="${mode === "raw"}">${esc(t("raw"))}</button>
               </div>
-              <button class="btn small" type="button" data-copy>Copy link</button>
-              <a class="btn small" href="${REPO_URL}/edit/${BRANCH}/${enc(file)}" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+              <button class="btn small" type="button" data-copy>${esc(t("copyLink"))}</button>
+              <a class="btn small" href="${REPO_URL}/edit/${BRANCH}/${enc(file)}" target="_blank" rel="noopener noreferrer">${esc(t("editGh"))}</a>
             </div>
           </header>
           <div id="tocInline"></div>
           <div class="content-body" id="body">${body}</div>
-          <nav class="pager" aria-label="Neighbouring articles">
-            ${prev ? `<a href="#file=${enc(prev)}"><small>Previous</small>${esc(cleanTitle(prev))}</a>` : `<span class="empty"></span>`}
-            ${next ? `<a class="next" href="#file=${enc(next)}"><small>Next</small>${esc(cleanTitle(next))}</a>` : `<span class="empty"></span>`}
+          <nav class="pager" aria-label="${esc(t("pagerAria"))}">
+            ${prev ? `<a href="#file=${enc(prev)}"><small>${esc(t("prev"))}</small>${esc(cleanTitle(prev))}</a>` : `<span class="empty"></span>`}
+            ${next ? `<a class="next" href="#file=${enc(next)}"><small>${esc(t("next"))}</small>${esc(cleanTitle(next))}</a>` : `<span class="empty"></span>`}
           </nav>
         </article>`);
 
@@ -988,16 +1080,16 @@
         .filter((h) => !(h.tagName === "H1" && h.textContent.trim().toLowerCase() === title));
       const toc = heads.length
         ? `<ul class="toc">${heads.map((h) => `<li class="l${h.tagName[1]}"><a href="#" data-jump="${h.id}">${esc(h.textContent)}</a></li>`).join("")}</ul>`
-        : `<p>${mode === "raw" ? "Switch to the formatted view to see the contents." : "This article has no headings."}</p>`;
+        : `<p>${esc(mode === "raw" ? t("tocRaw") : t("tocNone"))}</p>`;
       rail.innerHTML = `
-        <div class="box"><h3>Contents</h3>${toc}</div>
+        <div class="box"><h3>${esc(t("contents"))}</h3>${toc}</div>
         <div class="box">
-          <h3>Article details</h3>
-          <p>File: <b>${esc(file)}</b></p>
-          <p>Section: <b>${esc(catName(cat))}</b></p>
-          <p>Length: <b>${words.toLocaleString()} words</b></p>
+          <h3>${esc(t("details"))}</h3>
+          <p>${esc(t("fileLbl"))}: <b>${esc(file)}</b></p>
+          <p>${esc(t("sectionLbl"))}: <b>${esc(catName(cat))}</b></p>
+          <p>${esc(t("lengthLbl"))}: <b>${esc(t("words", { w: words.toLocaleString() }))}</b></p>
         </div>`;
-      if (heads.length) $("tocInline").innerHTML = `<details class="toc-inline"><summary>Contents</summary>${toc}</details>`;
+      if (heads.length) $("tocInline").innerHTML = `<details class="toc-inline"><summary>${esc(t("contents"))}</summary>${toc}</details>`;
 
       if (heads.length && "IntersectionObserver" in window) {
         S.spy = new IntersectionObserver((entries) => {
@@ -1029,7 +1121,7 @@
     function renderNotFound(name) {
       teardown(); S.token++; S.activeFile = ""; S.activeCat = "";
       updateNav(); renderSidebar();
-      setView(`<div class="state"><h2>Article not found</h2><p>There is no file named <b>${esc(name)}</b> in the repository list.</p><a class="btn" href="#home">Return home</a></div>`);
+      setView(`<div class="state"><h2>${esc(t("nfTitle"))}</h2><p>${esc(t("nfBody", { name: "\u0000" })).replace("\u0000", `<b>${esc(name)}</b>`)}</p><a class="btn" href="#home">${esc(t("backHome"))}</a></div>`);
       rail.innerHTML = "";
     }
 
@@ -1059,14 +1151,14 @@
         <a class="res" role="option" href="#file=${enc(r.f)}">
           <span class="res-top"><span class="res-title">${hl(cleanTitle(r.f), q)}</span><span class="res-cat">${esc(catName(categorize(r.f)))}</span></span>
           ${r.snip ? `<span class="res-snip">${hl(r.snip, q)}</span>` : ""}
-        </a>`).join("") || `<div class="res-empty">No articles match "${esc(q)}".</div>`}</div>
-        <div class="res-foot">${res.length > 12 ? `${res.length} matches, showing the first 12. ` : ""}${pending ? `Still indexing article text (${S.indexDone} of ${S.indexTotal}).` : "All article text is searchable."}</div>`;
+        </a>`).join("") || `<div class="res-empty">${esc(t("noMatch", { q }))}</div>`}</div>
+        <div class="res-foot">${res.length > 12 ? esc(t("resMore", { n: res.length })) : ""}${esc(pending ? t("resPending", { a: S.indexDone, b: S.indexTotal }) : t("resDone"))}</div>`;
       box.classList.add("open");
     }
     function closeResults() { $("results").classList.remove("open"); S.selRes = -1; }
     function updateIndexStatus() {
       document.querySelectorAll(".idx-status").forEach((el) => {
-        el.textContent = S.indexDone >= S.indexTotal ? "ready" : `indexing ${S.indexDone}/${S.indexTotal}`;
+        el.textContent = S.indexDone >= S.indexTotal ? t("idxReady") : t("idxProgress", { a: S.indexDone, b: S.indexTotal });
       });
       if ($("results").classList.contains("open") && S.query.trim()) {
         clearTimeout(updateIndexStatus.h); updateIndexStatus.h = setTimeout(() => { const keep = S.selRes; runSearch(); selectRes(keep); }, 250);
@@ -1081,19 +1173,48 @@
     }
 
     /* ================= Events ================= */
+    function applyStatic() {
+      document.documentElement.lang = S.lang;
+      const set = (id, attrs) => { const el = $(id); if (el) for (const k in attrs) el.setAttribute(k, attrs[k]); };
+      set("menuBtn", { "aria-label": t("menuOpen") });
+      set("brandLink", { "aria-label": t("brandAria") });
+      set("topNav", { "aria-label": t("navAria") });
+      set("searchInput", { placeholder: t("searchPh"), "aria-label": t("searchAria") });
+      set("results", { "aria-label": t("resultsAria") });
+      set("motionBtn", { "aria-label": t("motionAria"), title: t("motionAria") });
+      set("themeBtn", { "aria-label": t("themeAria") });
+      set("sidebar", { "aria-label": t("sidebarAria") });
+      set("toTop", { "aria-label": t("toTop") });
+      const lb = $("langBtn");
+      lb.textContent = S.lang === "id" ? "EN" : "ID";
+      lb.setAttribute("aria-label", t("langAria")); lb.title = t("langAria");
+      const lt = $("loadingText"); if (lt) lt.textContent = t("loadingArchive");
+    }
+
+    function setLang(lang) {
+      S.lang = lang;
+      try { localStorage.setItem("pz:lang", lang); } catch (e) {}
+      applyStatic(); buildNav(); updateNav(); closeResults();
+      if (!S.files.length) return;
+      if (S.activeFile) renderArticle(S.activeFile, true);
+      else if (S.activeCat) { renderCategory.keepScroll = true; renderCategory(S.activeCat); renderCategory.keepScroll = false; }
+      else renderHome();
+    }
+
     function setMotion(on) {
       reduceMotion = !on;
       document.documentElement.dataset.motion = on ? "on" : "off";
       try { localStorage.setItem("pz:motion", on ? "on" : "off"); } catch (e) {}
       $("motionBtn").setAttribute("aria-pressed", String(on));
       if (!S.activeFile && !S.activeCat) renderHome();
-      toast(on ? "Animations on" : "Animations off");
+      toast(on ? t("toastAnimOn") : t("toastAnimOff"));
     }
 
     function bind() {
       window.addEventListener("hashchange", route);
       $("motionBtn").setAttribute("aria-pressed", String(!reduceMotion));
       $("motionBtn").addEventListener("click", () => setMotion(reduceMotion));
+      $("langBtn").addEventListener("click", () => setLang(S.lang === "id" ? "en" : "id"));
 
       const input = $("searchInput");
       input.addEventListener("input", () => {
@@ -1138,9 +1259,9 @@
         } else if (t.dataset.view) {
           S.view[S.activeFile] = t.dataset.view; renderArticle(S.activeFile, true);
         } else if (t.hasAttribute("data-copy")) {
-          const done = () => toast("Link copied");
-          if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, () => toast("Copy failed"));
-          else { const ta = document.createElement("textarea"); ta.value = location.href; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (er) { toast("Copy failed"); } ta.remove(); }
+          const done = () => toast(t("toastCopied"));
+          if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, () => toast(t("toastCopyFail")));
+          else { const ta = document.createElement("textarea"); ta.value = location.href; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (er) { toast(t("toastCopyFail")); } ta.remove(); }
         } else if (t.hasAttribute("data-random")) {
           const pool = S.files.filter((f) => f !== S.activeFile && categorize(f) !== "General");
           location.hash = `#file=${enc(pool[Math.floor(Math.random() * pool.length)])}`;
@@ -1176,6 +1297,7 @@
 
     /* ================= Boot ================= */
     async function init() {
+      applyStatic();
       buildNav();
       bind();
       S.files = (await loadFileList()).filter((f) => !EXCLUDE.has(f));
