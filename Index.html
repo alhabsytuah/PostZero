@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PostZero Wiki | Fandom-Style Lore Archive</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    :root {
+      --bg-global: #0b0d12;
+      --bg-sidebar: #12151c;
+      --bg-surface: #181b22;
+      --bg-card: #1f232c;
+      --bg-hover: #282d38;
+      --border: #2c313c;
+      --text-main: #e6e9f0;
+      --text-muted: #9aa3b2;
+      --accent: #0075ff;
+      --accent-hover: #3391ff;
+      --link: #4ea3ff;
+      --badge-bg: #262b36;
+    }
+    [data-theme="light"] {
+      --bg-global: #f3f4f6;
+      --bg-sidebar: #ffffff;
+      --bg-surface: #ffffff;
+      --bg-card: #f8f9fb;
+      --bg-hover: #eef1f6;
+      --border: #d8dde6;
+      --text-main: #14171f;
+      --text-muted: #5b6472;
+      --accent: #0066cc;
+      --accent-hover: #0052a3;
+      --link: #0066cc;
+      --badge-bg: #e8ecf2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-global);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Global Nav */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      height: 54px;
+      background: var(--bg-global);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 16px;
+      padding: 0 18px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 1.1rem; color: var(--text-main);
+      cursor: pointer; white-space: nowrap;
+    }
+    .brand-logo {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: linear-gradient(135deg, #7c3aed, #0075ff);
+      display: grid; place-items: center; font-weight: 900; color: #fff;
+      font-size: 0.9rem;
+    }
+    .nav-links { display: flex; gap: 14px; font-size: 0.9rem; }
+    .nav-links span { color: var(--text-muted); cursor: pointer; }
+    .nav-links span:hover { color: var(--text-main); }
+    .search-wrap { margin-left: auto; flex: 0 1 360px; }
+    .search-wrap input {
+      width: 100%; padding: 8px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg-surface);
+      color: var(--text-main); outline: none; font-size: 0.9rem;
+    }
+    .search-wrap input:focus { border-color: var(--accent); }
+    .theme-btn {
+      background: var(--bg-surface); color: var(--text-main);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 7px 10px; cursor: pointer; font-size: 0.85rem;
+    }
+
+    /* Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr) 260px;
+      max-width: 1500px;
+      margin: 0 auto;
+      min-height: calc(100vh - 54px);
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      padding: 16px 12px;
+      overflow-y: auto;
+      height: calc(100vh - 54px);
+      position: sticky; top: 54px;
+    }
+    .side-section { margin-bottom: 18px; }
+    .side-title {
+      font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--text-muted); padding: 6px 8px; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      font-weight: 700;
+    }
+    .side-list { list-style: none; padding: 0; margin: 4px 0 0; }
+    .side-list li {
+      padding: 6px 10px; border-radius: 6px; font-size: 0.88rem;
+      color: var(--text-main); cursor: pointer;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .side-list li:hover { background: var(--bg-hover); }
+    .side-list li.active { background: rgba(0, 117, 255, 0.18); color: var(--link); font-weight: 600; }
+
+    /* Main Article Area */
+    .main-wrap {
+      padding: 20px 24px;
+      background: var(--bg-surface);
+      min-width: 0;
+    }
+    .article-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 28px;
+    }
+    .breadcrumb { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px; }
+    .article-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 12px; border-bottom: 1px solid var(--border);
+      padding-bottom: 14px; margin-bottom: 18px;
+    }
+    .article-title { margin: 0; font-size: 1.8rem; line-height: 1.2; }
+    .badge {
+      display: inline-block; padding: 3px 8px; border-radius: 999px;
+      background: var(--badge-bg); color: var(--text-muted);
+      font-size: 0.75rem; font-weight: 600;
+    }
+    .content-body h1, .content-body h2, .content-body h3 {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px; margin-top: 1.4em;
+    }
+    .content-body pre, .content-body .txt-plain {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      white-space: pre-wrap;
+      font-family: inherit;
+    }
+    .content-body code {
+      background: var(--bg-card); padding: 2px 5px; border-radius: 4px;
+    }
+    .content-body blockquote {
+      border-left: 4px solid var(--accent);
+      margin: 1em 0; padding: 6px 14px;
+      background: var(--bg-card); color: var(--text-muted);
+    }
+
+    /* Home Portal */
+    .hero {
+      background: linear-gradient(135deg, rgba(124,58,237,0.18), rgba(0,117,255,0.14));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+      margin-bottom: 22px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 2rem; }
+    .hero p { margin: 0; color: var(--text-muted); max-width: 780px; }
+    .portal-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px; margin-top: 18px;
+    }
+    .portal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .portal-card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .portal-card ul { margin: 0; padding-left: 18px; font-size: 0.88rem; }
+    .portal-card li { margin-bottom: 4px; cursor: pointer; }
+
+    /* Right Rail */
+    .rail {
+      padding: 20px 16px;
+      border-left: 1px solid var(--border);
+      background: var(--bg-global);
+    }
+    .rail-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .rail-title {
+      font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--text-muted); font-weight: 700; margin-bottom: 10px;
+    }
+    .toc-list { list-style: none; padding: 0; margin: 0; font-size: 0.86rem; }
+    .toc-list li { margin: 5px 0; }
+    .toc-list li.lvl-3 { padding-left: 12px; font-size: 0.82rem; }
+
+    .loading { padding: 40px; text-align: center; color: var(--text-muted); }
+    @media (max-width: 1050px) {
+      .layout { grid-template-columns: 240px minmax(0, 1fr); }
+      .rail { display: none; }
+    }
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" onclick="location.hash=''">
+      <div class="brand-logo">PZ</div>
+      <span>PostZero Wiki</span>
+    </div>
+    <nav class="nav-links">
+      <span onclick="location.hash=''">Home</span>
+      <span onclick="filterCategory('World & Lore')">Lore</span>
+      <span onclick="filterCategory('Characters')">Characters</span>
+      <span onclick="filterCategory('Factions & Organizations')">Factions</span>
+      <span onclick="filterCategory('Military, Tech & Vehicles')">Tech</span>
+    </nav>
+    <div class="search-wrap">
+      <input id="searchInput" type="search" placeholder="Search PostZero articles..." oninput="handleSearch(this.value)" />
+    </div>
+    <button class="theme-btn" onclick="toggleTheme()">🌓</button>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-wrap" id="mainContent">
+      <div class="loading">Loading PostZero Lore Archive from GitHub...</div>
+    </main>
+    <aside class="rail" id="rightRail">
+      <div class="rail-box">
+        <div class="rail-title">Repository Info</div>
+        <p style="font-size:0.85rem;margin:0;color:var(--text-muted);">
+          Source: <a href="https://github.com/alhabsytuah/PostZero" target="_blank">alhabsytuah/PostZero</a>
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const REPO_OWNER = "alhabsytuah";
+    const REPO_NAME = "PostZero";
+    const BRANCH = "main";
+
+    // Fallback list (from screenshots) if GitHub API rate-limits
+    const FALLBACK_FILES = [
+      "Arcadia Foundation.md","Astronomy Data.md","Chaebol Group.md",
+      "Chemistry Minerals and Elements Codex.md","Civilian Magi-Tech & Infrastructure Codex.md",
+      "DAIRA Codex.txt","Dead Zones Codex.md","Demographics and Census.md",
+      "Earth-Available Vessels.md","Economy & Trade Codex.md","Factions of the Post-Zero World.md",
+      "GSC National Branches.md","GSC Special Military Forces.md","Gate Early Warning System.md",
+      "Gate Ecology & Monster Bestiary.md","Guilds of the Post-Zero World.md","Hunter Classification Codex.md",
+      "IFM Codex.txt","IHA Elite Field Units.md","IHA Structure & Role.md","IHRI Codex.txt",
+      "Interworld Resource Development Authority.md","Major Gates Location Registry.md",
+      "Mars Habitable Complex Proposal.md","Military Data.md","Mizuno Group.md",
+      "NemTex USA.md","Otoboshi Group.md","README.md",
+      "Tachibana Conglomerate Group.md","Tachibana Mirei.txt","Tamara Mizuki.txt",
+      "Terminology.md","Terra Origin Universe Codex.txt","The House.md",
+      "The Multiverse Theory Index.md","Timeline Chronology Codex.md","Vehicle.md",
+      "World Setting.md","Yukino Mika.txt","Yuna Takahashi.txt","Yuri Takahashi.txt",
+      "Yuri's Corporation.txt"
+    ];
+
+    let allFiles = [];
+    let fileCache = {};
+    let activeFile = "";
+
+    function categorize(filename) {
+      const f = filename.toLowerCase();
+      if (f === "readme.md") return "General";
+      if (f.endsWith(".txt") && !f.includes("codex") && !f.includes("universe") && !f.includes("corporation")) return "Characters";
+      if (/gsc|iha|daira|ihri|ifm|guild|corp|corporation|foundation|group|authority|house|faction|nemtex|otoboshi|chaebol|mizuno|tachibana/.test(f)) return "Factions & Organizations";
+      if (/military|vehicle|vessel|magitech|hunter|weapon|ifm|elite field/.test(f)) return "Military, Tech & Vehicles";
+      if (/gate|timeline|chronology|astronomy|mars|dead zone|demographics|earth|geography|location|setting|multiverse|terra/.test(f)) return "World & Lore";
+      return "World & Lore";
+    }
+
+    function cleanTitle(name) {
+      return name.replace(/\.(md|txt)$/i, "").replace(/_/g, " ");
+    }
+
+    async function init() {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents?ref=${BRANCH}`);
+        if (!res.ok) throw new Error("API limit");
+        const data = await res.json();
+        allFiles = data.filter(i => i.type === "file" && /\.(md|txt)$/i.test(i.name)).map(i => i.name);
+      } catch (e) {
+        allFiles = FALLBACK_FILES;
+      }
+
+      // Fetch README as default homepage
+      await loadFile("README.md");
+      renderSidebar();
+      window.addEventListener("hashchange", handleRoute);
+    }
+
+    function renderSidebar(filterQuery = "") {
+      const groups = {
+        "World & Lore": [],
+        "Factions & Organizations": [],
+        "Characters": [],
+        "Military, Tech & Vehicles": [],
+        "General": []
+      };
+      allFiles.forEach(f => {
+        if (filterQuery && !f.toLowerCase().includes(filterQuery.toLowerCase())) return;
+        groups[categorize(f)].push(f);
+      });
+
+      const sidebar = document.getElementById("sidebar");
+      sidebar.innerHTML = "";
+      Object.entries(groups).forEach(([cat, items]) => {
+        if (!items.length) return;
+        const sec = document.createElement("div");
+        sec.className = "side-section";
+        sec.innerHTML = `<div class="side-title"><span>${cat}</span><span>${items.length}</span></div>
+          <ul class="side-list">
+            ${items.map(f => `<li class="${f === activeFile ? 'active' : ''}" onclick="location.hash='file=${encodeURIComponent(f)}'">${cleanTitle(f)}</li>`).join("")}
+          </ul>`;
+        sidebar.appendChild(sec);
+      });
+    }
+
+    async function loadFile(filename) {
+      activeFile = filename;
+      renderSidebar(document.getElementById("searchInput").value);
+      const main = document.getElementById("mainContent");
+      main.innerHTML = `<div class="loading">Loading ${cleanTitle(filename)}...</div>`;
+
+      if (!fileCache[filename]) {
+        const rawUrl = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/${encodeURIComponent(filename)}`;
+        const res = await fetch(rawUrl);
+        fileCache[filename] = await res.text();
+      }
+
+      const rawText = fileCache[filename];
+      const isTxt = filename.toLowerCase().endsWith(".txt");
+      const html = isTxt
+        ? `<div class="txt-plain">${escapeHtml(rawText)}</div>`
+        : marked.parse(rawText);
+
+      main.innerHTML = `
+        <div class="article-card">
+          <div class="breadcrumb">PostZero Wiki &rsaquo; ${categorize(filename)} &rsaquo; ${cleanTitle(filename)}</div>
+          <div class="article-header">
+            <div>
+              <h1 class="article-title">${cleanTitle(filename)}</h1>
+              <span class="badge">${isTxt ? "TXT Document" : "Markdown Codex"}</span>
+              <span class="badge">${categorize(filename)}</span>
+            </div>
+            <a class="badge" href="https://github.com/${REPO_OWNER}/${REPO_NAME}/blob/${BRANCH}/${encodeURIComponent(filename)}" target="_blank">Edit on GitHub ↗</a>
+          </div>
+          <div class="content-body">${html}</div>
+        </div>
+      `;
+      buildTOC(rawText);
+      window.scrollTo(0, 0);
+    }
+
+    function buildTOC(rawText) {
+      const rail = document.getElementById("rightRail");
+      const headings = [];
+      rawText.split("\n").forEach((line, idx) => {
+        const m = line.match(/^(#{1,3})\s+(.+)/);
+        if (m) headings.push({ level: m[1].length, text: m[2].replace(/[*_`]/g, ""), id: `h-${idx}` });
+      });
+
+      rail.innerHTML = `
+        <div class="rail-box">
+          <div class="rail-title">Page Contents</div>
+          ${headings.length
+            ? `<ul class="toc-list">${headings.map(h => `<li class="lvl-${h.level}">• ${h.text}</li>`).join("")}</ul>`
+            : `<p style="font-size:0.82rem;color:var(--text-muted);margin:0;">No headings detected in this document.</p>`}
+        </div>
+        <div class="rail-box">
+          <div class="rail-title">Article Details</div>
+          <p style="font-size:0.82rem;margin:0;color:var(--text-muted);">
+            File: <strong>${activeFile}</strong><br/>
+            Category: <strong>${categorize(activeFile)}</strong><br/>
+            Source: <a href="https://github.com/${REPO_OWNER}/${REPO_NAME}" target="_blank">PostZero Lore</a>
+          </p>
+        </div>
+      `;
+    }
+
+    function handleRoute() {
+      const hash = window.location.hash;
+      if (hash.startsWith("#file=")) {
+        const file = decodeURIComponent(hash.slice(6));
+        if (allFiles.includes(file)) loadFile(file);
+      } else {
+        renderHome();
+      }
+    }
+
+    function renderHome() {
+      activeFile = "";
+      renderSidebar();
+      const categories = ["World & Lore", "Factions & Organizations", "Characters", "Military, Tech & Vehicles"];
+      const main = document.getElementById("mainContent");
+      main.innerHTML = `
+        <div class="hero">
+          <h1>Welcome to the PostZero Wiki</h1>
+          <p>An encyclopedic archive of the <strong>PostZero Earth</strong> universe — chronicling the Dimensional Cascade Zero, Mana Arts, Gates, Dead Zones, and the factions shaping the post-2001 world.</p>
+        </div>
+        <div class="portal-grid">
+          ${categories.map(cat => {
+            const items = allFiles.filter(f => categorize(f) === cat).slice(0, 8);
+            return `<div class="portal-card">
+              <h3>${cat}</h3>
+              <ul>${items.map(f => `<li onclick="location.hash='file=${encodeURIComponent(f)}'"><a href="#file=${encodeURIComponent(f)}">${cleanTitle(f)}</a></li>`).join("")}</ul>
+            </div>`;
+          }).join("")}
+        </div>
+      `;
+      document.getElementById("rightRail").innerHTML = `
+        <div class="rail-box">
+          <div class="rail-title">Quick Stats</div>
+          <p style="font-size:0.85rem;margin:0;">Total Lore Files: <strong>${allFiles.length}</strong></p>
+        </div>
+      `;
+    }
+
+    function filterCategory(cat) {
+      renderSidebar();
+    }
+    function handleSearch(val) { renderSidebar(val); }
+    function toggleTheme() {
+      const root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    }
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    init();
+  </script>
+</body>
+</html>
