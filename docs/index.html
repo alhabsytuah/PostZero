@@ -65,9 +65,18 @@
       display: grid; place-items: center; font-weight: 900; color: #fff;
       font-size: 0.9rem;
     }
-    .nav-links { display: flex; gap: 14px; font-size: 0.9rem; }
-    .nav-links span { color: var(--text-muted); cursor: pointer; }
+    .nav-links { display: flex; gap: 16px; font-size: 0.9rem; height: 100%; align-items: center; }
+    .nav-links span {
+      color: var(--text-muted); cursor: pointer;
+      padding: 6px 2px; border-bottom: 2px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
     .nav-links span:hover { color: var(--text-main); }
+    .nav-links span.active {
+      color: var(--text-main);
+      font-weight: 700;
+      border-bottom-color: var(--accent);
+    }
     .search-wrap { margin-left: auto; flex: 0 1 360px; }
     .search-wrap input {
       width: 100%; padding: 8px 12px; border-radius: 8px;
@@ -104,8 +113,9 @@
       font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em;
       color: var(--text-muted); padding: 6px 8px; cursor: pointer;
       display: flex; justify-content: space-between; align-items: center;
-      font-weight: 700;
+      font-weight: 700; border-radius: 6px;
     }
+    .side-title:hover { background: var(--bg-hover); color: var(--text-main); }
     .side-list { list-style: none; padding: 0; margin: 4px 0 0; }
     .side-list li {
       padding: 6px 10px; border-radius: 6px; font-size: 0.88rem;
@@ -137,11 +147,13 @@
     .badge {
       display: inline-block; padding: 3px 8px; border-radius: 999px;
       background: var(--badge-bg); color: var(--text-muted);
-      font-size: 0.75rem; font-weight: 600;
+      font-size: 0.75rem; font-weight: 600; margin: 2px 4px 2px 0;
     }
+    .badge:hover { color: var(--text-main); text-decoration: none; }
     .content-body h1, .content-body h2, .content-body h3 {
       border-bottom: 1px solid var(--border);
       padding-bottom: 6px; margin-top: 1.4em;
+      scroll-margin-top: 70px;
     }
     .content-body pre, .content-body .txt-plain {
       background: var(--bg-card);
@@ -179,10 +191,44 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 16px;
+      display: flex; flex-direction: column;
     }
-    .portal-card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .portal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 8px;
+    }
+    .portal-card h3 { margin: 0; font-size: 1.05rem; }
+    .view-all {
+      font-size: 0.8rem; color: var(--link); cursor: pointer;
+      white-space: nowrap;
+    }
     .portal-card ul { margin: 0; padding-left: 18px; font-size: 0.88rem; }
     .portal-card li { margin-bottom: 4px; cursor: pointer; }
+
+    /* Category Page */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .cat-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+    .cat-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .cat-item-title {
+      font-weight: 600; font-size: 0.98rem;
+      margin-bottom: 6px; color: var(--text-main);
+    }
+    .cat-item-meta { font-size: 0.78rem; color: var(--text-muted); }
 
     /* Right Rail */
     .rail {
@@ -204,6 +250,8 @@
     .toc-list { list-style: none; padding: 0; margin: 0; font-size: 0.86rem; }
     .toc-list li { margin: 5px 0; }
     .toc-list li.lvl-3 { padding-left: 12px; font-size: 0.82rem; }
+    .toc-list a { color: var(--text-main); }
+    .toc-list a:hover { color: var(--link); }
 
     .loading { padding: 40px; text-align: center; color: var(--text-muted); }
     @media (max-width: 1050px) {
@@ -219,16 +267,16 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand" onclick="location.hash=''">
+    <div class="brand" onclick="goHome()">
       <div class="brand-logo">PZ</div>
       <span>PostZero Wiki</span>
     </div>
-    <nav class="nav-links">
-      <span onclick="location.hash=''">Home</span>
-      <span onclick="filterCategory('World & Lore')">Lore</span>
-      <span onclick="filterCategory('Characters')">Characters</span>
-      <span onclick="filterCategory('Factions & Organizations')">Factions</span>
-      <span onclick="filterCategory('Military, Tech & Vehicles')">Tech</span>
+    <nav class="nav-links" id="topNav">
+      <span data-cat="" onclick="goHome()">Home</span>
+      <span data-cat="World & Lore" onclick="goCategory('World & Lore')">Lore</span>
+      <span data-cat="Characters" onclick="goCategory('Characters')">Characters</span>
+      <span data-cat="Factions & Organizations" onclick="goCategory('Factions & Organizations')">Factions</span>
+      <span data-cat="Military, Tech & Vehicles" onclick="goCategory('Military, Tech & Vehicles')">Tech</span>
     </nav>
     <div class="search-wrap">
       <input id="searchInput" type="search" placeholder="Search PostZero articles..." oninput="handleSearch(this.value)" />
@@ -256,36 +304,94 @@
     const REPO_NAME = "PostZero";
     const BRANCH = "main";
 
-    // Fallback list (from screenshots) if GitHub API rate-limits
+    const CATEGORIES = [
+      "World & Lore",
+      "Factions & Organizations",
+      "Characters",
+      "Military, Tech & Vehicles"
+    ];
+
+    // Fallback list if GitHub API rate-limits (updated with files from screenshots)
     const FALLBACK_FILES = [
-      "Arcadia Foundation.md","Astronomy Data.md","Chaebol Group.md",
-      "Chemistry Minerals and Elements Codex.md","Civilian Magi-Tech & Infrastructure Codex.md",
-      "DAIRA Codex.txt","Dead Zones Codex.md","Demographics and Census.md",
-      "Earth-Available Vessels.md","Economy & Trade Codex.md","Factions of the Post-Zero World.md",
-      "GSC National Branches.md","GSC Special Military Forces.md","Gate Early Warning System.md",
-      "Gate Ecology & Monster Bestiary.md","Guilds of the Post-Zero World.md","Hunter Classification Codex.md",
-      "IFM Codex.txt","IHA Elite Field Units.md","IHA Structure & Role.md","IHRI Codex.txt",
-      "Interworld Resource Development Authority.md","Major Gates Location Registry.md",
-      "Mars Habitable Complex Proposal.md","Military Data.md","Mizuno Group.md",
-      "NemTex USA.md","Otoboshi Group.md","README.md",
-      "Tachibana Conglomerate Group.md","Tachibana Mirei.txt","Tamara Mizuki.txt",
-      "Terminology.md","Terra Origin Universe Codex.txt","The House.md",
-      "The Multiverse Theory Index.md","Timeline Chronology Codex.md","Vehicle.md",
-      "World Setting.md","Yukino Mika.txt","Yuna Takahashi.txt","Yuri Takahashi.txt",
+      "Arcadia Foundation.md",
+      "Astronomy Data.md",
+      "Chaebol Group.md",
+      "Chemistry Minerals and Elements Codex.md",
+      "Civilian Magi-Tech & Infrastructure Codex.md",
+      "DAIRA Codex.txt",
+      "Dead Zones Codex.md",
+      "Demographics and Census.md",
+      "Earth-Available Vessels.md",
+      "Economy & Trade Codex.md",
+      "Factions of the Post-Zero World.md",
+      "GSC National Branches.md",
+      "GSC Special Military Forces.md",
+      "Gate Early Warning System.md",
+      "Gate Ecology & Monster Bestiary.md",
+      "Guilds of the Post-Zero World.md",
+      "Hunter Classification Codex.md",
+      "IFM Codex.txt",
+      "IHA Elite Field Units.md",
+      "IHA Structure & Role.md",
+      "IHRI Codex.txt",
+      "Interworld Resource Development Authority.md",
+      "Major Entities & International Level Groups Appendix.md",
+      "Major Gates Location Registry.md",
+      "Mars Habitable Complex Proposal.md",
+      "Military Data.md",
+      "Mizuno Group.md",
+      "NemTex USA.md",
+      "Otoboshi Group.md",
+      "Post-Zero Extended Periodic Table.md",
+      "README.md",
+      "Refugees Races.md",
+      "Rhodes Island Pharmaceuticals.md",
+      "Ryuuge Kisaki.txt",
+      "S-Rank Hunters Registry.md",
+      "Sorasaki Hina.txt",
+      "Tachibana Conglomerate Group.md",
+      "Tachibana Mirei.txt",
+      "Tamara Mizuki.txt",
+      "Terminology.md",
+      "Terra Origin Universe Codex.txt",
+      "The House.md",
+      "The Multiverse Theory Index.md",
+      "Timeline Chronology Codex.md",
+      "Vehicle.md",
+      "World Setting.md",
+      "Yukino Mika.txt",
+      "Yuna Takahashi.txt",
+      "Yuri Takahashi.txt",
       "Yuri's Corporation.txt"
     ];
 
     let allFiles = [];
     let fileCache = {};
     let activeFile = "";
+    let activeCategory = "";
+    let searchQuery = "";
 
     function categorize(filename) {
-      const f = filename.toLowerCase();
-      if (f === "readme.md") return "General";
-      if (f.endsWith(".txt") && !f.includes("codex") && !f.includes("universe") && !f.includes("corporation")) return "Characters";
-      if (/gsc|iha|daira|ihri|ifm|guild|corp|corporation|foundation|group|authority|house|faction|nemtex|otoboshi|chaebol|mizuno|tachibana/.test(f)) return "Factions & Organizations";
-      if (/military|vehicle|vessel|magitech|hunter|weapon|ifm|elite field/.test(f)) return "Military, Tech & Vehicles";
-      if (/gate|timeline|chronology|astronomy|mars|dead zone|demographics|earth|geography|location|setting|multiverse|terra/.test(f)) return "World & Lore";
+      const f = filename.toLowerCase().replace(/\.(md|txt)$/i, "");
+      if (f === "readme" || f === "index") return "General";
+
+      // Characters
+      if (/yukino mika|yuna takahashi|yuri takahashi|tachibana mirei|tamara mizuki|ryuuge kisaki|sorasaki hina/.test(f)) {
+        return "Characters";
+      }
+
+      // Factions & Organizations (check before Military so GSC Special Military Forces stays in Factions)
+      if (/^(gsc|iha|daira|ihri|ifm|guilds? of|factions of|yuri's corporation|rhodes island|arcadia|nemtex|otoboshi|chaebol|mizuno|tachibana|interworld resource|major entities)/.test(f) ||
+          /(corporation|foundation|group|authority|house)/.test(f)) {
+        return "Factions & Organizations";
+      }
+
+      // Military, Tech & Vehicles
+      if (/military|vehicle|vessel|magi-tech|hunter|s-rank hunters|elite field|weapon/.test(f)) {
+        return "Military, Tech & Vehicles";
+      }
+
+      // World & Lore default
       return "World & Lore";
     }
 
@@ -293,23 +399,40 @@
       return name.replace(/\.(md|txt)$/i, "").replace(/_/g, " ");
     }
 
+    function fileExt(name) {
+      return name.toLowerCase().endsWith(".txt") ? "TXT" : "MD";
+    }
+
     async function init() {
       try {
         const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents?ref=${BRANCH}`);
-        if (!res.ok) throw new Error("API limit");
+        if (!res.ok) throw new Error("API limit or error");
         const data = await res.json();
-        allFiles = data.filter(i => i.type === "file" && /\.(md|txt)$/i.test(i.name)).map(i => i.name);
+        allFiles = data
+          .filter(i => i.type === "file" && /\.(md|txt)$/i.test(i.name))
+          .map(i => i.name);
       } catch (e) {
         allFiles = FALLBACK_FILES;
       }
 
-      // Fetch README as default homepage
-      await loadFile("README.md");
-      renderSidebar();
       window.addEventListener("hashchange", handleRoute);
+      handleRoute();
     }
 
-    function renderSidebar(filterQuery = "") {
+    function updateNav() {
+      document.querySelectorAll("#topNav span").forEach(el => {
+        const cat = el.getAttribute("data-cat");
+        if (activeCategory === "" && cat === "" && !activeFile) {
+          el.classList.add("active");
+        } else if (cat === activeCategory && !activeFile) {
+          el.classList.add("active");
+        } else {
+          el.classList.remove("active");
+        }
+      });
+    }
+
+    function renderSidebar(filterQuery = searchQuery, catFilter = activeCategory) {
       const groups = {
         "World & Lore": [],
         "Factions & Organizations": [],
@@ -317,80 +440,151 @@
         "Military, Tech & Vehicles": [],
         "General": []
       };
+
       allFiles.forEach(f => {
-        if (filterQuery && !f.toLowerCase().includes(filterQuery.toLowerCase())) return;
-        groups[categorize(f)].push(f);
+        if (filterQuery && !cleanTitle(f).toLowerCase().includes(filterQuery.toLowerCase())) return;
+        const cat = categorize(f);
+        if (catFilter && cat !== catFilter) return;
+        groups[cat].push(f);
       });
 
       const sidebar = document.getElementById("sidebar");
       sidebar.innerHTML = "";
+
+      // If filtered to a single category and it has no match, show a reset button
+      let renderedAny = false;
       Object.entries(groups).forEach(([cat, items]) => {
         if (!items.length) return;
+        renderedAny = true;
         const sec = document.createElement("div");
         sec.className = "side-section";
-        sec.innerHTML = `<div class="side-title"><span>${cat}</span><span>${items.length}</span></div>
+        sec.innerHTML = `
+          <div class="side-title" onclick="goCategory('${cat}')">
+            <span>${cat}</span>
+            <span>${items.length}</span>
+          </div>
           <ul class="side-list">
-            ${items.map(f => `<li class="${f === activeFile ? 'active' : ''}" onclick="location.hash='file=${encodeURIComponent(f)}'">${cleanTitle(f)}</li>`).join("")}
-          </ul>`;
+            ${items.map(f => `
+              <li class="${f === activeFile ? 'active' : ''}"
+                  title="${cleanTitle(f)}"
+                  onclick="goFile('${f.replace(/'/g, "\\'")}')">
+                ${cleanTitle(f)}
+              </li>
+            `).join("")}
+          </ul>
+        `;
         sidebar.appendChild(sec);
       });
+
+      if (!renderedAny) {
+        sidebar.innerHTML = `
+          <div class="side-section">
+            <div class="side-title"><span>No matches</span></div>
+            <p style="font-size:0.82rem;color:var(--text-muted);padding:0 8px;">
+              No articles match "${filterQuery}".
+            </p>
+            <button class="theme-btn" style="margin:8px;" onclick="resetFilters()">Show All</button>
+          </div>
+        `;
+      }
     }
 
     async function loadFile(filename) {
       activeFile = filename;
-      renderSidebar(document.getElementById("searchInput").value);
+      activeCategory = "";
+      updateNav();
+      renderSidebar(searchQuery, ""); // keep full sidebar when reading an article
       const main = document.getElementById("mainContent");
       main.innerHTML = `<div class="loading">Loading ${cleanTitle(filename)}...</div>`;
 
-      if (!fileCache[filename]) {
-        const rawUrl = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/${encodeURIComponent(filename)}`;
-        const res = await fetch(rawUrl);
-        fileCache[filename] = await res.text();
-      }
+      try {
+        if (!fileCache[filename]) {
+          const rawUrl = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/${encodeURIComponent(filename)}`;
+          const res = await fetch(rawUrl);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          fileCache[filename] = await res.text();
+        }
 
-      const rawText = fileCache[filename];
-      const isTxt = filename.toLowerCase().endsWith(".txt");
-      const html = isTxt
-        ? `<div class="txt-plain">${escapeHtml(rawText)}</div>`
-        : marked.parse(rawText);
+        const rawText = fileCache[filename];
+        const isTxt = filename.toLowerCase().endsWith(".txt");
+        const html = isTxt
+          ? `<div class="txt-plain">${escapeHtml(rawText)}</div>`
+          : marked.parse(rawText);
 
-      main.innerHTML = `
-        <div class="article-card">
-          <div class="breadcrumb">PostZero Wiki &rsaquo; ${categorize(filename)} &rsaquo; ${cleanTitle(filename)}</div>
-          <div class="article-header">
-            <div>
-              <h1 class="article-title">${cleanTitle(filename)}</h1>
-              <span class="badge">${isTxt ? "TXT Document" : "Markdown Codex"}</span>
-              <span class="badge">${categorize(filename)}</span>
+        main.innerHTML = `
+          <div class="article-card">
+            <div class="breadcrumb">
+              PostZero Wiki &rsaquo;
+              <a href="#category=${encodeURIComponent(categorize(filename))}">${categorize(filename)}</a> &rsaquo;
+              ${cleanTitle(filename)}
             </div>
-            <a class="badge" href="https://github.com/${REPO_OWNER}/${REPO_NAME}/blob/${BRANCH}/${encodeURIComponent(filename)}" target="_blank">Edit on GitHub ↗</a>
+            <div class="article-header">
+              <div>
+                <h1 class="article-title">${cleanTitle(filename)}</h1>
+                <span class="badge">${isTxt ? "TXT Document" : "Markdown Codex"}</span>
+                <span class="badge">${categorize(filename)}</span>
+              </div>
+              <a class="badge" href="https://github.com/${REPO_OWNER}/${REPO_NAME}/blob/${BRANCH}/${encodeURIComponent(filename)}" target="_blank">Edit on GitHub ↗</a>
+            </div>
+            <div class="content-body">${html}</div>
           </div>
-          <div class="content-body">${html}</div>
-        </div>
-      `;
-      buildTOC(rawText);
-      window.scrollTo(0, 0);
+        `;
+        buildTOC(rawText);
+        window.scrollTo(0, 0);
+      } catch (err) {
+        main.innerHTML = `
+          <div class="article-card">
+            <div class="breadcrumb">PostZero Wiki &rsaquo; Error</div>
+            <h1 class="article-title">${cleanTitle(filename)}</h1>
+            <p style="color:var(--text-muted);">
+              Could not load this file from GitHub (${err.message}).<br>
+              Check that the filename matches exactly in the repository:
+              <a href="https://github.com/${REPO_OWNER}/${REPO_NAME}/blob/${BRANCH}/${encodeURIComponent(filename)}" target="_blank">
+                View on GitHub ↗
+              </a>
+            </p>
+          </div>
+        `;
+      }
     }
 
     function buildTOC(rawText) {
       const rail = document.getElementById("rightRail");
       const headings = [];
-      rawText.split("\n").forEach((line, idx) => {
-        const m = line.match(/^(#{1,3})\s+(.+)/);
-        if (m) headings.push({ level: m[1].length, text: m[2].replace(/[*_`]/g, ""), id: `h-${idx}` });
-      });
+
+      // Attach IDs to rendered headings so TOC links can jump to them
+      const renderedHeadings = document.querySelectorAll(".content-body h1, .content-body h2, .content-body h3");
+      if (renderedHeadings.length) {
+        renderedHeadings.forEach((el, i) => {
+          const id = `toc-heading-${i}`;
+          el.id = id;
+          headings.push({
+            level: Number(el.tagName.substring(1)),
+            text: el.textContent,
+            id
+          });
+        });
+      } else {
+        // Fallback scan for plain text headings
+        rawText.split("\n").forEach((line, idx) => {
+          const m = line.match(/^(#{1,3})\s+(.+)/);
+          if (m) headings.push({ level: m[1].length, text: m[2].replace(/[*_`]/g, ""), id: `h-${idx}` });
+        });
+      }
 
       rail.innerHTML = `
         <div class="rail-box">
           <div class="rail-title">Page Contents</div>
           ${headings.length
-            ? `<ul class="toc-list">${headings.map(h => `<li class="lvl-${h.level}">• ${h.text}</li>`).join("")}</ul>`
+            ? `<ul class="toc-list">${headings.map(h =>
+                `<li class="lvl-${h.level}"><a href="javascript:void(0)" onclick="scrollToHeading('${h.id}')">• ${escapeHtml(h.text)}</a></li>`
+              ).join("")}</ul>`
             : `<p style="font-size:0.82rem;color:var(--text-muted);margin:0;">No headings detected in this document.</p>`}
         </div>
         <div class="rail-box">
           <div class="rail-title">Article Details</div>
           <p style="font-size:0.82rem;margin:0;color:var(--text-muted);">
-            File: <strong>${activeFile}</strong><br/>
+            File: <strong>${escapeHtml(activeFile)}</strong><br/>
             Category: <strong>${categorize(activeFile)}</strong><br/>
             Source: <a href="https://github.com/${REPO_OWNER}/${REPO_NAME}" target="_blank">PostZero Lore</a>
           </p>
@@ -398,11 +592,29 @@
       `;
     }
 
+    function scrollToHeading(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
     function handleRoute() {
       const hash = window.location.hash;
       if (hash.startsWith("#file=")) {
         const file = decodeURIComponent(hash.slice(6));
-        if (allFiles.includes(file)) loadFile(file);
+        if (allFiles.includes(file)) {
+          loadFile(file);
+        } else {
+          document.getElementById("mainContent").innerHTML = `
+            <div class="article-card">
+              <h1 class="article-title">Article Not Found</h1>
+              <p style="color:var(--text-muted);">File <strong>${escapeHtml(file)}</strong> was not found in the repository list.</p>
+              <button class="theme-btn" onclick="goHome()">Return Home</button>
+            </div>
+          `;
+        }
+      } else if (hash.startsWith("#category=")) {
+        const cat = decodeURIComponent(hash.slice(10));
+        renderCategory(cat);
       } else {
         renderHome();
       }
@@ -410,42 +622,160 @@
 
     function renderHome() {
       activeFile = "";
-      renderSidebar();
-      const categories = ["World & Lore", "Factions & Organizations", "Characters", "Military, Tech & Vehicles"];
+      activeCategory = "";
+      updateNav();
+      renderSidebar(searchQuery, "");
       const main = document.getElementById("mainContent");
+
       main.innerHTML = `
         <div class="hero">
           <h1>Welcome to the PostZero Wiki</h1>
           <p>An encyclopedic archive of the <strong>PostZero Earth</strong> universe — chronicling the Dimensional Cascade Zero, Mana Arts, Gates, Dead Zones, and the factions shaping the post-2001 world.</p>
         </div>
         <div class="portal-grid">
-          ${categories.map(cat => {
-            const items = allFiles.filter(f => categorize(f) === cat).slice(0, 8);
-            return `<div class="portal-card">
-              <h3>${cat}</h3>
-              <ul>${items.map(f => `<li onclick="location.hash='file=${encodeURIComponent(f)}'"><a href="#file=${encodeURIComponent(f)}">${cleanTitle(f)}</a></li>`).join("")}</ul>
-            </div>`;
+          ${CATEGORIES.map(cat => {
+            const allInCat = allFiles.filter(f => categorize(f) === cat);
+            const preview = allInCat.slice(0, 8);
+            return `
+              <div class="portal-card">
+                <div class="portal-head">
+                  <h3>${cat}</h3>
+                  <span class="view-all" onclick="goCategory('${cat}')">View all (${allInCat.length}) →</span>
+                </div>
+                <ul>
+                  ${preview.map(f => `
+                    <li>
+                      <a href="#file=${encodeURIComponent(f)}">${cleanTitle(f)}</a>
+                    </li>
+                  `).join("")}
+                </ul>
+              </div>
+            `;
           }).join("")}
         </div>
       `;
+
       document.getElementById("rightRail").innerHTML = `
         <div class="rail-box">
           <div class="rail-title">Quick Stats</div>
-          <p style="font-size:0.85rem;margin:0;">Total Lore Files: <strong>${allFiles.length}</strong></p>
+          <p style="font-size:0.85rem;margin:0 0 6px;">Total Lore Files: <strong>${allFiles.length}</strong></p>
+          ${CATEGORIES.map(cat =>
+            `<p style="font-size:0.82rem;margin:2px 0;color:var(--text-muted);">
+              ${cat}: <strong>${allFiles.filter(f => categorize(f) === cat).length}</strong>
+            </p>`
+          ).join("")}
         </div>
       `;
     }
 
-    function filterCategory(cat) {
-      renderSidebar();
+    function renderCategory(cat) {
+      activeFile = "";
+      activeCategory = cat;
+      updateNav();
+      renderSidebar(searchQuery, cat);
+
+      const main = document.getElementById("mainContent");
+      const files = allFiles.filter(f => {
+        if (categorize(f) !== cat) return false;
+        if (searchQuery && !cleanTitle(f).toLowerCase().includes(searchQuery.toLowerCase())) return false;
+        return true;
+      });
+
+      main.innerHTML = `
+        <div class="hero" style="padding:20px 24px;margin-bottom:16px;">
+          <div class="breadcrumb" style="margin-bottom:6px;">
+            <a href="#home" onclick="goHome();return false;">PostZero Wiki</a> &rsaquo; ${escapeHtml(cat)}
+          </div>
+          <h1 style="font-size:1.6rem;margin:0 0 4px;">${escapeHtml(cat)}</h1>
+          <p style="font-size:0.9rem;">${files.length} article${files.length === 1 ? "" : "s"} in this section.</p>
+        </div>
+        <div class="cat-grid">
+          ${files.length
+            ? files.map(f => `
+                <div class="cat-item" onclick="goFile('${f.replace(/'/g, "\\'")}')">
+                  <div class="cat-item-title">${cleanTitle(f)}</div>
+                  <div class="cat-item-meta">
+                    <span class="badge">${fileExt(f)}</span>
+                    <span class="badge">${categorize(f)}</span>
+                  </div>
+                </div>
+              `).join("")
+            : `<p style="color:var(--text-muted);">No articles found in this category${searchQuery ? ` matching "${escapeHtml(searchQuery)}"` : ""}.</p>`}
+        </div>
+      `;
+
+      document.getElementById("rightRail").innerHTML = `
+        <div class="rail-box">
+          <div class="rail-title">Category Info</div>
+          <p style="font-size:0.85rem;margin:0 0 8px;">
+            Active Section: <strong>${escapeHtml(cat)}</strong><br/>
+            Showing: <strong>${files.length}</strong> file${files.length === 1 ? "" : "s"}
+          </p>
+          <button class="theme-btn" style="width:100%;" onclick="goHome()">← Back to Home</button>
+        </div>
+      `;
+
+      window.scrollTo(0, 0);
     }
-    function handleSearch(val) { renderSidebar(val); }
+
+    // Navigation helpers (hash-based routing)
+    function goHome() {
+      if (window.location.hash === "" || window.location.hash === "#home") {
+        renderHome();
+      } else {
+        window.location.hash = "";
+      }
+    }
+
+    function goCategory(cat) {
+      const target = `#category=${encodeURIComponent(cat)}`;
+      if (window.location.hash === target) {
+        renderCategory(cat);
+      } else {
+        window.location.hash = target;
+      }
+    }
+
+    function goFile(file) {
+      const target = `#file=${encodeURIComponent(file)}`;
+      if (window.location.hash === target) {
+        loadFile(file);
+      } else {
+        window.location.hash = target;
+      }
+    }
+
+    function resetFilters() {
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      activeCategory = "";
+      goHome();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      renderSidebar(searchQuery, activeCategory);
+      // If on a category page or home, refresh main grid live
+      if (activeCategory) {
+        renderCategory(activeCategory);
+      } else if (!activeFile) {
+        renderHome();
+      }
+    }
+
     function toggleTheme() {
       const root = document.documentElement;
       root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
     }
+
     function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[m]));
     }
 
     init();
