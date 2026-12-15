@@ -1,0 +1,24 @@
+{
+  "model": "claude-sonnet-5-5",
+  "chunkChars": 6000,
+  "concurrency": 2,
+
+  "exclude": ["S-Rank Hunters Registry.txt"],
+  "lock": [],
+
+  "keep": [
+    "PostZero", "Post-Zero", "Dimensional Cascade Zero", "Mana Arts",
+    "Gate", "Gates", "Dead Zone", "Dead Zones",
+    "Hunter", "Hunters", "Guild", "Guilds", "S-Rank",
+    "Magi-Tech", "GSC", "IHA", "IHRI", "IFM", "DAIRA"
+  ],
+
+  "preferred": {
+    "Refugees": "Pengungsi"
+  },
+
+  "notes": [
+    "Titles of the other lore files (e.g. 'Arcadia Foundation', 'Tachibana Mirei') are names and are kept in English automatically.",
+    "Add your own style notes here, for example: 'Use \"para Hunter\" for plural Hunters.'"
+  ]
+}
