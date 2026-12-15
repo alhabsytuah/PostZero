@@ -13,6 +13,11 @@
   <script>
     // Apply saved theme before first paint to avoid a flash
     try { var t = localStorage.getItem("pz:theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+    try {
+      var m = localStorage.getItem("pz:motion");
+      var off = m ? m === "off" : matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.documentElement.dataset.motion = off ? "off" : "on";
+    } catch (e) {}
   </script>
   <style>
     :root {
@@ -427,11 +432,19 @@
       .pager { grid-template-columns: 1fr; }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-      .rise, .gate { opacity: 1; }
+    :root[data-motion="off"] { scroll-behavior: auto; }
+    :root[data-motion="off"] *, :root[data-motion="off"] *::before, :root[data-motion="off"] *::after {
+      animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important;
     }
+    :root[data-motion="off"] .rise, :root[data-motion="off"] .gate { opacity: 1; }
+    #motionBtn .m-off { display: none; }
+    :root[data-motion="off"] #motionBtn .m-on { display: none; }
+    :root[data-motion="off"] #motionBtn .m-off { display: inline; }
+    .motion-hint {
+      margin-top: 14px; padding: 7px 14px; border-radius: 8px; cursor: pointer; font-size: .84rem; text-align: left;
+      border: 1px dashed var(--line-2); background: color-mix(in srgb, var(--void) 55%, transparent); color: var(--dim);
+    }
+    .motion-hint:hover { border-color: var(--cyan); color: var(--text); }
   </style>
 </head>
 <body>
@@ -458,6 +471,9 @@
       <span class="kbd" aria-hidden="true">/</span>
       <div class="results" id="results" role="listbox" aria-label="Search results"></div>
     </div>
+    <button class="icon-btn" id="motionBtn" type="button" aria-label="Toggle animations" title="Animations on/off">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="m-on"><path d="M8 5v14M16 5v14"/></g><g class="m-off"><path d="M7 4l13 8-13 8z"/></g></svg>
+    </button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light or dark theme">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
     </button>
@@ -538,7 +554,8 @@
     };
     const $ = (id) => document.getElementById(id);
     const main = $("main"), rail = $("rail"), sidebar = $("sidebar");
-    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let reduceMotion = document.documentElement.dataset.motion === "off";
+    const savedMotion = () => { try { return localStorage.getItem("pz:motion"); } catch (e) { return null; } };
 
     /* ================= Helpers ================= */
     const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
@@ -711,6 +728,7 @@
               <li><b data-count="${SECTIONS.length}">0</b>sections</li>
               <li><b data-count="${people}">0</b>characters</li>
             </ul>
+            ${reduceMotion && !savedMotion() ? `<button class="motion-hint rise" style="--d:.7s" type="button" data-motion-on>Animations are paused because your device asks for reduced motion. Play them</button>` : ""}
           </div>
         </section>
         <section id="portals" class="portal-grid">
@@ -1063,8 +1081,19 @@
     }
 
     /* ================= Events ================= */
+    function setMotion(on) {
+      reduceMotion = !on;
+      document.documentElement.dataset.motion = on ? "on" : "off";
+      try { localStorage.setItem("pz:motion", on ? "on" : "off"); } catch (e) {}
+      $("motionBtn").setAttribute("aria-pressed", String(on));
+      if (!S.activeFile && !S.activeCat) renderHome();
+      toast(on ? "Animations on" : "Animations off");
+    }
+
     function bind() {
       window.addEventListener("hashchange", route);
+      $("motionBtn").setAttribute("aria-pressed", String(!reduceMotion));
+      $("motionBtn").addEventListener("click", () => setMotion(reduceMotion));
 
       const input = $("searchInput");
       input.addEventListener("input", () => {
@@ -1089,7 +1118,7 @@
       });
       document.addEventListener("click", (e) => {
         if (!e.target.closest(".search-wrap")) closeResults();
-        const t = e.target.closest("[data-toggle],[data-jump],[data-anchor],[data-view],[data-copy],[data-random],[data-scroll],[data-retry],a.res");
+        const t = e.target.closest("[data-toggle],[data-jump],[data-anchor],[data-view],[data-copy],[data-random],[data-scroll],[data-retry],[data-motion-on],a.res");
         if (e.target.closest("#sidebar a, .portal a, .cat-card, .pager a")) document.body.classList.remove("drawer-open");
         if (!t) return;
         if (t.matches("a.res")) { closeResults(); return; }
@@ -1117,6 +1146,8 @@
           location.hash = `#file=${enc(pool[Math.floor(Math.random() * pool.length)])}`;
         } else if (t.dataset.scroll) {
           document.getElementById(t.dataset.scroll)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+        } else if (t.hasAttribute("data-motion-on")) {
+          setMotion(true);
         } else if (t.hasAttribute("data-retry")) {
           renderArticle(S.activeFile);
         }
