@@ -72,7 +72,7 @@ Personal Note (Yuri): Parents still alive in rural Hokkaido through the mid-2000
 ---
 ## 2010–2011 – Early Triad Practice
 - GSC (2008), IFM (2008), Rhodes Island (2008), and IHA (2009) are operational; practical coordination deepens ahead of formal Triad Protocols.
-- Character birth: Ryuuge Kisaki – Born February 19, 2011 (China/Beijing region political–military family background; later GSC career track).
+- Character birth: Lónghuá Qǐxiào – Born February 19, 2011 (China/Beijing region political–military family background; later GSC career track).
 ---
 ## 2012–2015 – Triad Solidification & Stress Tests
 - Rhodes Island expands clinical networks and publishes early multi-species care standards (organization founded 2008; major growth phase through the 2010s).
@@ -99,8 +99,8 @@ Yuri Takahashi Arc:
 ## 2021–2025 – Corporate Ascendancy, Apex Demonstrations & Quiet Wars
 - Yuri Corporation expands from hidden Cunabula operations into global supply-chain dominance: ZLLB Aeternum Cycle batteries, RLF Series-9 reactors, Gate-Oil refining monopoly, and proprietary Magi-Tech patents.
 - YCSS (Yuri Corporation Shadow Security) formalizes as the Corporation’s elite multi-domain force.
-- 2023 – Beijing Spire Defense: Ryuuge Kisaki (age 12), newly ascended Head of GSC Council, coordinates spatial folds that annihilate three Class-S demon legions during a major Gate Convergence. Stabilizes the primary rift via conceptual singularity manipulation. Reputation as iron enforcer cemented.
-- 2025 – Night of Seven Seals: Kisaki (age 14) orchestrates the quiet elimination of seven corrupt councilors and power brokers blocking Coalition reform. Spatial-collapse methods leave no usable forensic trail.
+- 2023 – Beijing Spire Defense: Lónghuá Qǐxiào (age 12), newly ascended Head of GSC Council, coordinates spatial folds that annihilate three Class-S demon legions during a major Gate Convergence. Stabilizes the primary rift via conceptual singularity manipulation. Reputation as iron enforcer cemented.
+- 2025 – Night of Seven Seals: Qǐxiào (age 14) orchestrates the quiet elimination of seven corrupt councilors and power brokers blocking Coalition reform. Spatial-collapse methods leave no usable forensic trail.
 - Sorasaki Hina rises through IHA ranks; by her mid-teens is already handling regional disciplinary operations alone. Formally inducted into IHA High Committee after single-handedly suppressing a multi-faction insurrection in the northern Germany (age 16).
 - Rhodes Island achieves major medical milestones (permanent AMR-respiratory vaccine lineage work continuing; Conceptual Cancer Eradication Protocol/“Rhodes Protocol” reaches high clinical success by early 2020s).
 ---
@@ -108,7 +108,7 @@ Yuri Takahashi Arc:
 Reference Window: March–July 2026
 ### Institutional Snapshot
 - GSC, IHA, and IFM remain the unchallenged triad of global governance.
-- Ryuuge Kisaki serves as Head of GSC Council (ascended February 19, 2022, on her eleventh birthday; ~four years in office by October 2026). Age 15 as of October 19, 2026 (DOB February 19, 2011). Youngest and most feared individual to hold the position.
+- Lónghuá Qǐxiào serves as Head of GSC Council (ascended February 19, 2022, on her eleventh birthday; ~four years in office by October 2026). Age 15 as of October 19, 2026 (DOB February 19, 2011). Youngest and most feared individual to hold the position.
 - Sorasaki Hina serves as IHA High Committee Member (“Dread Prefect”) — primary field arbiter and disciplinary enforcer for European-Germanic theaters.
 - Yuri Corporation operates as a de facto supply-chain sovereign. Estimated founder net worth ~USD 250 billion (March 2026). Public face remains minimal; real power is exercised through Cunabula, YCSS, and total control of critical energy and battery technologies.
 - Earth population: 9.800 billion as of October 2026 (Humans 5.100B/52.0%; Terrans pure 3.650B/37.2%; Hybrids 1.050B/10.7%; Awakened distributed 1.960B/20.0%). Settlement evenized across Safe Zone blocs. Full historical calculation: Demographics and Census.md.
@@ -116,7 +116,7 @@ Reference Window: March–July 2026
 - Safe Zones continue to expand under managed chronic crisis doctrine.
 ### Key Personal Status (Mid-2026)
 - Takahashi Yuri (TY): Absolute owner of Yuri Corporation; Irregular Tier-0 non-mana Fighter (Physical & Energy/Divinity). Maintains low public profile, Hakodate/Fukaborichō residence, and direct Cunabula resonance lock. Appearance remains locked in youthful shortstack form.
-- Ryuuge Kisaki: Head of GSC Council; Irregular Tier-0 spatial-void specialist. Beijing power base.
+- Lónghuá Qǐxiào: Head of GSC Council; Irregular Tier-0 spatial-void specialist. Beijing power base.
 - Sorasaki Hina: IHA High Committee; Irregular Tier-0 Heavy Assault/Fear Dominion specialist (Sarkaz). Germany theater.
 - Inner-circle figures (Yukino Mika, Yuna Takahashi/AI-chan, and select others) continue supporting Yuri Corp shadow operations and Cunabula administration.
 ---
@@ -129,7 +129,7 @@ Reference Window: March–July 2026
 | NATO → GSC/IFM/Rhodes | 2008 | NATO re-chartered as GSC; IFM and Rhodes Island founded same year |
 | Institutional Dawn | 2008–2015 | GSC+IFM+Rhodes (2008), IHA (2009); Triad Protocols 2015 |
 | Corporate & Magi-Tech Maturity | 2016–2020 | Standardization; Yuri Early Hunter/Turning Point (13–14); Yuri Corp founded (age 16, ~2019); Cunabula claimed 2018 |
-| Apex Demonstrations | 2021–2025 | Kisaki ascension path; Hina rise; Yuri Corp dominance |
+| Apex Demonstrations | 2021–2025 | Qǐxiào ascension path; Hina rise; Yuri Corp dominance |
 | Present | 2026 | Managed chronic crisis under Triad + corporate sovereigns |
 ---
 ## Notes on Chronology Usage

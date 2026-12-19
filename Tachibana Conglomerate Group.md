@@ -9,7 +9,7 @@
 | **Founding (Modern)** | 2008 — Re-established as corporate entity under the 2008 NATO→GSC Settlement |
 | **Headquarters (Public)** | Tachibana Tower, Kyoto Safe Zone, Kansai Region, Japan |
 | **Primary Hidden Hub** | "The Silver Court" — Classified mountain enclave network, Kansai Interior |
-| **Current Status (2026)** | Dominant Kansai intelligence, perception Arts, and political influence network. Quietly monitoring the Hokkaido anomaly (Yuri Corporation) through proxy operatives. Peer to Ryuuge Group in political weight; distinct from Yuri Corp's energy/industrial monopolies. |
+| **Current Status (2026)** | Dominant Kansai intelligence, perception Arts, and political influence network. Quietly monitoring the Hokkaido anomaly (Yuri Corporation) through proxy operatives. Peer to Lónghuá Group in political weight; distinct from Yuri Corp's energy/industrial monopolies. |
 
 ---
 
@@ -388,7 +388,7 @@ No outside force has ever successfully located or breached a Silver Court enclav
 |-------|-------------|
 | **Japan (Imperial Government)** | Cautious cooperation. The Tachibana are loyal to the Imperium but keep their true capabilities hidden. The Imperial family is unaware of the Silver Court's full scope. |
 | **Yuri Corporation** | Active observation. The Group sees Yuri Corp as both a potential ally and a potential threat. Mirei's mission is to assess and, if possible, integrate. |
-| **Ryuuge Group (China)** | Professional rivalry. Both are ancient lineages adapted to corporate power. The Tachibana and Ryuuge maintain correct but cool relations; neither trusts the other. |
+| **Lónghuá Group (China)** | Professional rivalry. Both are ancient lineages adapted to corporate power. The Tachibana and Lónghuá maintain correct but cool relations; neither trusts the other. |
 | **GSC** | Limited cooperation. The Tachibana provide intelligence to the GSC through cutouts, maintaining deniability. |
 | **IHA** | Selective cooperation. The Group's hunter operatives are IHA-licensed, but the Group hides its full capabilities. |
 | **IFM** | Academic exchange. Some Tachibana bloodline members train at Geneva Academy and affiliated institutions. The Group maintains a cordial relationship with IFM leadership. |

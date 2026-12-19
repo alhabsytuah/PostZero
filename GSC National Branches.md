@@ -10,7 +10,7 @@
 
 ## I. Plain-Language Summary
 
-The GSC is the post-Zero world's UN-successor: collective security under four major organs — General Assembly, Security Council (seats held by member states; Kisaki holds the Chair), Grand Court Council (GCC), and Secretariat. National militaries plug into that structure as branches.
+The GSC is the post-Zero world's UN-successor: collective security under four major organs — General Assembly, Security Council (seats held by member states; Qǐxiào holds the Chair), Grand Court Council (GCC), and Secretariat. National militaries plug into that structure as branches.
 
 In short:
 
@@ -21,7 +21,7 @@ That military is also a GSC branch.
 So the same force has two faces:
 
 1. **National face** — it keeps its official country name, flag traditions, ranks, and local identity (e.g. the national forces of Japan, the KSK of Germany, the JSOC of the American heartlands).
-2. **GSC face** — it answers to the Global Security Coalition for high-tier Gate threats, receives standardized GSC equipment and doctrine, and can be called into joint operations under Δ-Black Command or Security Council direction (including Chair/Head of Council Kisaki).
+2. **GSC face** — it answers to the Global Security Coalition for high-tier Gate threats, receives standardized GSC equipment and doctrine, and can be called into joint operations under Δ-Black Command or Security Council direction (including Chair/Head of Council Qǐxiào).
 
 A GSC branch is not a foreign occupation army parked in a country.
 
@@ -84,7 +84,7 @@ When a Gate or Break exceeds local capacity:
 1. IHA QGRU usually arrives first (civilian hunter rapid response).
 2. If the threat is B–A rank or multi-Gate, the branch SMF deploys (Branch Director authorization).
 3. If the threat reaches A–S rank or strategic scale, Δ-Black Command can reinforce with other branches or heavy assets.
-4. Existential threats (S+, synchronized multi-Gate, Class-X) escalate to the Security Council; operational apex response often runs through Chair/Head of Council Kisaki (permanent SC member).
+4. Existential threats (S+, synchronized multi-Gate, Class-X) escalate to the Security Council; operational apex response often runs through Chair/Head of Council Qǐxiào (permanent SC member).
 
 At every step the soldiers remain the same people — they simply shift from "national defense" framing to "Coalition high-threat response" framing.
 
@@ -111,7 +111,7 @@ Detailed SMF rosters, doctrines, and equipment are recorded in the companion fil
 
 ## VI. Chain of Command (Simplified)
 
-Head of Council (Kisaki)
+Head of Council (Qǐxiào)
 │
 Δ-Black Command (strategic/Tier 3–4)
 │
@@ -125,7 +125,7 @@ routine Gate security)
 
 - Tier 1–2 decisions stay inside the branch.
 - Tier 3 requires Δ-Black.
-- Tier 4 requires Kisaki.
+- Tier 4 requires Qǐxiào.
 
 Cross-branch reinforcement is common; national pride and national politics can slow it, but the formal authority exists.
 
@@ -138,7 +138,7 @@ Cross-branch reinforcement is common; national pride and national politics can s
 | Small Type-1 Gate in a city street | IHA QGRU first; branch regulars if needed | "Hunters"/"local GSC"/national unit name |
 | Serious Dungeon Break | Branch SMF | National elite name (e.g. "KSK is deploying") |
 | Multi-region or S-rank crisis | Multiple SMFs + Δ-Black assets | "Coalition joint force"/"GSC response" |
-| Existential threat | Kisaki + whatever she calls | "The Head of Council has taken personal command" |
+| Existential threat | Qǐxiào + whatever she calls | "The Head of Council has taken personal command" |
 
 Soldiers still wear national insignia.
 
@@ -177,7 +177,7 @@ Exact strength tables are held under higher classification; public doctrine only
 - `GSC Special Military Forces.txt` — Full SMF roster, doctrines, and major unit entries
 - `Military Data.md`/`Military Data.txt` — Equipment, armor, and firearms used by GSC and branches
 - `IHA Elite Field Units.txt` — IHA's own ATS and QGRU (not GSC; complementary rapid response)
-- `Major Entities & International Level Groups Appendix.txt` — GSC institutional profile and relationship to IHA/Kisaki
+- `Major Entities & International Level Groups Appendix.txt` — GSC institutional profile and relationship to IHA/Qǐxiào
 
 ---
 

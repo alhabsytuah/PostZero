@@ -443,7 +443,7 @@ RI medics are forbidden from carrying weapons in the field, even in high-threat 
 
 Rhodes Island supplies combat stimulants, rapid regeneration serums, and emergency medical support under GSC contracts. Landship deployments into high-risk zones require GSC coordination. The orbital spaceport serves as neutral CASEVAC ground during major operations.
 
-Kal'tsit and Kisaki maintain a formal, infrequent correspondence. Kisaki has authorized several high-risk landship deployments in exchange for priority access to experimental treatments for GSC operators. She does not trust RI. She does, however, trust RI's medicine.
+Kal'tsit and Qǐxiào maintain a formal, infrequent correspondence. Qǐxiào has authorized several high-risk landship deployments in exchange for priority access to experimental treatments for GSC operators. She does not trust RI. She does, however, trust RI's medicine.
 
 ### IHA (International Hunter Association)
 

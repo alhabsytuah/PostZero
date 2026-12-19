@@ -147,7 +147,7 @@ IHA branches coordinate with the local GSC branch (the national military) and wi
 | **First response to a street-level Type-1 Gate?** | Usually QGRU + local guild hunters | Branch regulars or SMF if the threat grows |
 | **Counter-terror/hostage rescue?** | ATS | Military special forces only if scale demands |
 | **Who ranks hunters?** | IHA | Does not issue hunter ranks |
-| **Who can order a national SMF?** | Cannot | Branch Director/Δ-Black/Kisaki |
+| **Who can order a national SMF?** | Cannot | Branch Director/Δ-Black/Qǐxiào |
 
 Both organizations work the same crisis ladder; they simply occupy different rungs and different legal roles.
 

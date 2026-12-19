@@ -301,7 +301,7 @@ Ethical criticism from IHRI and external observers is continuous and often justi
 
 ### GSC (Global Security Coalition)
 
-Operational protection during major expeditions; black-sites treated as strategic assets. Early-warning data on ecosystem-adaptive Breaks and Analog manifestations flows to GSC command. Kisaki has personally authorized high-risk deployments when Safe Zone perimeters are threatened. Standing understanding: cognitohazard breach at a black-site will be answered with immediate orbital sanitization if Foundation internal protocols fail.
+Operational protection during major expeditions; black-sites treated as strategic assets. Early-warning data on ecosystem-adaptive Breaks and Analog manifestations flows to GSC command. Qǐxiào has personally authorized high-risk deployments when Safe Zone perimeters are threatened. Standing understanding: cognitohazard breach at a black-site will be answered with immediate orbital sanitization if Foundation internal protocols fail.
 
 ### IHA (International Hunter Association)
 

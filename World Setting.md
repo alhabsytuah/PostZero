@@ -70,7 +70,7 @@ Purified Mana grids, Magi-Tech, and hunter training pipelines after 2008 assume 
 
 - Elemental Arts — Common-form elements: water, earth, light, electric, fire/pyro, ice/cryo, and related variants. The most widespread combat and utility school.
 - Physical Enhancement Arts — Augmentation of the user’s own body: strength, stamina, durability, speed, sensory acuity. Standard in frontline and martial hunter doctrine.
-- Specialized Arts — Narrow, high-specificity manipulations: Gravity, Local Time Manipulation, Psychic/Mind, Healing, Stealth/Detection, and Spatial (e.g. Ryuuge Kisaki’s spatial-void dominion). Fewer practitioners; heavier IHA/IFM oversight when effects are conceptual or multi-theater in scale.
+- Specialized Arts — Narrow, high-specificity manipulations: Gravity, Local Time Manipulation, Psychic/Mind, Healing, Stealth/Detection, and Spatial (e.g. Lónghuá Qǐxiào’s spatial-void dominion). Fewer practitioners; heavier IHA/IFM oversight when effects are conceptual or multi-theater in scale.
 
 Mixed profiles are common. Classification is for licensing, training, and threat assessment — not a hard caste. Non-mana Irregulars (e.g. Takahashi Yuri) sit outside Arts-type tables entirely.
 
@@ -259,7 +259,7 @@ This shift was pragmatic rather than ideological. Strong individuals and coaliti
 
 - **Japan — Hokkaido Northern Command:** Centered in Sapporo Safe Zone. Human and refugee coordination councils (Ursus, Lupo, and Elafia lineage representatives) emphasized cold-weather resilience and northern ice-affinity diplomacy. A regional power inside the reconstituting Japanese state, not a separate polity. The Frost Reapers guild operated under Sapporo municipal license and national GSC-branch coordination.
 - **Japan — Tokyo Metropolitan Authority:** Media-savvy merchant-elite networks tied to Kisaragi Rei's early bloodline laid foundations for neon-lit metropolitan governance within Japan, not as a breakaway state. Tokyo's authority rested on municipal charter, corporate partnerships, and entertainment-sector revenue.
-- **China — Beijing Administrative Zone:** Ryuuge family/Group patronage networks begin forming. The Beijing administrative apparatus remained a national government organ with GSC-aligned security structures.
+- **China — Beijing Administrative Zone:** Lónghuá family/Group patronage networks begin forming. The Beijing administrative apparatus remained a national government organ with GSC-aligned security structures.
 - **Europe — Regional Coordination Councils:** Fragmented into smaller **administrative districts and coordination councils** (Spain/Portugal, Nordic Compact, etc.), each centered on key Gates. These were state and municipal bodies with GSC branch integration.
 - **China — National Government:** Unified national government under ordinary post-Zero state institutions; major Gate corridors administered under national and GSC frameworks.
 
@@ -612,7 +612,7 @@ The global power structure blends state sovereignty with modern institutional an
 
 The Five Apex Entities (Macro-Level Controllers)
 
-1. GSC (Global Security Coalition) – Gate access monopolist and preemptive enforcer. Controls cross-border raid rights, black-site resource flows, and armed forces deployment. Kisaki’s personal authority ensures spatial logistics dominance; they skim tithes from nearly all major Gate operations.
+1. GSC (Global Security Coalition) – Gate access monopolist and preemptive enforcer. Controls cross-border raid rights, black-site resource flows, and armed forces deployment. Qǐxiào’s personal authority ensures spatial logistics dominance; they skim tithes from nearly all major Gate operations.
 2. IHA (International Hunter Association) – Legitimacy and licensing gatekeeper. Regulates the global Hunter labor market (~2.8 million operators), Essence taxation frameworks, and arbitration between guilds/state authorities. Their Variant Hunter IDs and contribution quotas enforce economic participation from all lineages.
 3. Arcadia Foundation – Innovation driver. Fund high-risk mana-interface, symbiosis R&D, and conceptual artifact development with venture-level returns. They broker hybrid tech between refugee lineages and Earth science, often in partnership with states and major institutions for field testing.
 4. Yuri's Corporation – Supply-chain sovereign. Dominates Essence refinement, battery/reactor production (ZLLB & RLF), and Gate-Oil intellectual property. Operates 41% of physical refining infrastructure and collects royalties from the remaining 59% via patent licensing.
@@ -626,7 +626,7 @@ Emerging from the 2008 Sovereign Settlement, states and private sponsors (heredi
 
 - Japan — northern houses (Frost Reapers-aligned): Ursus, Lupo, and Elafia lineage state authorities dominate cold-weather Gates and northern ice-affinity diplomacy within imperial Hokkaido. They levy local tithes and supply elite winter specialists under the Empire, not a separate crown.
 - Tokyo Merchant Elite: Media-savvy states and major institutions tied to Kisaragi bloodlines control entertainment revenue streams and urban Gate access.
-- Beijing / Chinese institutions: Under national government and GSC frameworks (with Kisaki’s Council influence), these integrate spatial magic expertise with state mandates.
+- Beijing / Chinese institutions: Under national government and GSC frameworks (with Qǐxiào’s Council influence), these integrate spatial magic expertise with state mandates.
 - European & Chinese Fragmented Houses: Smaller kingdoms maintain hereditary control over secondary anchors, often affiliates to GSC or IFM.
 
 states and private sponsors extract protection taxes, sponsor hunter academies, and intermarry across lineages for hybrid vigor. They compete with apex entities for Essence flows but provide essential ground-level governance and manpower that pure institutions lack. Discrimination lingers in “pure-stock” exclusive enclaves, but pragmatic necessity (and GSC enforcement) forces most to integrate terrans and hybrid talent.
@@ -681,7 +681,7 @@ Type-1 emergence remains driven by dimensional shear and chaotic mana flow. Paci
 
 - High-class Type-3 sites and high-memory interiors require coordinated GSC–IHA oversight and specialized clear teams.
 - Type-1 urban events are the primary sudden civilian threat; simultaneous 2–3 gates correlate with A–High A; urban Class S is extremely rare.
-- S+ Entities Confirmed Breathing: 3 (Titan-3 Graviton Sovereign, Kandiaru Reborn Arch-Lich, unidentified Gate Sovereign). Existential-tier; GSC standing protocols; Tier-0 assets (Yuri Takahashi, Ryuuge Kisaki) available for direct intervention.
+- S+ Entities Confirmed Breathing: 3 (Titan-3 Graviton Sovereign, Kandiaru Reborn Arch-Lich, unidentified Gate Sovereign). Existential-tier; GSC standing protocols; Tier-0 assets (Yuri Takahashi, Lónghuá Qǐxiào) available for direct intervention.
 - Major surface incident probability (next 90 days): elevated in northern latitudes and Pacific Ring shear bands.
 - Dead Zone Expansion Risk: monitored; 14 active zones (peak ~50; neutralization ongoing) remain on outskirts behind Neutral Zones (≥50 km) and fortified wall-and-outpost perimeters. Fast Type-1 neutralization is the primary tool against radius growth; overrun is a National Emergency. Japan: 3 active.
 
@@ -989,7 +989,7 @@ The year 2011 marked the true dawn of structured post-Zero education. With the 2
 #### Top 20 World's Best Magic & Hunter Academies (Ranked by clear success rate and institutional prestige, Clear Success Rate, and Arcane Innovation as of 2026)
 
 1. Geneva Academy (Geneva, Switzerland) – IFM flagship. Renowned for conceptual magic mastery and spatial Arts. Produces elite support mages and diplomats. Floating crystalline towers offer unmatched mana purity.
-2. Chinese Institute (Beijing, China) – GSC-aligned powerhouse. Heavy focus on void-spatial dominion and large-scale dominion tactics. Ryuuge Kisaki’s alma mater; strict imperial discipline with dragon-bloodline integration programs.
+2. Chinese Institute (Beijing, China) – GSC-aligned powerhouse. Heavy focus on void-spatial dominion and large-scale dominion tactics. Lónghuá Qǐxiào’s alma mater; strict imperial discipline with dragon-bloodline integration programs.
 3. Northern Aurora Conservatory (Sapporo, Hokkaido, Japan) – Proximity to multiple northern Gates and northern ice-affinity contacts. Excels in cold-affinity Arts, survival training, and resonance techniques. Strong Yuri Corp scholarship pipeline.
 4. Eclipse Umbra University (Tokyo, Japan) – Media-savvy and innovation-driven. Specializes in illusion weaving, stealth operations, and urban Dungeon tactics. Popular among Feline and Vulpo lineages.
 5. Harmony College (Singapore) – IHA/DAIRA flagship for interspecies cooperation. Premier hybrid vigor and mixed-team training programs. Neutral ground with exceptional diplomatic and logistics curricula.

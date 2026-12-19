@@ -31,7 +31,7 @@ The post-Zero world order is defined by a balance of apex individuals, **soverei
 **Classification:** Tier-1 Supranational Military, Stabilization & Collective-Security Authority  
 **Founding:** **2008** — **NATO re-chartered and expanded into the GSC**. Former North Atlantic Treaty Organization command culture, standards, and willing partner militaries form the institutional spine; membership opens globally to sovereign states as GSC national branches. Collective-defense doctrine rewritten for Type-1 Gate Breaks, Dead Zone containment, and S-rank+ coordination.  
 **Headquarters:** Beijing (primary command nexus) with hardened secondary command nodes in Singapore, Geneva and New York.  
-**Security Council (selected):** Chair Ryuuge Kisaki (age 15 as of mid-2026 reference window, Tier-0 spatial-void dominion specialist) — recognized Chair of the Security Council/common media title “Head of Council.” Seat is an **institutional office**, not a hereditary claim.  
+**Security Council (selected):** Chair Lónghuá Qǐxiào (age 15 as of mid-2026 reference window, Tier-0 spatial-void dominion specialist) — recognized Chair of the Security Council/common media title “Head of Council.” Seat is an **institutional office**, not a hereditary claim.  
 
 ### Institutional Inheritance
 
@@ -56,7 +56,7 @@ The GSC is the post-Zero transformation of **NATO** into a planetary collective-
 ### Security Council — Membership
 
 - Seats are held by **member states**, not by states and major institutions. Charter tracks major post-Zero power and Gate-access blocs through state representation.
-- Ryuuge Kisaki serves as recognized **Chair of the Security Council**. In media and field doctrine she is widely called Head of Council — that title maps to SC chairmanship and practical apex authority, not to ownership of the GSC or a hereditary throne.
+- Lónghuá Qǐxiào serves as recognized **Chair of the Security Council**. In media and field doctrine she is widely called Head of Council — that title maps to SC chairmanship and practical apex authority, not to ownership of the GSC or a hereditary throne.
 - Formal equality among permanent members is charter law; political weight is not equal in practice.
 - Non-permanent or rotating observers may be invited under Assembly rules; they do not hold permanent veto-equivalent weight.
 
@@ -64,14 +64,14 @@ The GSC is the post-Zero transformation of **NATO** into a planetary collective-
 
 The GSC is the post-Zero world’s collective-security and military apex. While the IHA issues licenses and arbitrates guild disputes, and the IHRI enforces interspecies rights, the GSC exists to authorize and deliver force against things that cannot be negotiated with. It maintains national branches (each country’s military under dual identity), Special Military Forces, elite Δ-Black Command strike capacity, orbital Judgment Lance batteries, and spatial-fold deployment corridors.
 
-Since February 19, 2022, Ryuuge Kisaki has held her permanent Security Council seat and the Chair. Her rise was not a quiet election. During an emergency Security Council session on Pacific Ring convergence threats, on her eleventh birthday, she entered the chamber last, removed both black half-gloves, and in three calm sentences in archaic court dialect exposed the previous Chair’s treason. The man imploded into a perfect blood-mist sphere via a single guided Emperor’s Judgment round. The remaining permanent members — many of them senior state delegates — confirmed her seat and Chair on their knees.
+Since February 19, 2022, Lónghuá Qǐxiào has held her permanent Security Council seat and the Chair. Her rise was not a quiet election. During an emergency Security Council session on Pacific Ring convergence threats, on her eleventh birthday, she entered the chamber last, removed both black half-gloves, and in three calm sentences in archaic court dialect exposed the previous Chair’s treason. The man imploded into a perfect blood-mist sphere via a single guided Emperor’s Judgment round. The remaining permanent members — many of them senior state delegates — confirmed her seat and Chair on their knees.
 
-Kisaki’s personal authority within the Security Council is near-dominant, but she does not treat the rest of the GSC as trivial. The other permanent members, the Secretariat, branch command, and field operators are serious actors in her accounting — people who carry real institutional and personal weight. She expects competence and returns respect accordingly; contempt is reserved for betrayal and willful incompetence, not for the existence of peers. The slow, deliberate removal of a single black half-glove has become a recognized global signal of impending judgment. When both gloves come off, even S-rank hunters and minor political factions have been known to experience cardiac events. She can still wield Coalition arsenal as an extension of her spatial-void dominion when the Council authorizes or when existential response protocols trigger Chair discretion: orbital strikes curved through folded space, strike teams through micro-rifts she stabilizes, conceptual collapse fields maintained while she sips tea.
+Qǐxiào’s personal authority within the Security Council is near-dominant, but she does not treat the rest of the GSC as trivial. The other permanent members, the Secretariat, branch command, and field operators are serious actors in her accounting — people who carry real institutional and personal weight. She expects competence and returns respect accordingly; contempt is reserved for betrayal and willful incompetence, not for the existence of peers. The slow, deliberate removal of a single black half-glove has become a recognized global signal of impending judgment. When both gloves come off, even S-rank hunters and minor political factions have been known to experience cardiac events. She can still wield Coalition arsenal as an extension of her spatial-void dominion when the Council authorizes or when existential response protocols trigger Chair discretion: orbital strikes curved through folded space, strike teams through micro-rifts she stabilizes, conceptual collapse fields maintained while she sips tea.
 
 ### Supporting Military & Technical Structure
 
 - Δ-Black Command (Elite Strike Forces): Hand-picked operators from national branches, top IHA guilds, and hybrid lineages. Equipped with GSC-standard armaments augmented by limited Yuri Corp components via back-channel arrangements. Many units carry conceptual suppression munitions and graviton-assisted mobility gear. Answers to Security Council strategic direction and Chair/Δ-Black operational command.
-- Orbital Judgment Division: Maintains and operates the Judgment Lance satellite constellation. Micro-singularity/spatial-collapse warheads; strategic release under Security Council/Chair protocols. Kisaki can personally designate targets via secure resonance link when authorized.
+- Orbital Judgment Division: Maintains and operates the Judgment Lance satellite constellation. Micro-singularity/spatial-collapse warheads; strategic release under Security Council/Chair protocols. Qǐxiào can personally designate targets via secure resonance link when authorized.
 - National Branches: Each member country’s military is a GSC branch (dual identity — national name + Coalition designation). See `GSC National Branches.md`.
 - Special Military Forces (SMFs): National elite rapid-response units under branch flags. See `GSC Special Military Forces.md`.
 - State Integration Liaisons: Officers ensuring national branch forces can be federalized under Coalition command during Dungeon Breaks or inter-state crises.
@@ -83,22 +83,22 @@ This is the most delicate and strategically vital fault line in the GSC’s exis
 
 The Coalition is overwhelmingly dependent on Yuri Corp's supply chains. Every major GSC installation runs on RLF Series-9 reactors (“Yuri’s Heart”) and ZLLB batteries. PUS Mark VII sensors are standard in Δ-Black units. Without Cunabula’s output, the GSC’s global reach would collapse within weeks.
 
-Kisaki personally acknowledges this dependency while treating it as both a strategic vulnerability and a source of private entertainment. She refers to Takahashi Yuri (in private resonance logs) as “the entertaining midget” and “the only shortstack worth watching squirm.” Their rare direct interactions are laced with calculated condescension from Kisaki and sharp tsundere flares from Yuri. Kisaki has been known to deliberately trigger Yuri’s appearance-based defensiveness during joint operations, then watch with faint, refined amusement as the 141 cm hunter vaporizes S-rank threats in retaliation.
+Qǐxiào personally acknowledges this dependency while treating it as both a strategic vulnerability and a source of private entertainment. She refers to Takahashi Yuri (in private resonance logs) as “the entertaining midget” and “the only shortstack worth watching squirm.” Their rare direct interactions are laced with calculated condescension from Qǐxiào and sharp tsundere flares from Yuri. Qǐxiào has been known to deliberately trigger Yuri’s appearance-based defensiveness during joint operations, then watch with faint, refined amusement as the 141 cm hunter vaporizes S-rank threats in retaliation.
 
-Despite the tension, Kisaki respects Yuri’s absolute power and low-profile philosophy. She has quietly ensured that GSC audits of Yuri Corp facilities remain superficial, and she has vetoed several hardline proposals within the member-state diplomatic channels to force greater transparency on Cunabula. In return, Yuri Corp continues to supply the GSC at preferential rates — a silent acknowledgment that a stable world benefits both the shadow empress of supply chains and the iron empress of enforcement.
+Despite the tension, Qǐxiào respects Yuri’s absolute power and low-profile philosophy. She has quietly ensured that GSC audits of Yuri Corp facilities remain superficial, and she has vetoed several hardline proposals within the member-state diplomatic channels to force greater transparency on Cunabula. In return, Yuri Corp continues to supply the GSC at preferential rates — a silent acknowledgment that a stable world benefits both the shadow empress of supply chains and the iron empress of enforcement.
 
-### Key Historical Operations (Kisaki Era & Preceding)
+### Key Historical Operations (Qǐxiào Era & Preceding)
 
-- Beijing Defense (2023): As the newly ascended Head of Council (age 12), Kisaki personally coordinated spatial folds that annihilated three Class-S demon legions during a major Gate Convergence. She stabilized the primary rift through conceptual singularity manipulation while GSC forces held the line, cementing her reputation as the iron empress of enforcement.
-- Night of Seven Seals (2025): Now firmly in power at age 14, Kisaki orchestrated the quiet elimination of seven corrupt councilors and power brokers blocking reform. Spatial-collapse rounds from the Emperor and conceptual erasure fields left no evidence, further solidifying her absolute control over the member-state diplomatic channels and GSC.
-- Pacific Ring Convergence Response (February 2022): Kisaki’s ascension operation on her eleventh birthday. During an emergency GSC Council session addressing Pacific Ring convergence threats, she exposed treason in three calm archaic-dialect sentences and simultaneously neutralized internal threats while seizing absolute control of the GSC in a single night — becoming the youngest Head of Council in history.
+- Beijing Defense (2023): As the newly ascended Head of Council (age 12), Qǐxiào personally coordinated spatial folds that annihilated three Class-S demon legions during a major Gate Convergence. She stabilized the primary rift through conceptual singularity manipulation while GSC forces held the line, cementing her reputation as the iron empress of enforcement.
+- Night of Seven Seals (2025): Now firmly in power at age 14, Qǐxiào orchestrated the quiet elimination of seven corrupt councilors and power brokers blocking reform. Spatial-collapse rounds from the Emperor and conceptual erasure fields left no evidence, further solidifying her absolute control over the member-state diplomatic channels and GSC.
+- Pacific Ring Convergence Response (February 2022): Qǐxiào’s ascension operation on her eleventh birthday. During an emergency GSC Council session addressing Pacific Ring convergence threats, she exposed treason in three calm archaic-dialect sentences and simultaneously neutralized internal threats while seizing absolute control of the GSC in a single night — becoming the youngest Head of Council in history.
 - Ongoing Northern Hokkaido Operations: Quiet coordination with YCSS elements when northern ice dominion threats or Dead Zone expansions approach Yuri’s personal territory. Both sides pretend these are purely coincidental, maintaining the delicate balance between the Cunabula’s shadow empire and GSC interests.
 
 ### Current Status (June–July 2026)
 
-Under Kisaki’s leadership, the GSC has become leaner, more decisive, and significantly more feared. Member states that once treated the Coalition as a necessary inconvenience now comply faster. IHA Director-General Dr. Helena Brandt maintains the public fiction of equal partnership while privately navigating Kisaki’s mercurial temper. IHRI High Arbiter Lucien Moreau maintains correct but cool relations — the GSC respects the IHRI’s stabilizing role but resents any bureaucratic delays when existential threats appear.
+Under Qǐxiào’s leadership, the GSC has become leaner, more decisive, and significantly more feared. Member states that once treated the Coalition as a necessary inconvenience now comply faster. IHA Director-General Dr. Helena Brandt maintains the public fiction of equal partnership while privately navigating Qǐxiào’s mercurial temper. IHRI High Arbiter Lucien Moreau maintains correct but cool relations — the GSC respects the IHRI’s stabilizing role but resents any bureaucratic delays when existential threats appear.
 
-Kisaki herself continues to rule from the Beijing penthouse, conducting formal tea ceremonies between orbital strikes and private strategy sessions with a porcelain doll version of herself. She maintains the archaic court dialect, the half-glove ritual, and the faint, condescending smirk that has become the GSC’s unofficial emblem.
+Qǐxiào herself continues to rule from the Beijing penthouse, conducting formal tea ceremonies between orbital strikes and private strategy sessions with a porcelain doll version of herself. She maintains the archaic court dialect, the half-glove ritual, and the faint, condescending smirk that has become the GSC’s unofficial emblem.
 
 ---
 
@@ -156,11 +156,11 @@ The hunter rank and municipal allocation is the invisible currency of the post-Z
 
 **GSC (Global Security Coalition):**  
 
-The IHA is the GSC’s public relations and administrative arm. When Kisaki removes her gloves, the IHA issues the follow-up statements. Dr. Brandt maintains correct but tense relations with Head of Council Kisaki — she knows the fifteen-year-old empress can end her career (or her life) with a single spatial collapse, so she chooses her battles with extreme care. The IHA quietly resents how often it must clean up GSC’s political messes.
+The IHA is the GSC’s public relations and administrative arm. When Qǐxiào removes her gloves, the IHA issues the follow-up statements. Dr. Brandt maintains correct but tense relations with Head of Council Qǐxiào — she knows the fifteen-year-old empress can end her career (or her life) with a single spatial collapse, so she chooses her battles with extreme care. The IHA quietly resents how often it must clean up GSC’s political messes.
 
 **Yuri Corporation & Takahashi Yuri:**  
 
-The single greatest point of friction. Yuri Corp operates with minimal IHA oversight. TY holds an Irregular Tier-0 license that exempts her from most standard reporting. Cunabula’s technology (RLF reactors, ZLLB batteries, PUS Mark VII) is proprietary and not fully shared. IHA inspectors are routinely denied access to Cunabula facilities on “corporate sovereignty” grounds. Dr. Brandt has repeatedly pushed for greater transparency, only to be blocked by GSC vetoes (Kisaki finds the situation amusing and occasionally leaks just enough information to keep both sides off-balance). Yuri Corp employees receive special “corporate Variant” licensing that bypasses many normal hunter restrictions.
+The single greatest point of friction. Yuri Corp operates with minimal IHA oversight. TY holds an Irregular Tier-0 license that exempts her from most standard reporting. Cunabula’s technology (RLF reactors, ZLLB batteries, PUS Mark VII) is proprietary and not fully shared. IHA inspectors are routinely denied access to Cunabula facilities on “corporate sovereignty” grounds. Dr. Brandt has repeatedly pushed for greater transparency, only to be blocked by GSC vetoes (Qǐxiào finds the situation amusing and occasionally leaks just enough information to keep both sides off-balance). Yuri Corp employees receive special “corporate Variant” licensing that bypasses many normal hunter restrictions.
 
 **member-state diplomatic channels ( state authorities):**  
 
@@ -182,7 +182,7 @@ Its greatest ongoing challenge remains Takahashi Yuri and her shadow empire. An 
 
 ### Current Status (June–July 2026)
 
-Under Dr. Helena Brandt, the IHA continues to function as the world’s most powerful administrative fiction. Hunter ranks and rank records remain the primary social currency for the majority of the Awakened population. The organization presents a calm, bureaucratic face to the public while quietly navigating the terrifying reality that real power lies with Kisaki’s GSC, Yuri’s Cunabula, and major state and corporate power centers.
+Under Dr. Helena Brandt, the IHA continues to function as the world’s most powerful administrative fiction. Hunter ranks and rank records remain the primary social currency for the majority of the Awakened population. The organization presents a calm, bureaucratic face to the public while quietly navigating the terrifying reality that real power lies with Qǐxiào’s GSC, Yuri’s Cunabula, and major state and corporate power centers.
 
 Dr. Brandt herself remains in her Singapore office, signing documents that decide the housing, equipment access, and social standing of millions — all while knowing that one wrong move could bring either a spatial collapse from Beijing or a quiet corporate audit from Sapporo that would end her career.
 
@@ -243,7 +243,7 @@ The Federation excels at training support classes that make hunter teams viable.
 
 **GSC (Global Security Coalition):**  
 
-Tense but functional. The GSC wants more weaponized conceptual applications (spatial-collapse munitions, probability-skewing fields, identity-severing curses). The IFM pushes back on ethical grounds and insists on strict usage limits. Kisaki’s personal spatial-void dominion is studied intensely (with her amused permission), but the Federation has never been allowed to reverse-engineer her Emperor handgun or full conceptual framework. Emergency overrides by the Head of Council are common during major Dungeon Breaks.
+Tense but functional. The GSC wants more weaponized conceptual applications (spatial-collapse munitions, probability-skewing fields, identity-severing curses). The IFM pushes back on ethical grounds and insists on strict usage limits. Qǐxiào’s personal spatial-void dominion is studied intensely (with her amused permission), but the Federation has never been allowed to reverse-engineer her Emperor handgun or full conceptual framework. Emergency overrides by the Head of Council are common during major Dungeon Breaks.
 
 **IHA (International Hunter Association):**  
 
@@ -251,7 +251,7 @@ Close operational partnership. The IFM certifies mage support specialists who ar
 
 **Yuri Corporation & Takahashi Yuri:**  
 
-The most significant point of friction after the GSC. Yuri Corp’s Cunabula-derived technology (RLF reactors, ZLLB batteries, PUS Mark VII, crystalline lattices) operates on principles that bypass conventional mana entirely. IFM researchers desperately want access to study how non-mana energy systems interact with (or nullify) conceptual effects. Yuri Corp has consistently refused, citing proprietary sovereignty. Grand Archmagus Lindqvist has personally petitioned both Kisaki and the member-state diplomatic channels for greater access, with limited success. The Federation quietly classifies Cunabula as a “Type-2 conceptual anomaly of the highest priority.”
+The most significant point of friction after the GSC. Yuri Corp’s Cunabula-derived technology (RLF reactors, ZLLB batteries, PUS Mark VII, crystalline lattices) operates on principles that bypass conventional mana entirely. IFM researchers desperately want access to study how non-mana energy systems interact with (or nullify) conceptual effects. Yuri Corp has consistently refused, citing proprietary sovereignty. Grand Archmagus Lindqvist has personally petitioned both Qǐxiào and the member-state diplomatic channels for greater access, with limited success. The Federation quietly classifies Cunabula as a “Type-2 conceptual anomaly of the highest priority.”
 
 **member-state diplomatic channels ( state authorities):**  
 
@@ -334,7 +334,7 @@ Director Dr. Miriam Kessler leads with the quiet fatalism of someone who has alr
 
 **GSC (Global Security Coalition):**  
 
-Arcadia operates under GSC protection during major expeditions but maintains operational independence inside Dead Zones. Kisaki has authorized several high-risk deployments personally, particularly when Analog Horror manifestations threaten Safe Zone perimeters. In return, Arcadia provides the GSC with early-warning data on ecosystem-adaptive Dungeon Breaks. The Foundation’s black sites are considered GSC strategic assets, though Kisaki has made it clear that any cognitohazard breach will result in immediate orbital sanitization.
+Arcadia operates under GSC protection during major expeditions but maintains operational independence inside Dead Zones. Qǐxiào has authorized several high-risk deployments personally, particularly when Analog Horror manifestations threaten Safe Zone perimeters. In return, Arcadia provides the GSC with early-warning data on ecosystem-adaptive Dungeon Breaks. The Foundation’s black sites are considered GSC strategic assets, though Qǐxiào has made it clear that any cognitohazard breach will result in immediate orbital sanitization.
 
 **IHA (International Hunter Association):**  
 
@@ -452,13 +452,13 @@ The rotating Council Chair system (every 2–3 years among major lineages) exist
 
 - Legal Supremacy: Can override local influential family or state actor decrees, guild regulations, and certain corporate internal policies in matters of interspecies rights. Has dissolved multiple minor political factions for documented purges and black-market experiments.
 - Integration Enforcement: Mandates mixed hunter parties in many jurisdictions, hybrid education quotas in Safe Zone academies, and equitable representation in service and hunter sectors. Black-market “pure-stock” trafficking or lineage experimentation carries Tier-0 level penalties (GSC intervention, licensing pressure, or worse).
-- Mediating Role: Frequently acts as a buffer between member states and major institutions and supranational bodies. High Arbiter Lucien Moreau has personally mediated several tense standoffs between Kisaki’s GSC and resistant state factions.
+- Mediating Role: Frequently acts as a buffer between member states and major institutions and supranational bodies. High Arbiter Lucien Moreau has personally mediated several tense standoffs between Qǐxiào’s GSC and resistant state factions.
 
 ### Relationship with Other Major Entities
 
 **GSC (Global Security Coalition):**  
 
-Tense but cooperative. Kisaki respects the IHRI’s role in preventing societal fragmentation that would make GSC operations more difficult, but she dislikes the bureaucratic delays and occasional interference in military matters. The GSC provides enforcement muscle when the IHRI requests “humanitarian intervention,” but Kisaki has privately vetoed several overly aggressive IHRI proposals. The Accord Wardens operate with GSC coordination but maintain operational independence.
+Tense but cooperative. Qǐxiào respects the IHRI’s role in preventing societal fragmentation that would make GSC operations more difficult, but she dislikes the bureaucratic delays and occasional interference in military matters. The GSC provides enforcement muscle when the IHRI requests “humanitarian intervention,” but Qǐxiào has privately vetoed several overly aggressive IHRI proposals. The Accord Wardens operate with GSC coordination but maintain operational independence.
 
 **IHA (International Hunter Association):**  
 
@@ -474,7 +474,7 @@ Frequent but professional audits of Yuri Corp facilities for fair treatment of n
 
 **member-state diplomatic channels ( state authorities):**  
 
-The most consistent source of tension. Many states and major institutions view the IHRI as a necessary evil that prevents another Wave-era-style riot wave but also as an unwelcome constraint on traditional privileges. The Porcelain Heiresses (Kisaki, Mirei, and others) often lead the most sophisticated resistance — using perception Arts, illusion weaving, and political maneuvering to navigate around mandates while maintaining plausible deniability. High Arbiter Lucien Moreau has become adept at reading these shortstack heiresses and countering their subtle dominance rituals with calm, unyielding authority.
+The most consistent source of tension. Many states and major institutions view the IHRI as a necessary evil that prevents another Wave-era-style riot wave but also as an unwelcome constraint on traditional privileges. The Porcelain Heiresses (Qǐxiào, Mirei, and others) often lead the most sophisticated resistance — using perception Arts, illusion weaving, and political maneuvering to navigate around mandates while maintaining plausible deniability. High Arbiter Lucien Moreau has become adept at reading these shortstack heiresses and countering their subtle dominance rituals with calm, unyielding authority.
 
 **Arcadia Foundation:**  
 
@@ -561,7 +561,7 @@ CEO Dr. Amelia Kal'tsit leads with the same pragmatic realism that defines the c
 
 **GSC (Global Security Coalition):**  
 
-Rhodes Island supplies combat stimulants, rapid regeneration serums, and emergency medical support under strict GSC contracts. Kisaki has authorized several high-risk landship deployments in exchange for priority access to experimental treatments for GSC operators. The orbital spaceport serves as a neutral medical evacuation point during major operations.
+Rhodes Island supplies combat stimulants, rapid regeneration serums, and emergency medical support under strict GSC contracts. Qǐxiào has authorized several high-risk landship deployments in exchange for priority access to experimental treatments for GSC operators. The orbital spaceport serves as a neutral medical evacuation point during major operations.
 
 **IHA (International Hunter Association):**  
 

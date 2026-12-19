@@ -67,13 +67,13 @@ Beijing rules the sphere. Factions rule the threshold between the sphere and eve
 
 ### 3.1 The Beiyang Circle
 
-The old northern military-administrative clique, descended in spirit (and in several actual bloodlines) from the warlord-era Beiyang governments. Today it nests inside the GSC Beijing Branch and the national administration, and it argues one doctrine with monotonous discipline: *Gates are a military fact; treat them as one.* Hard perimeters, censored maps, conscription-ready Awakened rolls. The Circle respects the Ryuuge Group the way a general staff respects a weapons program — as something to use, budget for, and never fully trust.
+The old northern military-administrative clique, descended in spirit (and in several actual bloodlines) from the warlord-era Beiyang governments. Today it nests inside the GSC Beijing Branch and the national administration, and it argues one doctrine with monotonous discipline: *Gates are a military fact; treat them as one.* Hard perimeters, censored maps, conscription-ready Awakened rolls. The Circle respects the Lónghuá Group the way a general staff respects a weapons program — as something to use, budget for, and never fully trust.
 
 *Franchise:* doctrine, deployments, and patience.
 
 ### 3.2 The Vermilion Gate Households (朱門, Zhūmén — Beijing Celestial Spire)
 
-The party-aristocrat families of the Celestial Spire, named for the vermilion-painted gates of old official mansions — and for the Gates their patronage now opens. The Households fund academies, endow S-rank retainers, and compete with the Ryuuge patronage network for the loyalty of the capital's hunters. Their quarrel with the Ryuuge Group is not ideological. It is older than ideology: *who does the capital belong to?*
+The party-aristocrat families of the Celestial Spire, named for the vermilion-painted gates of old official mansions — and for the Gates their patronage now opens. The Households fund academies, endow S-rank retainers, and compete with the Lónghuá patronage network for the loyalty of the capital's hunters. Their quarrel with the Lónghuá Group is not ideological. It is older than ideology: *who does the capital belong to?*
 
 *Franchise:* patronage, academies, and weddings.
 
@@ -436,7 +436,7 @@ The antipodean logistics brotherhood — island ferry crews, long-haul fliers, a
 | Rivalry | Shape of the Conflict |
 |---|---|
 | Beiyang Circle vs. Vermilion Gate Households | Doctrine vs. patronage, Beijing. Settled annually at budget hearings; never resolved. |
-| Vermilion Households vs. Ryuuge Group | Who does the capital belong to? Conducted entirely in smiles. Kisaki is fifteen and winning. |
+| Vermilion Households vs. Lónghuá Group | Who does the capital belong to? Conducted entirely in smiles. Qǐxiào is fifteen and winning. |
 | Naniwa Combine vs. Kyoto's old families | Credit vs. ceremony, Kansai. The Combine wins every quarter; the families win every dinner. |
 | Hoesik Circle vs. Chaebol Group | The second dinner vs. the first. The Group funds the table and pretends otherwise. |
 | Curatorium vs. the Dread Prefect | Paper vs. presence, IHA High Committee. The moss grows; the blade waits. |

@@ -35,7 +35,7 @@ Every person is counted in **exactly one** of the three categories. There is no 
 
 |Category|Definition|
 |-|-|
-|**Humans**|Earth-origin lineage with no Terra Sub-Race designation. Includes baseline humans and Awakened humans of Earth ancestry. Political/corporate families (e.g. Tachibana, Ryuuge) remain Human by this definition — high mana density is individual/family expression, not a Sub-Race overlay.|
+|**Humans**|Earth-origin lineage with no Terra Sub-Race designation. Includes baseline humans and Awakened humans of Earth ancestry. Political/corporate families (e.g. Tachibana, Lónghuá) remain Human by this definition — high mana density is individual/family expression, not a Sub-Race overlay.|
 | **Terrans** | Terra-Wave origin or Earth-born descendants carrying a pure Sub-Race designation. Both parents Terra-origin of the same Sub-Race, or a single Terra-origin parent with the other undocumented. Includes Sarkaz, Sankta, Lupo, Vulpo, Ursus, Feline, Elf, Aegir, and all other documented lineages. Two Terran parents of different Sub-Races are classified as Hybrid, not Terran. |
 |**Hybrids**|Documented mixed ancestry: one Human parent and one Terran parent, or two Terran parents of distinct Sub-Races, or multi-generational mixed lines. DAIRA identity files mark them as hybrid for medical, licensing, and hybrid-vigor programs. **Main Race remains Human (*Homo sapiens*)** for all hybrids.|
 
@@ -326,7 +326,7 @@ The **Moderate** scenario is canon for this registry.
 |Individual|Category|Notes|
 |-|-|-|
 |Takahashi Yuri|Human|Earth-origin, no Sub-Race. Distant Tachibana great-great-grandparent link; still Human category. Divinity Stone event is unique physiology, not lineage designation.|
-|Ryuuge Kisaki|Human|Earth-origin; Ryuuge Group political/conglomerate family; spatial-conceptual affinity. Not Sub-Race.|
+|Lónghuá Qǐxiào|Human|Earth-origin; Lónghuá Group political/conglomerate family; spatial-conceptual affinity. Not Sub-Race.|
 |Sorasaki Hina|Terran|Earth-born (2009) to Sarkaz parents of the Sorasaki family (Germanic member-state origin). Pure Sub-Race lineage.|
 |Suzuran (Lisa)|Terran|Higashinese Nine-Tailed Vulpo father + Italian Venezia famiglia mother (Vulpo-lineage Terran); both Terra-origin and same Sub-Race. Pure Terran.|
 |Tachibana Mirei|Human|Earth-origin; Tachibana conglomerate family; high mana density. Not Sub-Race.|

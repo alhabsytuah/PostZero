@@ -39,7 +39,7 @@ Common characteristics across all SMFs:
 | **Tier 1 — Local** | E–C rank; single Type-1; minor Break | Standard Gate clear; isolated spawn | IHA QGRU; branch regulars | Branch duty officer |
 | **Tier 2 — Elevated** | B–A rank; multi-Gate urban event; organized hostile action | Simultaneous 2–3 Type-1 spawns; A-rank Break; ATS-equivalent incident | SMF squad (8–12) | Branch Director |
 | **Tier 3 — Strategic** | A–S rank; major Dungeon Break; Analog Horror manifestation | S-rank boss emergence; Dead Zone margin breach; mass civilian threat | SMF company + GSC heavy assets | Δ-Black Command |
-| **Tier 4 — Existential** | S+/synchronized multi-Gate incursion; Class-X anomaly | Multi-Gate convergence; Class-S entity legion; orbital sanitization scenario | Multiple SMFs + Δ-Black Command + Tier-0 intervention | Security Council/Chair (Kisaki) |
+| **Tier 4 — Existential** | S+/synchronized multi-Gate incursion; Class-X anomaly | Multi-Gate convergence; Class-S entity legion; orbital sanitization scenario | Multiple SMFs + Δ-Black Command + Tier-0 intervention | Security Council/Chair (Qǐxiào) |
 
 ---
 
@@ -49,7 +49,7 @@ Common characteristics across all SMFs:
 
 | Branch/Nation | SMF Name | Origin/Meaning | Specialization | Signature Capability |
 |---|---|---|---|---|
-| **China** | **Falcon Commando (猎鹰突击队)** | People's Armed Police special operations; national counter-terror and rapid-response force | Void-spatial assault; imperial protocol | Spatial-fold breach teams; Ryuuge-aligned spatial wards; heavy Type-19 formations |
+| **China** | **Falcon Commando (猎鹰突击队)** | People's Armed Police special operations; national counter-terror and rapid-response force | Void-spatial assault; imperial protocol | Spatial-fold breach teams; Lónghuá-aligned spatial wards; heavy Type-19 formations |
 | **Japan** | **Special Forces Group (SFG)** | JGSDF special operations unit; elite direct-action and unconventional warfare force | Rapid aerial response; urban Gate interdiction | Aetherfang/Void Talon composite wings; graviton-assisted vertical envelopment. Northern cold-weather element **Winter SFG** operates under the same imperial SMF umbrella for Hokkaido/northern ice-adjacent theaters. |
 | **United States of Republic Korea (USRK)** | **707th Special Mission Battalion (707특수임무대대)** | ROK Army special forces; counter-terror and direct-action battalion | Mixed-lineage shock assault; discipline | Hybrid-vigor assault companies; IFM-certified support mages embedded |
 | **Philippines** | **Special Action Force (SAF)** | Philippine National Police special operations; urban and jungle counter-terror | Archipelagic rapid response; coastal Breaks | Amphibious assault; Aegir-lineage scouts; naval interdiction |
@@ -122,17 +122,17 @@ Common characteristics across all SMFs:
 
 **Rank Composition:** 8 S-rank, ~340 A-rank, remainder B-rank specialists
 
-**Commander:** Classified; directly answerable to Δ-Black Command and, by extension, Security Council Chair/Head of Council Kisaki (permanent SC member)
+**Commander:** Classified; directly answerable to Δ-Black Command and, by extension, Security Council Chair/Head of Council Qǐxiào (permanent SC member)
 
-**Doctrine:** Falcon Commando is the GSC's imperial heavy response force — the unit that deploys when China faces an existential-tier Gate threat. It is structured around spatial-fold breach teams that can be inserted through Kisaki-stabilized corridors, and heavy Type-19 battalions supported by Aetherfang wings and Void Talon air cover.
+**Doctrine:** Falcon Commando is the GSC's imperial heavy response force — the unit that deploys when China faces an existential-tier Gate threat. It is structured around spatial-fold breach teams that can be inserted through Qǐxiào-stabilized corridors, and heavy Type-19 battalions supported by Aetherfang wings and Void Talon air cover.
 
 **Signature Elements:**
 
-- **Ryuuge-aligned spatial wards:** National spatial specialists embedded at squad level.
-- **Spatial-fold insertion:** Deployment through corridors stabilized by Kisaki's personal dominion, enabling near-instant arrival anywhere within Chinese and regional theaters.
+- **Lónghuá-aligned spatial wards:** National spatial specialists embedded at squad level.
+- **Spatial-fold insertion:** Deployment through corridors stabilized by Qǐxiào's personal dominion, enabling near-instant arrival anywhere within Chinese and regional theaters.
 - **Heavy barrier doctrine:** Layered CRF emplacements designed to hold a line against S-rank entities.
 
-**Notable Operation:** Beijing Spire Defense (2023) — Falcon Commando elements held the outer perimeter while Kisaki stabilized the primary rift during a major Gate Convergence.
+**Notable Operation:** Beijing Spire Defense (2023) — Falcon Commando elements held the outer perimeter while Qǐxiào stabilized the primary rift during a major Gate Convergence.
 
 ---
 
@@ -352,7 +352,7 @@ Common characteristics across all SMFs:
 | Operation | Year | SMFs Involved | Outcome |
 |---|---|---|---|
 | **Beijing Spire Defense** | 2023 | Falcon Commando; supporting SMF elements | Primary rift stabilized; three Class-S demon legions annihilated |
-| **Pacific Ring Convergence Response** | 2022 | JSOC; Special Forces Group (SFG); SOF (Singapore) | Multi-Gate incursion contained; Kisaki's ascension operation |
+| **Pacific Ring Convergence Response** | 2022 | JSOC; Special Forces Group (SFG); SOF (Singapore) | Multi-Gate incursion contained; Qǐxiào's ascension operation |
 | **Northern Imperium Revolt Suppression** | 2025 | KSK; FSK; IHA Hina | Multi-faction insurrection quelled |
 | **Hokkaido Dead Zone Margin Breach** | 2024 | Winter SFG; FSK; YCSS liaison | Margin breach contained without Dead Zone expansion |
 | **Anatolian Urban Gate Surge** | 2025 | Özel Kuvvetler; NOHED | Simultaneous 3-Gate urban event resolved in 14 hours |
@@ -363,7 +363,7 @@ Common characteristics across all SMFs:
 
 | Limitation | Description |
 |---|---|
-| **Authorization dependency** | Tier 3+ deployment requires Δ-Black Command; Tier 4 requires Kisaki — delays are possible |
+| **Authorization dependency** | Tier 3+ deployment requires Δ-Black Command; Tier 4 requires Qǐxiào — delays are possible |
 | **Branch chauvinism** | National pride and national politics can delay cross-branch coordination |
 | **Equipment disparity** | Not all branches have full XS5 issue; some rely on Heavy Elite |
 | **S-rank scarcity** | Even the largest SMFs have single-digit S-rank operators; losses are strategic |
@@ -378,7 +378,7 @@ The GSC Special Military Forces are the Coalition's national-level answer to hig
 
 They are not interchangeable. FSK fights as elite teams; Recces fights as a regiment. KSK breaches fortified Gates; NOHED holds a line for weeks. Falcon Commando folds space; SFG descends from the sky. The names matter — they carry the weight of national identity and historical memory into a world where a Type-1 Gate can open in a crowded street.
 
-When a Gate threat escalates beyond what IHA QGRU can handle, the branch calls its SMF. When the SMF cannot hold, it calls Δ-Black Command. When Δ-Black cannot contain it, Kisaki removes her gloves.
+When a Gate threat escalates beyond what IHA QGRU can handle, the branch calls its SMF. When the SMF cannot hold, it calls Δ-Black Command. When Δ-Black cannot contain it, Qǐxiào removes her gloves.
 
 That is the ladder. The SMFs are the rung that keeps the ladder from breaking.
 

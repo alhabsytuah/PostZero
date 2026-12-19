@@ -404,7 +404,7 @@ The IHA maintains a global guild ranking based on:
 | 3 | **Frost Reapers** | Japan (Sapporo/Hokkaido) | S | Cold-weather operations, northern Gates | Cold-affinity specialists; Ursus/Lupo heavy |
 | 4 | **Liberty Shield** | United States (New York) | S | Combined arms, security, Type-3 extraction | Largest US guild; JSOC-adjacent |
 | 5 | **Iron Cross** | Germany | S | Heavy assault, Break response | KSK-adjacent; Ursus/Forte heavy |
-| 6 | **Dragon's Teeth** | China (Beijing) | S | Type-3 extraction, spatial operations | Ryuuge-adjacent; GSC contracts |
+| 6 | **Dragon's Teeth** | China (Beijing) | S | Type-3 extraction, spatial operations | Lónghuá-adjacent; GSC contracts |
 | 7 | **Sword of the South** | United States of Republic Korea (Seoul) | S | Rapid response, urban combat | 707th-adjacent; high mobility |
 | 8 | **Sunfire** | Spain/Portugal | S | Fire Arts, regeneration, desert operations | Iberian influence; A-rank heavy |
 | 9 | **Stormwatch** | Nordic countries | A+ | Cold-weather, maritime, Dead Zone margins | FSK-adjacent; elite small teams |
@@ -553,7 +553,7 @@ Iron Cross is the Germanic world's premier combat guild — a heavy assault orga
 | **Doctrine** | "The dragon's teeth are sown. The harvest is inevitable." |
 
 **Overview:**
-Dragon's Teeth is China's dominant guild and the primary contractor for GSC-adjacent Type-3 extraction operations. It has close ties to the Ryuuge Group and the Beijing administration.
+Dragon's Teeth is China's dominant guild and the primary contractor for GSC-adjacent Type-3 extraction operations. It has close ties to the Lónghuá Group and the Beijing administration.
 
 ---
 

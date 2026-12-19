@@ -214,7 +214,7 @@ Sapporo (Hakodate's branch) is a major branch with 2 ATS squads and 3 QGRU teams
 
 - **IHA does not field tanks or heavy vehicles.** ATS and QGRU are light, agile units that rely on speed, precision, and coordination rather than massed firepower. For heavy threats, they call GSC or national forces.
 - **Coordination with YCSS.** IHA maintains standing liaison with Yuri Corporation Shadow Security (YCSS) for incidents involving Yuri Corp assets or northern Dead Zone margins — this is an open, acknowledged arrangement.
-- **Coordination with GSC.** GSC rapid-response is the default escalation for A-rank and above; Kisaki's orbital and spatial-fold assets can be requested under emergency protocols.
+- **Coordination with GSC.** GSC rapid-response is the default escalation for A-rank and above; Qǐxiào's orbital and spatial-fold assets can be requested under emergency protocols.
 - **Coordination with Arcadia.** For incidents involving cognitohazards, Analog Horrors, or Echo Syndrome clusters, Arcadia provides consultation and specialized equipment (cognitohazard filters, Echo dampeners).
 - **IHRI oversight.** ATS operations involving non-human populations or suspected rights abuses trigger mandatory IHRI notification and, in some cases, IHRI observer presence.
 

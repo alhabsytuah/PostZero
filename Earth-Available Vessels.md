@@ -39,7 +39,7 @@ Named for Rockwell's **Star Raker** large freight space vessel concept from NASA
 
 ### Mars Base Camp-Class (Celestial Warden)
 
-- **Propulsion:** Quad RLF with antimatter-catalyzed main drive; void-spatial reinforcement (Ryuuge Kisaki influence).
+- **Propulsion:** Quad RLF with antimatter-catalyzed main drive; void-spatial reinforcement (Lónghuá Qǐxiào influence).
 - **Primary role:** High-threat response and conceptual warfare.
 - **Features:** Emperor-grade singularity weaponry integration, spatial folding assists, and elite GSC marine detachments.
 - **Crew:** 500–700.

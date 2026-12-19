@@ -20,7 +20,7 @@ Hunter ranks are administered by the International Hunter Association (IHA) on a
 | A | High-threat/multi-Gate capable | Elite professional tier |
 | S | National/continental apex | Extreme rarity |
 | S+ | Strategic/multi-theater apex | Near-unique per region |
-| Irregular Tier-0 | Outside standard scale | Named exceptions (Yuri, Kisaki, Hina, etc.) |
+| Irregular Tier-0 | Outside standard scale | Named exceptions (Yuri, Qǐxiào, Hina, etc.) |
 
 S-rank is not a participation trophy. It requires documented clears of high-A/low-S threat environments, sustained Gate-run performance, and IHA board confirmation. Many A-ranks never promote.
 
@@ -79,7 +79,7 @@ These are not S-rank. They are listed for classification clarity only.
 | Name | Designation | Origin/Theater | Notes |
 |------|-------------|------------------|--------|
 | **Takahashi Yuri** | Irregular Tier-0 — Non-mana Fighter (Physical & Energy/Divinity) | Japan (Hokkaido) | Owner, Yuri Corporation. Mana near-null. Type-2 personal Gate. |
-| **Ryuuge Kisaki** | Irregular Tier-0 — Spatial-Void Dominion | China/Beijing | Head of GSC Council since 2022. Age 15. |
+| **Lónghuá Qǐxiào** | Irregular Tier-0 — Spatial-Void Dominion | China/Beijing | Head of GSC Council since 2022. Age 15. |
 | **Sorasaki Hina** | Irregular Tier-0 — Heavy Assault/Fear Dominion | Germany | IHA High Committee Member ("Dread Prefect"). Sarkaz. |
 
 Additional Irregular or near-Irregular cases exist under sealed GSC/Arcadia flags and are not published in open IHA S-lists.
@@ -105,7 +105,7 @@ The following is a partial open registry of publicly acknowledged or widely repo
 |------|------|--------|
 | **Wei Long** | S+ | Spatial-adjacent Arts; GSC-adjacent strike command |
 | **Lady Shen Yueling** | S | Northern Dead Zone perimeter specialist |
-| **Ryuuge Group retainers (select)** | S–S+ | Under Kisaki's broader GSC authority; operationally GSC-linked |
+| **Lónghuá Group retainers (select)** | S–S+ | Under Qǐxiào's broader GSC authority; operationally GSC-linked |
 
 ### Germany
 

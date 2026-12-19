@@ -97,7 +97,7 @@ Aligned with **Arts Types** (Terminology/World Setting) plus non-mana paths.
 | **Specialized — Psychic/Mind** | Mental intrusion, fear (non-bloodline), illusion, will attack |
 | **Specialized — Healing** | Tissue repair, detox, field medicine Arts |
 | **Specialized — Stealth/Detection** | Concealment, anti-detection, sensing lattices |
-| **Specialized — Spatial** | Folds, rifts, spatial continuity attacks (e.g. Kisaki) |
+| **Specialized — Spatial** | Folds, rifts, spatial continuity attacks (e.g. Qǐxiào) |
 | **Specialized — Other** | Probability, identity, rare conceptual schools |
 
 ### B. Non-Arts/Exception Sub-Classes
@@ -131,7 +131,7 @@ Theater: [Primary operating region]
 - **Sub-Class:** Non-Mana (Physical & Energy/Divinity)
 - **Theater:** Japan (Hokkaido) / global via Corp
 
-**Ryuuge Kisaki**
+**Lónghuá Qǐxiào**
 
 - **Type:** Specialist (command overlay)
 - **Class:** Irregular Tier-0

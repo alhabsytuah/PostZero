@@ -96,7 +96,7 @@
 |-:|-|-|-|-|-|-|
 | 153 | **Shr** | **Shearite** | Meta-stable solid | DZ, T1 shear pockets | **Extreme** | Dimensional-shear stabilizers; Beacon Device high-grade cores (Arcadia internal); tightly controlled. |
 | 154 | **Ech** | **Echolite** | Crystalline | DZ, Echo-linked sites | **Extreme** | Echo Syndrome research; temporal desync instrumentation; Arcadia Class-E adjacent. Not civilian market. |
-| 155 | **Vdn** | **Voidine** | Trace/condensate | T1 deep, rare T3 | **Extreme** | Spatial-manipulation research (Kisaki-adjacent institutional literature only); microgram-scale recovery. |
+| 155 | **Vdn** | **Voidine** | Trace/condensate | T1 deep, rare T3 | **Extreme** | Spatial-manipulation research (Qǐxiào-adjacent institutional literature only); microgram-scale recovery. |
 | 156 | **Aet** | **Aetherium** | Trace metal/crystal | Bleed, rare T3 | **Extreme** | Highest-grade mana-lattice dopant; experimental RLF synergy samples; not mass industrial. |
 
 **Total post-Zero elements in this catalogue: 38 (GAN 119–156).**
