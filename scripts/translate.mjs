@@ -154,6 +154,18 @@ async function readManifest() {
 const entries = await readdir(ROOT, { withFileTypes: true });
 const sources = entries.filter((d) => d.isFile() && /\.(md|txt)$/i.test(d.name) && !EXCLUDE.has(d.name)).map((d) => d.name).sort();
 const allTitles = sources.map(title);
+
+// Publish the list of lore files (read by the wiki when the GitHub API is rate-limited)
+if (!DRY) {
+  const INDEX_PATH = path.join(ROOT, "translations", "files.json");
+  let oldList = [];
+  try { oldList = JSON.parse(await readFile(INDEX_PATH, "utf8")).files || []; } catch {}
+  if (JSON.stringify(oldList) !== JSON.stringify(sources)) {
+    await mkdir(path.dirname(INDEX_PATH), { recursive: true });
+    await writeFile(INDEX_PATH, JSON.stringify({ updated: new Date().toISOString(), files: sources }, null, 2) + "\n", "utf8");
+    console.log(`index    translations/files.json (${sources.length} files)`);
+  }
+}
 const manifest = await readManifest();
 manifest.files = manifest.files || {};
 const before = JSON.stringify(manifest.files);
