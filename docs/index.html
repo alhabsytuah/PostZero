@@ -635,7 +635,8 @@
       "Ryuuge Kisaki.txt", "S-Rank Hunters Registry.md", "Sorasaki Hina.txt",
       "Suzuran (Lisa).md", "Tachibana Conglomerate Group.md", "Tachibana Mirei.txt", "Tamara Mizuki.txt", "Terminology.md",
       "Terra Origin Universe Codex.txt", "The House.md", "The Multiverse Theory Index.md", "Timeline Chronology Codex.md",
-      "Vehicle.md", "World Setting.md", "Yukino Mika.txt", "Yuna Takahashi.txt", "Yuri Takahashi.txt", "Yuri's Corporation.txt"
+      "Vehicle.md", "World Setting.md", "Yukino Mika.txt", "Yuna Takahashi.txt", "Yuri Takahashi.txt", "Yuri's Corporation.txt",
+      "Lónghuá Qíxiào.txt"
     ];
 
     // Files hidden from the wiki (e.g. duplicates of another article)
@@ -643,7 +644,7 @@
 
     const CHARACTERS = new Set([
       "yukino mika", "yuna takahashi", "yuri takahashi", "tachibana mirei",
-      "tamara mizuki", "ryuuge kisaki", "sorasaki hina", "suzuran (lisa)"
+      "tamara mizuki", "ryuuge kisaki", "sorasaki hina", "suzuran (lisa)", "lónghuá qíxiào"
     ]);
 
     /* ================= State ================= */
@@ -703,6 +704,7 @@
         trNote: "Machine-translated into Indonesian by AI from the English original, so some phrasing may be off.", trBack: "View original",
         noTrNote: "This article hasn't been translated yet, so it's shown in English.",
         hcTr: "Indonesian translation available",
+        idxSaver: "off (data saver)", idxSaverNote: "Full-text search is off to save data, so only titles are searched.",
         refresh: "Check for new files", refreshing: "Checking GitHub...", refreshNone: "Already up to date", fileIndex: "repo file index",
         refreshNew: (v) => `${v.n} new article${v.n === 1 ? "" : "s"} added`,
         hcOutline: "In this article", hcRelated: "Related", hcMore: "+{n} more", hcOpen: "Click to read",
@@ -756,6 +758,7 @@
         trNote: "Diterjemahkan otomatis oleh AI dari versi bahasa Inggris, jadi sebagian bahasanya mungkin terasa kurang pas.", trBack: "Lihat versi asli",
         noTrNote: "Artikel ini belum diterjemahkan, jadi ditampilkan dalam bahasa aslinya (Inggris).",
         hcTr: "Tersedia dalam bahasa Indonesia",
+        idxSaver: "nonaktif (hemat data)", idxSaverNote: "Pencarian isi dimatikan untuk menghemat data, jadi hanya judul yang dicari.",
         refresh: "Cek file baru", refreshing: "Memeriksa GitHub...", refreshNone: "Sudah yang terbaru", fileIndex: "daftar file repo",
         refreshNew: "{n} artikel baru ditambahkan",
         hcOutline: "Isi artikel", hcRelated: "Terkait", hcMore: "+{n} lagi", hcOpen: "Klik untuk membaca",
@@ -784,17 +787,21 @@
     const enc = (s) => encodeURIComponent(s).replace(/[()']/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
     const cleanTitle = (n) => n.replace(/\.(md|txt)$/i, "").replace(/_/g, " ");
     const isTxt = (n) => /\.txt$/i.test(n);
+    const fold = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+    const foldKeep = (s) => { const f = fold(s); return f.length === s.length ? f : s.toLowerCase(); };   // same length as the input, so match positions line up
+    const foldCache = new Map();
+    const foldedText = (k, s) => { let f = foldCache.get(k); if (f === undefined) { f = foldKeep(s); foldCache.set(k, f); } return f; };
     const slug = (s) => s.toLowerCase().trim().replace(/[^\p{L}\p{N}\s-]/gu, "").replace(/\s+/g, "-");
     const secOf = (id) => SECTIONS.find((s) => s.id === id);
 
     function categorize(filename) {
-      const key = cleanTitle(filename).toLowerCase();
+      const key = cleanTitle(filename).normalize("NFC").toLowerCase();
       if (key === "readme" || key === "index") return "General";
       if (CHARACTERS.has(key)) return "Characters";
       if (/^(gsc |iha |daira|ihri|ifm|guilds? |factions? |rhodes|arcadia|nemtex|otoboshi|chaebol|mizuno|tachibana|interworld|major entities|the house)|corporation|foundation|group|authority|syndicate|agency/.test(key)) return "Factions & Organizations";
       if (/military|vehicle|vessel|magi-tech|hunter|weapon|armor|warning system|equipment/.test(key)) return "Military, Tech & Vehicles";
       const raw = cleanTitle(filename);   // a new "Firstname Lastname" .txt, or "Name (Alias)", is most likely a character
-      if (/^[A-Z][a-z'’-]+( [A-Z][a-z'’-]+){0,2}( \([^)]+\))?$/.test(raw) && (/\)$/.test(raw) || (isTxt(filename) && raw.includes(" "))) &&
+      if (/^\p{Lu}[\p{Ll}'’-]+( \p{Lu}[\p{Ll}'’-]+){0,2}( \([^)]+\))?$/u.test(raw) && (/\)$/.test(raw) || (isTxt(filename) && raw.includes(" "))) &&
           !/\b(codex|data|index|registry|table|setting|system|list|guide|map|history|timeline|census|races|trade|branches|forces|units|world|proposal|appendix|vessels)\b/i.test(raw)) return "Characters";
       return "World & Lore";
     }
@@ -807,8 +814,8 @@
 
     function findFile(name) {
       if (S.files.includes(name)) return name;
-      const l = name.toLowerCase();
-      return S.files.find((f) => f.toLowerCase() === l) || null;
+      const l = name.normalize("NFC").toLowerCase();
+      return S.files.find((f) => f.normalize("NFC").toLowerCase() === l) || null;
     }
 
     function toast(msg) {
@@ -892,6 +899,9 @@
     }
 
     function startIndexing() {
+      const c = navigator.connection;
+      if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ""))) { S.indexSkipped = true; S.indexTotal = 0; S.indexDone = 0; updateIndexStatus(); return; }
+      S.indexSkipped = false;
       const tasks = S.files.map((f) => [f, "en"]);
       S.files.forEach((f) => { if (S.trans.has(f)) tasks.push([f, "id"]); });
       const queue = tasks.filter(([f, l]) => !S.text.has(l === "id" ? "id:" + f : f));
@@ -921,11 +931,11 @@
     }
 
     function renderSidebar() {
-      const q = S.query.trim().toLowerCase();
+      const q = fold(S.query.trim());
       const order = [...SECTIONS.map((s) => s.id), "General"];
       let html = "";
       for (const id of order) {
-        const items = filesIn(id).filter((f) => !q || cleanTitle(f).toLowerCase().includes(q));
+        const items = filesIn(id).filter((f) => !q || fold(cleanTitle(f)).includes(q));
         if (!items.length) continue;
         const collapsed = !q && S.collapsed.has(id);
         const name = catName(id);
@@ -1116,8 +1126,8 @@
       const sec = secOf(cat);
       document.title = `${secName(cat)} | PostZero Wiki`;
       updateNav(); renderSidebar();
-      const q = S.query.trim().toLowerCase();
-      const files = filesIn(cat).filter((f) => !q || cleanTitle(f).toLowerCase().includes(q));
+      const q = fold(S.query.trim());
+      const files = filesIn(cat).filter((f) => !q || fold(cleanTitle(f)).includes(q));
       setView(`
         <div class="crumb"><a href="#home">PostZero Wiki</a> &rsaquo; ${esc(secName(cat))}</div>
         <div class="cat-hero">
@@ -1314,19 +1324,25 @@
       const a = Math.max(0, i - 50), b = Math.min(txt.length, i + len + 90);
       return (a > 0 ? "..." : "") + txt.slice(a, b).replace(/[#*_`>|\[\]]/g, "").replace(/\s+/g, " ").trim() + (b < txt.length ? "..." : "");
     }
-    function hl(s, q) { return esc(s).replace(new RegExp(escRe(esc(q)), "gi"), (m) => `<mark>${m}</mark>`); }
+    function hl(s, q) {
+      const fs = foldKeep(s), fq = fold(q);
+      if (!fq) return esc(s);
+      let out = "", i = 0, j;
+      while ((j = fs.indexOf(fq, i)) !== -1) { out += esc(s.slice(i, j)) + "<mark>" + esc(s.slice(j, j + fq.length)) + "</mark>"; i = j + fq.length; }
+      return out + esc(s.slice(i));
+    }
     function runSearch() {
-      const box = $("results"), q = S.query.trim(), ql = q.toLowerCase();
+      const box = $("results"), q = S.query.trim(), ql = fold(q);
       S.selRes = -1;
       if (!q) return closeResults();
       const res = [];
       for (const f of S.files) {
-        const t = cleanTitle(f).toLowerCase(), ti = t.indexOf(ql);
+        const t = foldKeep(cleanTitle(f)), ti = t.indexOf(ql);
         let score = ti === 0 ? 0 : ti > 0 ? 1 : null, snip = "";
         if (ql.length >= 2) {
           for (const key of (S.lang === "id" ? ["id:" + f, f] : [f, "id:" + f])) {
             const txt = S.text.get(key); if (!txt) continue;
-            const i = txt.toLowerCase().indexOf(ql);
+            const i = foldedText(key, txt).indexOf(ql);
             if (i >= 0) { snip = snippet(txt, i, ql.length); if (score === null) score = 2; break; }
           }
         }
@@ -1339,13 +1355,13 @@
           <span class="res-top"><span class="res-title">${hl(cleanTitle(r.f), q)}</span><span class="res-cat">${esc(catName(categorize(r.f)))}</span></span>
           ${r.snip ? `<span class="res-snip">${hl(r.snip, q)}</span>` : ""}
         </a>`).join("") || `<div class="res-empty">${esc(t("noMatch", { q }))}</div>`}</div>
-        <div class="res-foot">${res.length > 12 ? esc(t("resMore", { n: res.length })) : ""}${esc(pending ? t("resPending", { a: S.indexDone, b: S.indexTotal }) : t("resDone"))}</div>`;
+        <div class="res-foot">${res.length > 12 ? esc(t("resMore", { n: res.length })) : ""}${esc(S.indexSkipped ? t("idxSaverNote") : pending ? t("resPending", { a: S.indexDone, b: S.indexTotal }) : t("resDone"))}</div>`;
       box.classList.add("open");
     }
     function closeResults() { $("results").classList.remove("open"); S.selRes = -1; }
     function updateIndexStatus() {
       document.querySelectorAll(".idx-status").forEach((el) => {
-        el.textContent = S.indexDone >= S.indexTotal ? t("idxReady") : t("idxProgress", { a: S.indexDone, b: S.indexTotal });
+        el.textContent = S.indexSkipped ? t("idxSaver") : S.indexDone >= S.indexTotal ? t("idxReady") : t("idxProgress", { a: S.indexDone, b: S.indexTotal });
       });
       if ($("results").classList.contains("open") && S.query.trim()) {
         clearTimeout(updateIndexStatus.h); updateIndexStatus.h = setTimeout(() => { const keep = S.selRes; runSearch(); selectRes(keep); }, 250);
