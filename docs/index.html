@@ -460,6 +460,45 @@
     .hc-skel i:nth-child(2) { width: 88%; } .hc-skel i:nth-child(3) { width: 58%; }
     @keyframes shimmer { to { background-position: -200% 0; } }
 
+    /* ---------- Comments ---------- */
+    .comments { margin-top: 38px; padding-top: 26px; border-top: 1px solid var(--line); }
+    .cm-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .cm-head h2 { margin: 0; font-family: var(--font-display); font-size: 1.3rem; }
+    .cm-head .badge { margin: 0; }
+    .cm-form { display: grid; gap: 10px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); }
+    .cm-form input[type="text"], .cm-form textarea {
+      width: 100%; font: inherit; font-size: .95rem; color: var(--text); background: var(--panel);
+      border: 1px solid var(--line-2); border-radius: 8px; padding: 9px 12px; outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .cm-form input[type="text"]:focus, .cm-form textarea:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px color-mix(in srgb, var(--cyan) 18%, transparent); }
+    .cm-form textarea { resize: vertical; min-height: 96px; line-height: 1.55; }
+    .cm-row input[type="text"] { max-width: 280px; }
+    .cm-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
+    .cm-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .cm-hint { flex: 1; min-width: 200px; font-size: .8rem; color: var(--faint); }
+    .cm-count { font-family: var(--font-mono); font-size: .74rem; color: var(--faint); }
+    .cm-msg { margin: 0; min-height: 1.2em; font-size: .86rem; color: var(--dim); }
+    .cm-msg.err { color: #ff7a8a; }
+    :root[data-theme="light"] .cm-msg.err { color: #c8102e; }
+    .cm-msg.ok { color: var(--cyan); }
+    .btn.busy { opacity: .65; pointer-events: none; }
+    .cm-list { display: grid; gap: 12px; margin-top: 18px; }
+    .cm { display: flex; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); animation: cm-in .4s calc(var(--i, 0) * .05s) var(--ease) both; }
+    @keyframes cm-in { from { opacity: 0; transform: translateY(8px); } }
+    .cm.pending { border-style: dashed; background: color-mix(in srgb, var(--violet) 7%, var(--panel)); }
+    .cm-av {
+      flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+      font-family: var(--font-display); font-weight: 700; color: #06101f;
+      background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 40%, var(--violet)));
+    }
+    .cm-main { min-width: 0; flex: 1; }
+    .cm-meta { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; font-size: .8rem; color: var(--faint); }
+    .cm-meta b { color: var(--text); font-size: .92rem; }
+    .cm-meta .badge { margin: 0; }
+    .cm-main p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .95rem; line-height: 1.6; }
+    .cm-empty { padding: 20px; text-align: center; color: var(--faint); border: 1px dashed var(--line-2); border-radius: 12px; }
+
     /* ---------- Responsive ---------- */
     @media (max-width: 1180px) {
       .layout { grid-template-columns: 260px minmax(0, 1fr); }
@@ -558,6 +597,15 @@
     const REPO_URL = `https://github.com/${OWNER}/${REPO}`;
     const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
 
+    // Comments are stored in your own Supabase project (see supabase/comments.sql).
+    // Paste the Project URL and the *publishable* key below. Leave both empty to hide comments.
+    // The publishable key is meant to be public: Row Level Security limits what it can do.
+    const COMMENTS = {
+      url: "",   // e.g. "https://abcdxyzcompany.supabase.co"
+      key: ""    // e.g. "sb_publishable_..."
+    };
+    const commentsOn = () => !!(COMMENTS.url && COMMENTS.key);
+
     const ICONS = {
       lore: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
       factions: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg>',
@@ -655,9 +703,18 @@
         trNote: "Machine-translated into Indonesian by AI from the English original, so some phrasing may be off.", trBack: "View original",
         noTrNote: "This article hasn't been translated yet, so it's shown in English.",
         hcTr: "Indonesian translation available",
+        refresh: "Check for new files", refreshing: "Checking GitHub...", refreshNone: "Already up to date", fileIndex: "repo file index",
+        refreshNew: (v) => `${v.n} new article${v.n === 1 ? "" : "s"} added`,
         hcOutline: "In this article", hcRelated: "Related", hcMore: "+{n} more", hcOpen: "Click to read",
         hcMentioned: (v) => `Mentioned in ${v.n} other article${v.n === 1 ? "" : "s"}`,
-        hcSections: (v) => `${v.n} section${v.n === 1 ? "" : "s"}`, hcTables: (v) => `${v.n} table${v.n === 1 ? "" : "s"}`
+        hcSections: (v) => `${v.n} section${v.n === 1 ? "" : "s"}`, hcTables: (v) => `${v.n} table${v.n === 1 ? "" : "s"}`,
+        cmTitle: "Comments", cmEmpty: "No comments yet. Be the first to leave one!", cmNick: "Nickname", cmBody: "Write a comment...",
+        cmSend: "Post comment", cmHint: "No account needed. Comments appear after they've been reviewed.",
+        cmThanks: "Thank you! Your comment will appear once it has been approved.", cmPending: "Awaiting approval",
+        cmLoadErr: "Comments couldn't be loaded right now.", cmErrRate: "You're posting too fast. Please wait a minute.",
+        cmErrBusy: "Too many comments are waiting for review right now. Please try again later.", cmErrLinks: "Please include at most one link.",
+        cmErrGeneric: "Your comment couldn't be sent. Please try again.", cmErrNick: "Nickname must be 2 to 24 characters.",
+        cmErrBody: "Comment must be 2 to 1000 characters.", cmErrFast: "One moment, then press send again."
       },
       id: {
         "sec:World & Lore": "Dunia & Lore", "sec:Factions & Organizations": "Faksi & Organisasi",
@@ -699,8 +756,17 @@
         trNote: "Diterjemahkan otomatis oleh AI dari versi bahasa Inggris, jadi sebagian bahasanya mungkin terasa kurang pas.", trBack: "Lihat versi asli",
         noTrNote: "Artikel ini belum diterjemahkan, jadi ditampilkan dalam bahasa aslinya (Inggris).",
         hcTr: "Tersedia dalam bahasa Indonesia",
+        refresh: "Cek file baru", refreshing: "Memeriksa GitHub...", refreshNone: "Sudah yang terbaru", fileIndex: "daftar file repo",
+        refreshNew: "{n} artikel baru ditambahkan",
         hcOutline: "Isi artikel", hcRelated: "Terkait", hcMore: "+{n} lagi", hcOpen: "Klik untuk membaca",
-        hcMentioned: "Disebut di {n} artikel lain", hcSections: "{n} bagian", hcTables: "{n} tabel"
+        hcMentioned: "Disebut di {n} artikel lain", hcSections: "{n} bagian", hcTables: "{n} tabel",
+        cmTitle: "Komentar", cmEmpty: "Belum ada komentar. Jadilah yang pertama!", cmNick: "Nama panggilan", cmBody: "Tulis komentarmu...",
+        cmSend: "Kirim komentar", cmHint: "Tanpa perlu akun. Komentar tampil setelah ditinjau.",
+        cmThanks: "Terima kasih! Komentarmu akan muncul setelah disetujui.", cmPending: "Menunggu persetujuan",
+        cmLoadErr: "Komentar belum bisa dimuat saat ini.", cmErrRate: "Kamu mengirim terlalu cepat. Tunggu sebentar ya.",
+        cmErrBusy: "Antrean komentar sedang penuh. Coba lagi nanti.", cmErrLinks: "Cukup sertakan maksimal satu tautan.",
+        cmErrGeneric: "Komentar gagal dikirim. Coba lagi.", cmErrNick: "Nama panggilan harus 2 sampai 24 karakter.",
+        cmErrBody: "Komentar harus 2 sampai 1000 karakter.", cmErrFast: "Sebentar ya, lalu tekan kirim lagi."
       }
     };
     function t(key, vars) {
@@ -727,6 +793,9 @@
       if (CHARACTERS.has(key)) return "Characters";
       if (/^(gsc |iha |daira|ihri|ifm|guilds? |factions? |rhodes|arcadia|nemtex|otoboshi|chaebol|mizuno|tachibana|interworld|major entities|the house)|corporation|foundation|group|authority|syndicate|agency/.test(key)) return "Factions & Organizations";
       if (/military|vehicle|vessel|magi-tech|hunter|weapon|armor|warning system|equipment/.test(key)) return "Military, Tech & Vehicles";
+      const raw = cleanTitle(filename);   // a new "Firstname Lastname" .txt, or "Name (Alias)", is most likely a character
+      if (/^[A-Z][a-z'’-]+( [A-Z][a-z'’-]+){0,2}( \([^)]+\))?$/.test(raw) && (/\)$/.test(raw) || (isTxt(filename) && raw.includes(" "))) &&
+          !/\b(codex|data|index|registry|table|setting|system|list|guide|map|history|timeline|census|races|trade|branches|forces|units|world|proposal|appendix|vessels)\b/i.test(raw)) return "Characters";
       return "World & Lore";
     }
     const sortFiles = (a, b) => cleanTitle(a).localeCompare(cleanTitle(b), undefined, { sensitivity: "base" }) || a.localeCompare(b);
@@ -773,20 +842,44 @@
       } catch (e) { /* no translations published yet */ }
     }
 
-    async function loadFileList() {
-      try { const c = sessionStorage.getItem("pz:files"); if (c) return JSON.parse(c); } catch (e) {}
-      try {
+    async function loadFileList(force) {
+      if (!force) {
+        try {
+          const c = JSON.parse(sessionStorage.getItem("pz:files") || "null");
+          if (c && Array.isArray(c.list) && Date.now() - c.t < 300000) { S.source = c.source || "live"; return c.list; }
+        } catch (e) {}
+      }
+      const keep = (list, source) => {
+        S.source = source;
+        try { sessionStorage.setItem("pz:files", JSON.stringify({ t: Date.now(), source, list })); } catch (e) {}
+        return list;
+      };
+      try {   // 1) live from the GitHub API
         const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents?ref=${BRANCH}`);
         if (!res.ok) throw new Error("API " + res.status);
         const data = await res.json();
         const list = data.filter((i) => i.type === "file" && /\.(md|txt)$/i.test(i.name)).map((i) => i.name);
         if (!list.length) throw new Error("empty");
-        try { sessionStorage.setItem("pz:files", JSON.stringify(list)); } catch (e) {}
-        return list;
-      } catch (e) {
-        S.source = "snapshot";
-        return FALLBACK_FILES.slice();
-      }
+        return keep(list, "live");
+      } catch (e) {}
+      try {   // 2) file index published by the GitHub Action (no rate limit)
+        const r = await fetch(RAW + "translations/files.json?t=" + Math.floor(Date.now() / 300000));
+        if (r.ok) { const j = await r.json(); if (Array.isArray(j.files) && j.files.length) return keep(j.files, "index"); }
+      } catch (e) {}
+      S.source = "snapshot";   // 3) built-in snapshot
+      return FALLBACK_FILES.slice();
+    }
+
+    async function refreshFiles() {
+      toast(t("refreshing"));
+      const old = new Set(S.files);
+      S.files = (await loadFileList(true)).filter((f) => !EXCLUDE.has(f));
+      buildIndexMaps();
+      await loadManifest();
+      startIndexing();
+      const added = S.files.filter((f) => !old.has(f)).length;
+      if (!S.activeFile || S.files.includes(S.activeFile)) route(); else location.hash = "#home";
+      toast(added ? t("refreshNew", { n: added }) : t("refreshNone"));
     }
 
     function buildIndexMaps() {
@@ -924,9 +1017,10 @@
           <h3>${esc(t("statusTitle"))}</h3>
           <p>${esc(t("statusArticles"))}: <b>${total}</b></p>
           ${SECTIONS.map((s) => `<p>${esc(secShort(s.id))}: <b>${filesIn(s.id).length}</b></p>`).join("")}
-          <p>${esc(t("statusFileList"))}: <b>${esc(S.source === "live" ? t("fileLive") : t("fileSnap"))}</b></p>
+          <p>${esc(t("statusFileList"))}: <b>${esc(S.source === "live" ? t("fileLive") : S.source === "index" ? t("fileIndex") : t("fileSnap"))}</b></p>
           <p>${esc(t("statusSearch"))}: <b class="idx-status"></b></p>
           <p>${esc(t("statusTrans"))}: <b>${S.trans.size}/${S.files.length}</b></p>
+          <p style="margin-top:10px"><button class="btn small" type="button" data-refresh>${esc(t("refresh"))}</button></p>
         </div>`;
       updateIndexStatus();
       window.scrollTo(0, 0);
@@ -1151,6 +1245,7 @@
           ${note}
           <div id="tocInline"></div>
           <div class="content-body" id="body">${body}</div>
+          ${commentsShell()}
           <nav class="pager" aria-label="${esc(t("pagerAria"))}">
             ${prev ? `<a href="#file=${enc(prev)}"><small>${esc(t("prev"))}</small>${esc(cleanTitle(prev))}</a>` : `<span class="empty"></span>`}
             ${next ? `<a class="next" href="#file=${enc(next)}"><small>${esc(t("next"))}</small>${esc(cleanTitle(next))}</a>` : `<span class="empty"></span>`}
@@ -1160,6 +1255,7 @@
       buildToc(file, cat, words, mode);
       if (!keep) window.scrollTo(0, 0);
       setupProgress();
+      initComments(file, token);
     }
 
     function buildToc(file, cat, words, mode) {
@@ -1264,6 +1360,121 @@
     }
 
     /* ================= Events ================= */
+    /* ================= Comments (Supabase, nickname only, moderated) ================= */
+    const cmCache = new Map();
+    const cmBase = () => COMMENTS.url.replace(/\/+$/, "") + "/rest/v1/comments";
+    function cmHeaders(json) {
+      const h = { apikey: COMMENTS.key };
+      if (/^eyJ/.test(COMMENTS.key)) h.Authorization = "Bearer " + COMMENTS.key;   // legacy anon (JWT) keys only
+      if (json) h["Content-Type"] = "application/json";
+      return h;
+    }
+    function cmAvatar(name) {
+      let h = 0; for (const c of name) h = (h * 31 + c.codePointAt(0)) >>> 0;
+      return `hsl(${175 + (h % 100)} 80% 56%)`;
+    }
+    function cmAgo(iso) {
+      const diff = (new Date(iso).getTime() - Date.now()) / 1000;
+      const rtf = new Intl.RelativeTimeFormat(S.lang === "id" ? "id" : "en", { numeric: "auto" });
+      for (const [u, sec] of [["year", 31536000], ["month", 2592000], ["week", 604800], ["day", 86400], ["hour", 3600], ["minute", 60]]) {
+        if (Math.abs(diff) >= sec) return rtf.format(Math.round(diff / sec), u);
+      }
+      return rtf.format(0, "second");
+    }
+    const cmPendingGet = () => { try { return JSON.parse(localStorage.getItem("pz:pending") || "[]"); } catch (e) { return []; } };
+    const cmPendingSet = (a) => { try { localStorage.setItem("pz:pending", JSON.stringify(a.slice(-15))); } catch (e) {} };
+    const commentsShell = () => (commentsOn() ? `<section class="comments" id="comments" aria-labelledby="cmTitle"></section>` : "");
+
+    async function initComments(file, token) {
+      const box = $("comments"); if (!box) return;
+      const opened = Date.now();
+      let nick = ""; try { nick = localStorage.getItem("pz:nick") || ""; } catch (e) {}
+      box.innerHTML = `
+        <div class="cm-head"><h2 id="cmTitle">${esc(t("cmTitle"))}</h2><span class="badge" id="cmCount" hidden></span></div>
+        <form class="cm-form" id="cmForm" novalidate autocomplete="off">
+          <div class="cm-row">
+            <input id="cmNick" type="text" maxlength="24" placeholder="${esc(t("cmNick"))}" aria-label="${esc(t("cmNick"))}" value="${esc(nick)}" />
+            <input class="cm-hp" id="cmHp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          </div>
+          <textarea id="cmBody" rows="4" maxlength="1000" placeholder="${esc(t("cmBody"))}" aria-label="${esc(t("cmBody"))}"></textarea>
+          <div class="cm-bar">
+            <span class="cm-hint">${esc(t("cmHint"))}</span>
+            <span class="cm-count" id="cmChars">0/1000</span>
+            <button class="btn primary" id="cmSend" type="submit">${esc(t("cmSend"))}</button>
+          </div>
+          <p class="cm-msg" id="cmMsg" role="status"></p>
+        </form>
+        <div class="cm-list" id="cmList"><div class="state"><div class="loader"></div></div></div>`;
+
+      const list = $("cmList"), msg = $("cmMsg");
+      let approved = [];
+      const say = (text, cls) => { msg.textContent = text; msg.className = "cm-msg" + (cls ? " " + cls : ""); };
+
+      const draw = () => {
+        // comments this visitor sent that are still waiting (kept in this browser only)
+        const mine = cmPendingGet().filter((p) => p.article === file && !approved.some((a) => a.nickname === p.nickname && a.body === p.body));
+        cmPendingSet(cmPendingGet().filter((p) => p.article !== file || mine.includes(p)));
+        const rows = [...mine.slice().reverse().map((p) => ({ ...p, created_at: p.t, pending: true })), ...approved];
+        const cnt = $("cmCount"); cnt.hidden = !approved.length; cnt.textContent = approved.length;
+        const locale = S.lang === "id" ? "id" : "en";
+        list.innerHTML = rows.length ? rows.map((c, i) => `
+          <article class="cm${c.pending ? " pending" : ""}" style="--i:${Math.min(i, 8)}">
+            <span class="cm-av" style="--c:${cmAvatar(c.nickname)}" aria-hidden="true">${esc([...c.nickname][0].toUpperCase())}</span>
+            <div class="cm-main">
+              <div class="cm-meta"><b>${esc(c.nickname)}</b><time datetime="${esc(c.created_at)}" title="${esc(new Date(c.created_at).toLocaleString(locale))}">${esc(cmAgo(c.created_at))}</time>${c.pending ? `<span class="badge">${esc(t("cmPending"))}</span>` : ""}</div>
+              <p>${esc(c.body)}</p>
+            </div>
+          </article>`).join("") : `<div class="cm-empty">${esc(t("cmEmpty"))}</div>`;
+      };
+
+      const load = async () => {
+        const hit = cmCache.get(file);
+        if (hit && Date.now() - hit.at < 60000) { approved = hit.rows; return draw(); }
+        try {
+          const url = `${cmBase()}?select=id,nickname,body,created_at&article=eq.${encodeURIComponent(file)}&order=created_at.desc&limit=100`;
+          const res = await fetch(url, { headers: cmHeaders(false) });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          approved = await res.json();
+          cmCache.set(file, { at: Date.now(), rows: approved });
+          if (token !== S.token || $("comments") !== box) return;
+          draw();
+        } catch (e) {
+          if (token !== S.token || $("comments") !== box) return;
+          list.innerHTML = `<div class="cm-empty">${esc(t("cmLoadErr"))} <button class="btn small" type="button" id="cmRetry">${esc(t("retry"))}</button></div>`;
+          $("cmRetry").addEventListener("click", () => { list.innerHTML = '<div class="state"><div class="loader"></div></div>'; load(); });
+        }
+      };
+
+      $("cmBody").addEventListener("input", (e) => { $("cmChars").textContent = e.target.value.length + "/1000"; });
+      $("cmForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const nickname = $("cmNick").value.trim(), body = $("cmBody").value.trim(), btn = $("cmSend");
+        if ([...nickname].length < 2 || [...nickname].length > 24) return say(t("cmErrNick"), "err");
+        if ([...body].length < 2 || [...body].length > 1000) return say(t("cmErrBody"), "err");
+        if (Date.now() - opened < 3000) return say(t("cmErrFast"), "err");            // too fast to be a person
+        const done = () => {
+          try { localStorage.setItem("pz:nick", nickname); } catch (er) {}
+          $("cmBody").value = ""; $("cmChars").textContent = "0/1000"; say(t("cmThanks"), "ok");
+        };
+        if ($("cmHp").value) return done();                                             // honeypot filled: bot, pretend success
+        btn.classList.add("busy"); say("");
+        try {
+          const res = await fetch(cmBase(), {
+            method: "POST", headers: { ...cmHeaders(true), Prefer: "return=minimal" },
+            body: JSON.stringify({ article: file, nickname, body })
+          });
+          if (!res.ok) { let m = ""; try { m = (await res.json()).message || ""; } catch (er) {} throw new Error(m); }
+          cmPendingSet([...cmPendingGet(), { article: file, nickname, body, t: new Date().toISOString() }]);
+          done(); draw();
+        } catch (err) {
+          const m = String(err.message || "");
+          say(/rate_limited/.test(m) ? t("cmErrRate") : /busy/.test(m) ? t("cmErrBusy") : /too_many_links/.test(m) ? t("cmErrLinks") : t("cmErrGeneric"), "err");
+        } finally { btn.classList.remove("busy"); }
+      });
+
+      draw(); load();
+    }
+
     /* ================= Hover preview card (dossier) ================= */
     const hcState = { file: null, el: null, timer: 0, hideTimer: 0, x: 0, y: 0 };
     const hcCache = new Map();
@@ -1518,7 +1729,7 @@
       });
       document.addEventListener("click", (e) => {
         if (!e.target.closest(".search-wrap")) closeResults();
-        const tg = e.target.closest("[data-toggle],[data-jump],[data-anchor],[data-view],[data-copy],[data-random],[data-scroll],[data-retry],[data-motion-on],[data-clang],a.res");
+        const tg = e.target.closest("[data-toggle],[data-jump],[data-anchor],[data-view],[data-copy],[data-random],[data-scroll],[data-retry],[data-motion-on],[data-clang],[data-refresh],a.res");
         if (e.target.closest("#sidebar a, .portal a, .cat-card, .pager a")) document.body.classList.remove("drawer-open");
         if (!tg) return;
         if (tg.matches("a.res")) { closeResults(); return; }
@@ -1538,6 +1749,8 @@
           if (el) el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
         } else if (tg.dataset.view) {
           S.view[S.activeFile] = tg.dataset.view; renderArticle(S.activeFile, true);
+        } else if (tg.hasAttribute("data-refresh")) {
+          refreshFiles();
         } else if (tg.dataset.clang) {
           S.clang[S.activeFile] = tg.dataset.clang; renderArticle(S.activeFile, true);
         } else if (tg.hasAttribute("data-copy")) {
