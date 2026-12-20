@@ -603,6 +603,8 @@
     .gm.unstable .ring { animation-duration: 1.1s; }
     .gm.closed .ring { animation: none; opacity: .0; }
     .gm .lbl { fill: var(--text); font-size: 11px; font-weight: 700; paint-order: stroke; stroke: var(--panel); stroke-width: 3px; pointer-events: none; }
+    #mapSvg.calm .gm .ring { animation: none; opacity: 0; }
+    #mapSvg.calm .gm:hover .ring, #mapSvg.calm .gm.sel .ring { animation: gping 2s ease-out infinite; }
     @keyframes gping { from { transform: scale(.35); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
     .map-side { display: flex; flex-direction: column; gap: 10px; max-height: 560px; }
     .map-side .tl-card, .map-side .tl-hint { margin-top: 0; }
@@ -2799,11 +2801,16 @@
       if (/unstable|breach|overflow|break|rampage|tidak stabil|bocor/.test(s)) return "unstable";
       if (/activ|open|stable|aktif|terbuka|stabil|monitor/.test(s)) return "active";
       if (/unknown|unconfirm|tidak diketahui|belum/.test(s)) return "unknown";
-      return s.slice(0, 14);
+      return s.split(/[,;]/)[0].trim().slice(0, 18);
     }
     const STATUS_TXT = { active: ["Active", "Aktif"], closed: ["Closed", "Tertutup"], unstable: ["Unstable", "Tidak stabil"], unknown: ["Unknown", "Tidak diketahui"], "": ["—", "—"] };
     const statusName = (s) => (STATUS_TXT[s] ? L(STATUS_TXT[s][0], STATUS_TXT[s][1]) : s);
 
+    function gateTableOk(tb) {
+      const H = tb.head.map((h) => fold(mdClean(h))), has = (re) => H.some((h) => re.test(h));
+      if (has(/^(gates?|count|total|jumlah|share|persen|percent)$/)) return false;   // census and summary tables
+      return has(/location|lokasi|region|country|negara|city|kota|site|area|wilayah|position|territory|tempat|^lat/);
+    }
     function gatesFromTable(tb, file) {
       const H = tb.head.map((h) => fold(mdClean(h))), col = (re) => H.findIndex((h) => re.test(h));
       let cName = col(/gate|name|nama|^id$|code|kode|designation/); if (cName < 0) cName = 0;
@@ -2826,6 +2833,8 @@
         const facts = {}; body.forEach((b) => { const f = factOf(b); if (f) facts[fold(f[0])] = f[1]; });
         const pick = (re) => { const k = Object.keys(facts).find((x) => re.test(x)); return k ? facts[k] : ""; };
         const plain = mdClean(body.join(" "));
+        const locGuess = pick(/location|lokasi|region|country|negara|city|kota|site/) || title.replace(/^.*?(?:\s[—–-]\s|[:：—–])\s*/, "");
+        if (!coordsIn(title + " " + plain) && !geoFind(locGuess) && !geoFind(title)) return;
         out.push({ name: title.split(/\s[—–-]\s|[:：—–]/)[0].trim() || title, loc: pick(/location|lokasi|region|country|negara|city|kota|site/) || title.replace(/^.*?(?:\s[—–-]\s|[:：—–])\s*/, "") || plain.slice(0, 300),
           rank: gateRank(pick(/rank|class|grade|tier|peringkat|kelas/)) || gateRankKw(title + " " + plain), status: gateStatus(pick(/status|state|kondisi/)),
           notes: cutTo(mdClean(body.filter((b) => !factOf(b)).join(" ")), 200), ll: coordsIn(title + " " + plain), file, raw: title + " " + plain.slice(0, 300) });
@@ -2846,12 +2855,12 @@
       const recs = [];
       for (const f of files) {
         const text = S.text.get(f); if (!text) continue;
-        let got = []; mdTables(text).forEach((tb) => got.push(...gatesFromTable(tb, f)));
+        let got = []; mdTables(text).forEach((tb) => { if (gateTableOk(tb)) got.push(...gatesFromTable(tb, f)); });
         if (!got.length) got = gatesFromHeadings(text, f);
         if (!got.length) got = gatesFromBullets(text, f);
         recs.push(...got);
       }
-      (Array.isArray(data) ? data : data.gates || []).forEach((m) => recs.push({ name: m.name || "?", loc: m.location || m.place || "", rank: m.rank || "", status: gateStatus(m.status), notes: m.notes || "", ll: typeof m.lat === "number" && typeof m.lon === "number" ? [m.lat, m.lon] : null, file: m.article ? findFile(m.article) || "" : "", raw: "", manual: true }));
+      (Array.isArray(data) ? data : data.gates || []).forEach((m) => recs.push({ name: m.name || "?", loc: m.location || m.place || "", rank: m.rank || "", status: gateStatus(m.status), notes: (S.lang === "id" && m.notesId) || m.notes || "", ll: typeof m.lat === "number" && typeof m.lon === "number" ? [m.lat, m.lon] : null, file: m.article ? findFile(m.article) || "" : "", raw: "", manual: true }));
       const seen = new Set(), gates = [], unmapped = [];
       for (const r of recs) {
         const key = fold(r.name) + "|" + fold(r.loc); if (seen.has(key)) continue; seen.add(key);
@@ -2882,7 +2891,7 @@
     function mapDetailHtml() {
       const g = S.map.gates[S.map.sel];
       if (!g) return `<div class="tl-hint">${esc(L("Click a Gate on the map or in the list.", "Klik sebuah Gate di peta atau di daftar."))}</div>`;
-      const acc = { exact: L("exact coordinates", "koordinat pasti"), city: L("approximate: placed at the city named in the text", "perkiraan: diletakkan di kota yang disebut di teks"), country: L("rough: placed at the middle of the country named in the text", "kasar: diletakkan di tengah negara yang disebut di teks"), custom: L("custom place from gates.json", "tempat kustom dari gates.json") }[g.acc] || "";
+      const acc = { exact: L("coordinates given in the data", "koordinat dari data"), city: L("approximate: placed at the city named in the text", "perkiraan: diletakkan di kota yang disebut di teks"), country: L("rough: placed at the middle of the country named in the text", "kasar: diletakkan di tengah negara yang disebut di teks"), custom: L("custom place from gates.json", "tempat kustom dari gates.json") }[g.acc] || "";
       return `<div class="tl-card" style="--c:${rankColor(g.rank)}"><div class="tl-card-top">${g.rank ? `<span class="badge" style="border-color:${rankColor(g.rank)}">${esc(g.rank)}-Rank</span>` : ""}${g.status ? `<span class="badge">${esc(statusName(g.status))}</span>` : ""}</div>
         <h3>${esc(g.name)}</h3>${g.loc ? `<p><b>${esc(L("Location", "Lokasi"))}:</b> ${esc(cutTo(g.loc, 160))}</p>` : ""}${g.notes ? `<p>${esc(cutTo(g.notes, 240))}</p>` : ""}
         <p class="hint">${esc(g.lat.toFixed(2))}°, ${esc(g.lon.toFixed(2))}° · ${esc(acc)}${g.fan ? " · " + esc(L("shifted slightly to avoid overlap", "digeser sedikit agar tidak bertumpuk")) : ""}</p>
@@ -2914,7 +2923,7 @@
       const M = S.map; M.sel = i; $("mapMarks").innerHTML = mapMarksHtml(); $("mapDetail").innerHTML = mapDetailHtml(); $("mapList").innerHTML = mapListHtml();
       const g = M.gates[i]; if (g && fly) { const w = Math.min(M.view.w, MAPW / 5), h = (w * MAPH) / MAPW; mapFly({ x: mx(g.lon) - w / 2, y: my(g.lat) - h / 2, w }); }
     }
-    function mapRepaint() { $("mapMarks").innerHTML = mapMarksHtml(); $("mapList").innerHTML = mapListHtml(); $("mapCount").textContent = L(`${mapVisible().length} of ${S.map.gates.length} Gates`, `${mapVisible().length} dari ${S.map.gates.length} Gate`); }
+    function mapRepaint() { $("mapSvg").classList.toggle("calm", mapVisible().length > 80); $("mapMarks").innerHTML = mapMarksHtml(); $("mapList").innerHTML = mapListHtml(); $("mapCount").textContent = L(`${mapVisible().length} of ${S.map.gates.length} Gates`, `${mapVisible().length} dari ${S.map.gates.length} Gate`); }
 
     async function renderMap(focus) {
       const ttl = L("Gate map", "Peta Gate"), desc = L("Gate locations on a dot-matrix world map.", "Lokasi Gate di peta dunia titik-titik.");
