@@ -1,0 +1,18 @@
+{
+  "_comment": "Optional. 'places' teaches the map invented place names: {\"Name\": [latitude, longitude]}. 'gates' adds or overrides Gates by hand.",
+  "places": {
+    "Example Rift City": [35.68, 139.69]
+  },
+  "gates": [
+    {
+      "name": "Example Gate",
+      "lat": -0.03,
+      "lon": 109.34,
+      "rank": "A",
+      "status": "active",
+      "location": "Pontianak, Indonesia",
+      "notes": "Shown in the detail card.",
+      "article": "Major Gates Location Registry"
+    }
+  ]
+}

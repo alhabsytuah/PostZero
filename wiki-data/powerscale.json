@@ -1,0 +1,19 @@
+{
+  "_comment": "Optional. Stats can be a tier tag (e.g. 9-A), a label (e.g. \"City level\", \"Supersonic\") or a step number. Open the Powerscale tool > Editor to generate this file.",
+  "weights": { "ap": 0.22, "dur": 0.22, "spd": 0.2, "sta": 0.07, "rng": 0.1, "int": 0.07, "hax": 0.12 },
+  "characters": {
+    "Example Character": {
+      "rank": "A",
+      "ap": "9-A",
+      "spd": "Supersonic",
+      "dur": "9-B",
+      "sta": "High",
+      "rng": "Tens of Meters",
+      "int": "Genius",
+      "hax": 3,
+      "notes": "Shown under the duel.",
+      "abilities": ["Example ability"],
+      "weaknesses": ["Example weakness"]
+    }
+  }
+}

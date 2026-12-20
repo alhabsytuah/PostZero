@@ -1,0 +1,13 @@
+{
+  "_comment": "Optional. Extra or corrected events for the Timeline tool. Delete this line and the example event, then add your own.",
+  "era": { "zeroYear": 2001 },
+  "events": [
+    {
+      "date": "2001",
+      "title": "Example event (replace me)",
+      "text": "Longer description shown in the detail card.",
+      "category": "lore",
+      "file": "World Setting"
+    }
+  ]
+}

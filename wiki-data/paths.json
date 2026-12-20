@@ -1,0 +1,16 @@
+{
+  "_comment": "Optional. Adds reading paths, or replaces a built-in one when the id is the same (start, power, hunters, science, people). Steps are article titles.",
+  "paths": [
+    {
+      "id": "example",
+      "title": "Example path",
+      "titleId": "Contoh jalur",
+      "description": "One line about this path.",
+      "descriptionId": "Satu baris tentang jalur ini.",
+      "steps": [
+        "World Setting",
+        { "file": "Terminology", "note": "Optional note shown under this step.", "noteId": "Catatan opsional di bawah langkah ini." }
+      ]
+    }
+  ]
+}
