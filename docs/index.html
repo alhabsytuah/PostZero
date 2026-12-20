@@ -499,6 +499,192 @@
     .cm-main p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .95rem; line-height: 1.6; }
     .cm-empty { padding: 20px; text-align: center; color: var(--faint); border: 1px dashed var(--line-2); border-radius: 12px; }
 
+    /* ---------- Tools ---------- */
+    :root { --c-lore: #3de0ff; --c-fac: #8f6bff; --c-chr: #ff6fae; --c-tech: #ffb454; --map-land: color-mix(in srgb, var(--cyan) 42%, var(--panel-2)); }
+    :root[data-theme="light"] { --c-lore: #0089b3; --c-fac: #5b3fd6; --c-chr: #d6336c; --c-tech: #c77700; --map-land: color-mix(in srgb, var(--cyan) 55%, var(--line)); }
+    .hint { font-size: .82rem; color: var(--faint); }
+    .tool-head { margin-bottom: 18px; }
+    .tool-head h1 { margin: 0 0 4px; font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    .tool-head p { margin: 0; color: var(--dim); max-width: 70ch; }
+    .tool-strip { margin-top: 30px; }
+    .tool-strip h2 { font-family: var(--font-display); font-size: 1.25rem; margin: 0 0 12px; }
+    .tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+    .tool-card { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--text); transition: border-color .25s, transform .25s var(--ease); }
+    .tool-card:hover { border-color: var(--cyan); transform: translateY(-2px); text-decoration: none; }
+    .tool-card .ico { margin-bottom: 4px; }
+    .tool-card b { font-family: var(--font-display); font-size: 1.05rem; }
+    .tool-card > span:not(.ico):not(.ring):not(.path-actions) { color: var(--dim); font-size: .88rem; }
+    .t-input { height: 38px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-size: .9rem; outline: none; min-width: 0; }
+    .t-input:focus { border-color: var(--cyan); }
+    select.t-input { padding-right: 6px; }
+    .t-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .t-chip { display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--panel); color: var(--dim); font-size: .82rem; font-weight: 600; cursor: pointer; transition: border-color .2s, color .2s, background .2s; }
+    .t-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--cyan)); opacity: .35; transition: opacity .2s; }
+    .t-chip:hover { color: var(--text); }
+    .t-chip.on, .t-chip[aria-pressed="true"] { color: var(--text); border-color: var(--c, var(--cyan)); background: color-mix(in srgb, var(--c, var(--cyan)) 13%, var(--panel)); }
+    .t-chip.on i, .t-chip[aria-pressed="true"] i { opacity: 1; box-shadow: 0 0 8px var(--c, var(--cyan)); }
+    .av { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: .66rem; font-weight: 700; color: #06101f; background: var(--c, var(--cyan)); flex: none; }
+    .t-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .t-count { font-size: .8rem; color: var(--faint); margin-left: auto; }
+    .diag { margin: 18px 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); font-size: .88rem; color: var(--dim); }
+    .diag summary { cursor: pointer; font-weight: 600; color: var(--text); }
+    .diag code { font-family: var(--font-mono); font-size: .8rem; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
+    .lg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; background: var(--c); box-shadow: 0 0 8px var(--c); }
+
+    /* timeline */
+    .tl-controls, .map-controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-bottom: 14px; }
+    .tl-controls .t-input, .map-controls .t-input { width: min(260px, 100%); }
+    .tl-wrap { border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--panel) 92%, transparent); overflow: hidden; }
+    .tl-scroll { overflow-x: auto; cursor: grab; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+    .tl-scroll.drag { cursor: grabbing; user-select: none; }
+    .tl-canvas { position: relative; min-height: 160px; padding-bottom: 12px; }
+    .tl-pre { position: absolute; left: 0; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, transparent 0 10px, color-mix(in srgb, var(--violet) 5%, transparent) 10px 20px); pointer-events: none; }
+    .tl-tick { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line); pointer-events: none; }
+    .tl-tick span { position: absolute; top: 6px; left: 6px; font-family: var(--font-mono); font-size: .72rem; color: var(--faint); }
+    .tl-zero { position: absolute; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--cyan), var(--violet)); box-shadow: 0 0 16px var(--cyan); pointer-events: none; z-index: 2; }
+    .tl-zero span { position: absolute; top: 24px; left: 8px; white-space: nowrap; font-size: .72rem; font-weight: 700; color: var(--cyan); }
+    .tl-lanes { position: relative; padding-top: 48px; }
+    .tl-lane { position: relative; border-top: 1px dashed var(--line); }
+    .tl-lane-name { position: sticky; left: 10px; display: inline-block; margin: 6px 0 0 10px; padding: 1px 10px; font-size: .72rem; font-weight: 700; color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--panel) 85%, transparent); z-index: 3; }
+    .tl-ev { position: absolute; display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: var(--text); font: inherit; font-size: .78rem; cursor: pointer; white-space: nowrap; transform: translateX(-5px); max-width: 210px; z-index: 1; }
+    .tl-ev i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent); flex: none; transition: transform .2s var(--ease); }
+    .tl-ev span { overflow: hidden; text-overflow: ellipsis; padding: 1px 6px; border-radius: 6px; background: color-mix(in srgb, var(--panel) 80%, transparent); }
+    .tl-ev:hover i, .tl-ev.sel i { transform: scale(1.5); }
+    .tl-ev.sel span { background: color-mix(in srgb, var(--c) 22%, var(--panel)); box-shadow: 0 0 0 1px var(--c); }
+    .tl-range { position: absolute; height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--c) 55%, transparent); transform: translateY(8px); }
+    .tl-card { margin-top: 14px; padding: 14px 18px; border: 1px solid var(--line); border-left: 3px solid var(--c, var(--cyan)); border-radius: 12px; background: var(--panel); animation: view-in .3s var(--ease); }
+    .tl-card h3 { margin: 8px 0 4px; font-family: var(--font-display); }
+    .tl-card p { margin: 6px 0; color: var(--dim); }
+    .tl-card-top { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .tl-nav { margin-left: auto; display: inline-flex; gap: 6px; }
+    .tl-hint { margin-top: 14px; padding: 12px 16px; border: 1px dashed var(--line-2); border-radius: 12px; color: var(--faint); font-size: .88rem; }
+    .tl-list { list-style: none; margin: 18px 0 0; padding: 0; }
+    .tl-year { margin: 16px 0 4px; font-family: var(--font-mono); font-size: .8rem; color: var(--cyan); }
+    .tl-item { display: flex; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-left: 2px solid var(--line); background: transparent; color: var(--text); text-align: left; font: inherit; cursor: pointer; border-radius: 0 8px 8px 0; transition: background .2s, border-color .2s; }
+    .tl-item i { width: 9px; height: 9px; margin-top: 6px; border-radius: 50%; background: var(--c); flex: none; }
+    .tl-item small { display: block; color: var(--dim); font-size: .82rem; }
+    .tl-item:hover, .tl-item.sel { background: var(--panel-2); border-left-color: var(--c); }
+
+    /* compare */
+    .cmp-pick { margin-bottom: 18px; }
+    .cmp-top { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 18px; margin-bottom: 18px; align-items: start; }
+    .radar { width: 100%; height: auto; }
+    .rd-grid { fill: none; stroke: var(--line-2); stroke-width: 1; }
+    .rd-lab { fill: var(--dim); font-size: 10.5px; }
+    .cmp-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; font-size: .8rem; color: var(--dim); }
+    .cmp-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+    .cmp-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .cmp-s { padding: 12px 14px; border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 10px; background: var(--panel); }
+    .cmp-s p { margin: 6px 0 0; font-size: .86rem; color: var(--dim); display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
+    .cmp-table { min-width: 560px; }
+    .cmp-table th:first-child { position: sticky; left: 0; background: var(--panel-2); z-index: 1; min-width: 130px; font-weight: 600; }
+    .cmp-table thead th { vertical-align: bottom; }
+    .cmp-table thead th a { display: inline-flex; gap: 8px; align-items: center; color: var(--text); }
+    .cmp-sec th { background: color-mix(in srgb, var(--cyan) 8%, var(--panel-2)) !important; color: var(--cyan); font-size: .78rem; }
+    .cmp-table tr.diff td { background: color-mix(in srgb, var(--violet) 7%, transparent); }
+    .cmp-table td { min-width: 150px; }
+    .cmp-matrix { min-width: 0; width: auto; }
+    .cmp-matrix td { text-align: center; font-family: var(--font-mono); }
+    .cmp-h { margin: 22px 0 8px; font-family: var(--font-display); }
+
+    /* gate map */
+    .map-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+    .map-box { aspect-ratio: 1000 / 397; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--cyan) 7%, var(--panel)), var(--panel) 70%); }
+    #mapSvg { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+    #mapSvg.drag { cursor: grabbing; }
+    .m-grid { fill: none; stroke: var(--line); stroke-width: .6; stroke-dasharray: 2 5; }
+    .m-land { fill: none; stroke: var(--map-land); stroke-width: 3.3; stroke-linecap: round; }
+    .gm { cursor: pointer; }
+    .gk { transform: scale(var(--k, 1)); }
+    .gm .hit { fill: transparent; }
+    .gm .core { stroke-width: 1.6; filter: drop-shadow(0 0 4px currentColor); transition: r .2s; }
+    .gm:hover .core, .gm.sel .core { r: 6; }
+    .gm .ring { fill: none; stroke-width: 1.4; transform-origin: 0 0; animation: gping 2.6s ease-out infinite; }
+    .gm.unstable .ring { animation-duration: 1.1s; }
+    .gm.closed .ring { animation: none; opacity: .0; }
+    .gm .lbl { fill: var(--text); font-size: 11px; font-weight: 700; paint-order: stroke; stroke: var(--panel); stroke-width: 3px; pointer-events: none; }
+    @keyframes gping { from { transform: scale(.35); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+    .map-side { display: flex; flex-direction: column; gap: 10px; max-height: 560px; }
+    .map-side .tl-card, .map-side .tl-hint { margin-top: 0; }
+    .map-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); min-height: 120px; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+    .map-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--text); text-align: left; font: inherit; cursor: pointer; }
+    .map-item i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+    .map-item span { flex: 1; min-width: 0; }
+    .map-item b { display: block; font-size: .88rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .map-item small { color: var(--faint); font-size: .74rem; }
+    .map-item em { font-style: normal; font-family: var(--font-mono); font-size: .74rem; color: var(--dim); }
+    .map-item:hover, .map-item.sel { background: var(--panel-2); }
+
+    /* reading paths */
+    .ring { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; font-family: var(--font-mono); font-size: .76rem; color: var(--text); background: radial-gradient(closest-side, var(--panel) 76%, transparent 78% 100%), conic-gradient(var(--cyan) calc(var(--p) * 1%), var(--line) 0); flex: none; }
+    .path-card small { color: var(--faint); }
+    .path-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 8px; }
+    .path-head { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+    .path-head > div { flex: 1; }
+    .path-steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+    .path-steps li { display: grid; grid-template-columns: 34px 1fr auto auto; gap: 4px 12px; align-items: center; padding: 10px 14px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+    .path-steps li.seen { border-color: color-mix(in srgb, var(--cyan) 35%, var(--line)); }
+    .path-steps li p { grid-column: 2 / -1; margin: 0; color: var(--dim); font-size: .86rem; }
+    .path-steps a { color: var(--text); }
+    .path-steps .cat { font-size: .76rem; color: var(--faint); }
+    .path-steps small { font-family: var(--font-mono); font-size: .74rem; color: var(--faint); min-width: 54px; text-align: right; }
+    .path-n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line-2); font-size: .78rem; color: var(--dim); }
+    .path-steps li.seen .path-n { background: var(--cyan); border-color: var(--cyan); color: #06101f; }
+    .path-bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 0 0 16px; padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--cyan) 35%, var(--line)); border-radius: 10px; background: color-mix(in srgb, var(--cyan) 7%, transparent); font-size: .86rem; }
+    .path-prog { flex: 1 1 100px; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+    .path-prog i { display: block; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--violet)); }
+    .path-nav { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+    .grp-body a.seen::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); opacity: .55; flex: none; }
+
+    /* powerscale */
+    .pw-tabs { margin-bottom: 16px; }
+    .pw-pick { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+    .pw-pick select { flex: 1 1 180px; }
+    .pw-head { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; margin-bottom: 12px; }
+    .pw-fighter { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+    .pw-fighter b { font-family: var(--font-display); font-size: 1.1rem; flex-basis: 100%; }
+    .pw-fighter.a { border-top: 3px solid var(--cyan); } .pw-fighter.b { border-top: 3px solid var(--c-chr); }
+    .pw-rate { margin-left: auto; font-family: var(--font-mono); font-size: 1.4rem; color: var(--text); }
+    .pw-vs { font-family: var(--font-display); font-weight: 700; color: var(--faint); }
+    .pw-gauge { display: flex; height: 36px; border-radius: 999px; overflow: hidden; border: 1px solid var(--line-2); }
+    .pw-gauge i { display: flex; align-items: center; font-style: normal; transition: width .9s var(--ease); min-width: 0; overflow: hidden; }
+    .pw-gauge .a { background: linear-gradient(90deg, var(--cyan), color-mix(in srgb, var(--cyan) 55%, var(--violet))); color: #06101f; justify-content: flex-start; padding-left: 14px; }
+    .pw-gauge .b { background: linear-gradient(90deg, color-mix(in srgb, var(--violet) 55%, var(--c-chr)), var(--c-chr)); color: #fff; justify-content: flex-end; padding-right: 14px; }
+    .pw-gauge span { font-family: var(--font-mono); font-weight: 700; }
+    .pw-verdict { margin: 12px 0 18px; font-family: var(--font-display); font-size: 1.15rem; text-align: center; }
+    .pw-verdict small { font-family: var(--font-body); color: var(--faint); font-size: .85rem; }
+    .pw-rows { display: grid; gap: 8px; }
+    .pw-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(120px, 200px) minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); font-size: .86rem; }
+    .pw-val.b { text-align: right; } .pw-val { color: var(--dim); }
+    .pw-mid { display: grid; gap: 5px; text-align: center; font-size: .78rem; color: var(--faint); }
+    .pw-bar { position: relative; display: flex; height: 6px; border-radius: 3px; background: var(--line); }
+    .pw-bar::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--faint); }
+    .pw-bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; transition: width .6s var(--ease); }
+    .pw-bar .a { right: 50%; background: var(--cyan); } .pw-bar .b { left: 50%; background: var(--c-chr); }
+    .pw-notes { margin: 16px 0 0; padding-left: 18px; color: var(--dim); font-size: .88rem; }
+    .pw-extra { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; font-size: .86rem; color: var(--dim); }
+    .pw-board { display: grid; gap: 8px; }
+    .pw-line { display: grid; grid-template-columns: 30px minmax(120px, 1.2fr) minmax(80px, 2fr) 44px 42px auto; gap: 10px; align-items: center; width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: border-color .2s; }
+    .pw-line:hover { border-color: var(--cyan); }
+    .pw-pos { font-family: var(--font-mono); color: var(--faint); } .pw-name small { margin-left: 8px; color: var(--faint); }
+    .pw-meter { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; } .pw-meter i { display: block; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--violet)); }
+    .pw-num { font-family: var(--font-mono); text-align: right; } .pw-tier { font-family: var(--font-mono); font-size: .76rem; color: var(--dim); }
+    .pw-edit { min-width: 900px; font-size: .82rem; } .pw-edit select, .pw-edit input { max-width: 140px; padding: 4px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); font: inherit; font-size: .78rem; }
+    .pw-export textarea { width: 100%; min-height: 180px; margin: 14px 0 8px; padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); font-family: var(--font-mono); font-size: .78rem; }
+    .pw-how p { max-width: 80ch; color: var(--dim); }
+    .src-edit { color: var(--cyan); border-color: color-mix(in srgb, var(--cyan) 45%, var(--line)); }
+    .src-json { color: var(--violet); } .src-rank { color: var(--c-tech); } .src-none { color: var(--faint); }
+
+    @media (max-width: 1180px) { .map-layout { grid-template-columns: 1fr; } .map-side { max-height: none; } .map-list { max-height: 260px; } }
+    @media (max-width: 760px) {
+      .cmp-top { grid-template-columns: 1fr; }
+      .pw-head { grid-template-columns: 1fr; } .pw-vs { text-align: center; }
+      .pw-row { grid-template-columns: 1fr; text-align: center; } .pw-val.b { text-align: center; }
+      .pw-line { grid-template-columns: 24px 1fr 44px; } .pw-meter, .pw-tier, .pw-line .badge { display: none; }
+      .pw-extra { grid-template-columns: 1fr; }
+      .path-steps li { grid-template-columns: 34px 1fr; } .path-steps .cat, .path-steps small { display: none; }
+    }
+
     /* ---------- Responsive ---------- */
     @media (max-width: 1180px) {
       .layout { grid-template-columns: 260px minmax(0, 1fr); }
@@ -653,7 +839,7 @@
       activeFile: "", activeCat: "", query: "",
       collapsed: new Set(), view: {}, token: 0,
       indexDone: 0, indexTotal: 0,
-      stopGate: null, spy: null, onScroll: null, selRes: -1, trans: new Set(), clang: {},
+      stopGate: null, spy: null, onScroll: null, selRes: -1, trans: new Set(), clang: {}, activeTool: "", toolClick: null, toolInput: null, toolCleanup: null, data: {}, dataP: null, visited: new Set(), activePath: "", psEdits: {}, tl: null, map: null, cmp: { sel: [] }, pw: { tab: "duel", a: "", b: "" },
       lang: (() => { try { const l = localStorage.getItem("pz:lang"); if (l === "id" || l === "en") return l; } catch (e) {} return /^id\b/i.test(navigator.language || "") ? "id" : "en"; })()
     };
     const $ = (id) => document.getElementById(id);
@@ -919,12 +1105,13 @@
     /* ================= Navigation ================= */
     function buildNav() {
       $("topNav").innerHTML = `<a href="#home" data-nav="">${esc(t("home"))}</a>` +
-        SECTIONS.map((s) => `<a href="#category=${enc(s.id)}" data-nav="${esc(s.id)}">${esc(secShort(s.id))}</a>`).join("");
+        SECTIONS.map((s) => `<a href="#category=${enc(s.id)}" data-nav="${esc(s.id)}">${esc(secShort(s.id))}</a>`).join("") +
+        `<a href="#tools" data-nav="@tools">${esc(L("Tools", "Alat"))}</a>`;
     }
     function updateNav() {
       document.querySelectorAll("#topNav a").forEach((a) => {
         const c = a.dataset.nav;
-        const on = !S.activeFile && c === S.activeCat;
+        const on = S.activeTool ? c === "@tools" : !S.activeFile && c === S.activeCat;
         if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
       });
     }
@@ -946,11 +1133,11 @@
           </div>
           <div class="grp-body"><ul>${items.map((f) => {
             const dup = S.dupTitles.has(cleanTitle(f).toLowerCase());
-            return `<li><a href="#file=${enc(f)}" class="${f === S.activeFile ? "active" : ""}"><span>${esc(cleanTitle(f))}</span>${dup ? `<span class="tag">${isTxt(f) ? "txt" : "md"}</span>` : ""}</a></li>`;
+            return `<li><a href="#file=${enc(f)}" class="${f === S.activeFile ? "active" : ""}${S.visited.has(f) ? " seen" : ""}"><span>${esc(cleanTitle(f))}</span>${dup ? `<span class="tag">${isTxt(f) ? "txt" : "md"}</span>` : ""}</a></li>`;
           }).join("")}</ul></div>
         </section>`;
       }
-      sidebar.innerHTML = html || `<div class="side-empty">${esc(t("noMatch", { q: S.query }))}</div>`;
+      sidebar.innerHTML = (q ? "" : toolsBlock()) + (html || `<div class="side-empty">${esc(t("noMatch", { q: S.query }))}</div>`);
       const act = sidebar.querySelector("a.active");
       if (act && !renderSidebar.noScroll) act.scrollIntoView({ block: "nearest" });
     }
@@ -959,6 +1146,7 @@
       if (S.stopGate) { S.stopGate(); S.stopGate = null; }
       if (S.spy) { S.spy.disconnect(); S.spy = null; }
       if (S.onScroll) { window.removeEventListener("scroll", S.onScroll); S.onScroll = null; }
+      if (S.toolCleanup) { S.toolCleanup(); S.toolCleanup = null; }
       $("progress").classList.remove("on");
     }
     function setView(html) {
@@ -970,6 +1158,9 @@
       document.body.classList.remove("drawer-open");
       closeResults();
       const h = location.hash;
+      S.activeTool = "";
+      const toolFn = toolRoute(h);
+      if (toolFn) return toolFn();
       if (h.startsWith("#file=")) {
         const f = findFile(decodeURIComponent(h.slice(6)));
         if (f) return renderArticle(f);
@@ -1035,6 +1226,7 @@
       window.scrollTo(0, 0);
       countUp();
       const cv = $("gate"); if (cv) S.stopGate = startGate(cv);
+      homeTools();
     }
 
     function countUp() {
@@ -1221,6 +1413,7 @@
       if (token !== S.token) return;
 
       const plain = isTxt(file);
+      markVisited(file);
       const note = eff === "id"
         ? `<div class="tr-note"><span>${esc(t("trNote"))}</span><button class="btn small" type="button" data-clang="en">${esc(t("trBack"))}</button></div>`
         : (S.lang === "id" && !hasTr ? `<div class="tr-note plain"><span>${esc(t("noTrNote"))}</span></div>` : "");
@@ -1251,7 +1444,7 @@
               <button class="btn small" type="button" data-copy>${esc(t("copyLink"))}</button>
             </div>
           </header>
-          ${note}
+          ${pathBar(file)}${note}
           <div id="tocInline"></div>
           <div class="content-body" id="body">${body}</div>
           ${commentsShell()}
@@ -1702,6 +1895,7 @@
       applyStatic(); buildNav(); updateNav(); closeResults();
       if (!S.files.length) return;
       if (S.activeFile) renderArticle(S.activeFile, true);
+      else if (S.activeTool) route();
       else if (S.activeCat) { renderCategory.keepScroll = true; renderCategory(S.activeCat); renderCategory.keepScroll = false; }
       else renderHome();
     }
@@ -1805,17 +1999,1048 @@
       top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
     }
 
+    /* ================= World map data (dot-matrix land mask, countries, cities) ================= */
+    const GEO = {"mask":"e1,d,2,3,1,d,1,1,8f,4,1,8,1,19,11,6,20,4,4a,1,4,1,1,1,5,4,2,1b,11,2,2,1,6b,1,2,2,1,1,3,2,2,2,f,14,28,3,e,1,1,8,c,2,2f,4,b,1,12,12,25,2,e,c,3e,3,1,7,2,2,3,8,9,10,26,2,6,2,1,3,1,17,6,5,18,a,5,1,1,1,4,9,2,2,3,3,1,5,7,10,15,5,13,2,1,2b,5,1,4,1,6,19,4,3,2,5,1,2,4,4,6,b,18,c,2,1,2,41,1,4,1,29,6,3,1,2,4,9,6,1,1,3,d,b,3,46,a,23,2,1,1,1,4,3,7,6,9,3,d,5,1,7,1,46,8,24,8,3,b,4,18,6,2,46,1,6,a,8,3,18,8,4,2,1,23,6,2,1,3,3e,4,2,12,2,a,15,7,8,1c,1,8,2,4,3a,9,2,13,1,d,16,6,8,1b,1,6,1,1,1,4,3a,9,3,20,1,1,18,1,b,18,2,2,1,4,42,8,2,24,17,2,b,17,1,1,4,1,46,6,1,25,1,1,1d,4,1,1c,46,1,1,2f,1c,3,4,18,48,30,1e,1,1,1d,10,4,5,3,2a,31,1b,2,1,1f,5,1,1,2,6,6,4,1,2b,3,2,2d,1b,1e,7,2,1,1,2,2,4,3,1,3,3,2,27,5,1,2f,19,20,5,4,1,5,1,2,c,2,21,1,3,6,1,30,17,22,4,6,2,3,1,1,c,2,20,3,2,37,17,26,5,d,2a,3,2,3,2,33,14,23,9,d,2a,5,2,37,12,23,d,2,2,5,2c,4,1,38,1,1,b,2,2,24,1d,1,24,3e,9,7,1,22,17,1,6,2,23,40,6,8,1,21,18,1,7,4,1f,42,5,29,1a,1,a,5,19,1,1,42,4,9,1,1f,1a,2,a,5,a,1,b,46,5,3,1,5,2,1d,1b,1,9,7,7,3,7,4c,7,5,1,4,1,19,1b,2,7,9,5,5,6,7,1,46,1,1,3,24,1c,1,5,b,3,7,1,1,5,6,1,49,4,22,1d,1,2,d,3,9,6,5,2,4b,1,22,1e,3,1,c,2,9,1,1,4,7,1,4a,1,4,7,18,20,d,2,9,1,2,1,6,1,1,1,4d,1,1,9,17,20,f,1,8,1,b,2,4e,a,1,1,16,6,1,16,1a,1,7,1,3,1,4e,d,1e,14,18,1,1,2,5,2,52,e,1e,12,1a,3,4,3,51,f,1e,10,1d,2,3,4,51,12,1b,10,1d,2,3,3,2,1,5,1,1,2,45,16,19,e,1f,2,4,1,8,6,4,1,3e,17,18,d,22,1,f,6,2,1,3e,17,18,d,23,2,c,3,1,1,5,1,3d,15,19,d,36,1,42,14,1a,d,2e,1,4,1,46,13,19,e,4,1,26,1,1,3,3,1,47,12,19,e,3,2,25,7,2,2,48,f,1a,c,4,3,24,c,48,f,1a,b,5,2,24,e,47,e,1c,b,4,2,21,12,46,c,1e,b,4,2,21,13,45,b,1f,9,29,14,43,c,20,8,29,14,43,b,22,6,2a,14,43,a,23,6,2b,6,2,a,44,9,24,2,2f,2,9,7,44,7,63,5,44,8,63,2,1,1,d,2,36,6,76,1,37,5,69,1,c,1,38,4,75,2,39,3,75,2,39,5,af,4,b0,4,3,2,ac,3,1e4","cols":180,"rows":72,"latTop":84,"latBot":-58,"step":2,"lon0":-179,"countries":[["Fiji",-17.94,177.98,["Republic of Fiji","FJI","FJ"]],["Tanzania",-6.26,34.75,["United Republic of Tanzania","Tanz.","TZA","TZ"]],["W. Sahara",24.29,-12.14,["Western Sahara","W. Sah.","Sahrawi Arab Democratic Republic","ESH","EH"]],["Canada",57.75,-101.57,["Can.","CAN","CA"]],["United States of America",39.5,-99.06,["United States","U.S.A.","USA","US"]],["Kazakhstan",48.19,67.28,["Kaz.","Republic of Kazakhstan","KAZ","KZ"]],["Uzbekistan",41.75,63.2,["Uzb.","Republic of Uzbekistan","UZB","UZ"]],["Papua New Guinea",-6.65,144.33,["P.N.G.","Independent State of Papua New Guinea","PNG","PG"]],["Indonesia",-0.25,114.02,["Indo.","Republic of Indonesia","IDN","ID"]],["Argentina",-35.22,-65.15,["Arg.","Argentine Republic","ARG","AR"]],["Chile",-37.34,-71.67,["Republic of Chile","CHL","CL"]],["Dem. Rep. Congo",-2.85,23.58,["Democratic Republic of the Congo","D.R.C.","COD","CD"]],["Somalia",4.75,45.73,["Som.","Federal Republic of Somalia","SOM","SO"]],["Kenya",0.6,37.79,["Ken.","Republic of Kenya","KEN","KE"]],["Sudan",15.99,29.86,["Republic of the Sudan","SDN","SD"]],["Chad",15.33,18.58,["Republic of Chad","TCD","TD"]],["Haiti",18.9,-72.66,["Republic of Haiti","HTI","HT"]],["Dominican Rep.",18.88,-70.46,["Dominican Republic","Dom. Rep.","DOM","DO"]],["Russia",61.69,99.22,["Russian Federation","Rus.","RUS","RU"]],["Bahamas",24.46,-77.92,["The Bahamas","Bhs.","Commonwealth of the Bahamas","BHS","BS"]],["Falkland Is.",-51.71,-59.42,["Falkland Islands / Malvinas","Falkland Islands","Flk. Is.","FLK","FK"]],["Norway",64.54,14.24,["Nor.","Kingdom of Norway"]],["Greenland",74.77,-41.5,["Grlnd.","GRL","GL"]],["Fr. S. Antarctic Lands",-49.31,69.53,["French Southern and Antarctic Lands","Fr. S.A.L.","Territory of the French Southern and Antarctic Lands","Fr. S. and Antarctic Lands","ATF","TF"]],["Timor-Leste",-8.77,125.97,["East Timor","T.L.","Democratic Republic of Timor-Leste","TLS","TL"]],["South Africa",-28.95,25.05,["S.Af.","Republic of South Africa","ZAF","ZA"]],["Lesotho",-29.63,28.17,["Les.","Kingdom of Lesotho","LSO","LS"]],["Mexico",23.94,-102.58,["Mex.","United Mexican States","MEX","MX"]],["Uruguay",-32.78,-56.0,["Ury.","Oriental Republic of Uruguay","URY","UY"]],["Brazil",-10.81,-53.05,["Federative Republic of Brazil","BRA","BR"]],["Bolivia",-16.73,-64.64,["Plurinational State of Bolivia","BOL","BO"]],["Peru",-9.19,-74.39,["Republic of Peru","PER","PE"]],["Colombia",3.93,-73.08,["Col.","Republic of Colombia","COL","CO"]],["Panama",8.53,-80.11,["Pan.","Republic of Panama","PAN","PA"]],["Costa Rica",9.97,-84.18,["C.R.","Republic of Costa Rica","CRI","CR"]],["Nicaragua",12.85,-85.02,["Nic.","Republic of Nicaragua","NIC","NI"]],["Honduras",14.82,-86.59,["Hond.","Republic of Honduras","HND","HN"]],["El Salvador",13.73,-88.87,["El. S.","Republic of El Salvador","SLV","SV"]],["Guatemala",15.7,-90.37,["Guat.","Republic of Guatemala","GTM","GT"]],["Belize",17.2,-88.7,["BLZ","BZ"]],["Venezuela",7.16,-66.16,["Ven.","Bolivarian Republic of Venezuela","VEN","VE"]],["Guyana",4.79,-58.97,["Guy.","Co-operative Republic of Guyana","GUY","GY"]],["Suriname",4.12,-55.91,["Sur.","Republic of Suriname","SUR","SR"]],["France",46.61,2.34,["Fr.","French Republic"]],["Ecuador",-1.45,-78.38,["Ecu.","Republic of Ecuador","ECU","EC"]],["Puerto Rico",18.3,-66.44,["P.R.","Commonwealth of Puerto Rico","PRI","PR"]],["Jamaica",18.14,-77.32,["Jam.","JAM","JM"]],["Cuba",21.63,-78.96,["Republic of Cuba","CUB","CU"]],["Zimbabwe",-18.91,29.79,["Zimb.","Republic of Zimbabwe","ZWE","ZW"]],["Botswana",-22.1,23.77,["Bwa.","Republic of Botswana","BWA","BW"]],["Namibia",-22.1,17.16,["Nam.","Republic of Namibia","NAM","NA"]],["Senegal",14.35,-14.51,["Sen.","Republic of Senegal","SEN","SN"]],["Mali",17.27,-3.54,["Republic of Mali","MLI","ML"]],["Mauritania",20.21,-10.33,["Mrt.","Islamic Republic of Mauritania","MRT","MR"]],["Benin",9.65,2.34,["Republic of Benin","BEN","BJ"]],["Niger",17.35,9.32,["Republic of Niger","NER","NE"]],["Nigeria",9.55,8.0,["Federal Republic of Nigeria","NGA","NG"]],["Cameroon",5.66,12.61,["Cam.","Republic of Cameroon","CMR","CM"]],["Togo",8.44,1.0,["Togolese Republic","TGO","TG"]],["Ghana",7.93,-1.24,["Republic of Ghana","GHA","GH"]],["Côte d'Ivoire",7.55,-5.61,["Ivory Coast","I.C.","Republic of Ivory Coast","CIV","CI"]],["Guinea",10.45,-11.06,["Gin.","Republic of Guinea","GIN","GN"]],["Guinea-Bissau",12.02,-15.11,["GnB.","Republic of Guinea-Bissau","GNB","GW"]],["Liberia",6.43,-9.41,["Republic of Liberia","LBR","LR"]],["Sierra Leone",8.53,-11.8,["S.L.","Republic of Sierra Leone","SLE","SL"]],["Burkina Faso",12.31,-1.78,["B.F.","BFA","BF"]],["Central African Rep.",6.54,20.37,["Central African Republic","C.A.R.","CAF","CF"]],["Congo",-0.84,15.13,["Republic of the Congo","Rep. Congo","COG","CG"]],["Gabon",-0.65,11.69,["Gabonese Republic","GAB","GA"]],["Eq. Guinea",1.65,10.37,["Equatorial Guinea","Eq. G.","Republic of Equatorial Guinea","GNQ","GQ"]],["Zambia",-13.4,27.73,["Republic of Zambia","ZMB","ZM"]],["Malawi",-13.17,34.19,["Mal.","Republic of Malawi","MWI","MW"]],["Mozambique",-17.23,35.47,["Moz.","Republic of Mozambique","MOZ","MZ"]],["eSwatini",-26.49,31.4,["Kingdom of eSwatini","eSw.","Eswatini","SWZ","SZ"]],["Angola",-12.29,17.5,["Ang.","People's Republic of Angola","AGO","AO"]],["Burundi",-3.38,29.91,["Bur.","Republic of Burundi","BDI","BI"]],["Israel",31.48,35.0,["Isr.","State of Israel","ISR","IL"]],["Lebanon",33.87,35.79,["Leb.","Lebanese Republic","LBN","LB"]],["Madagascar",-19.36,46.69,["Mad.","Republic of Madagascar","MDG","MG"]],["Palestine",32.13,35.3,["Pal.","West Bank and Gaza","PSE","PS"]],["Gambia",13.48,-15.43,["The Gambia","Republic of the Gambia","GMB","GM"]],["Tunisia",34.17,9.53,["Tun.","Republic of Tunisia","TUN","TN"]],["Algeria",28.19,2.6,["Alg.","People's Democratic Republic of Algeria","DZA","DZ"]],["Jordan",31.25,36.78,["Jord.","Hashemite Kingdom of Jordan","JOR","JO"]],["United Arab Emirates",23.87,54.21,["U.A.E.","ARE","AE"]],["Qatar",25.32,51.18,["State of Qatar","QAT","QA"]],["Kuwait",29.31,47.6,["Kwt.","State of Kuwait","KWT","KW"]],["Iraq",33.04,43.76,["Republic of Iraq","IRQ","IQ"]],["Oman",20.58,56.1,["Sultanate of Oman","OMN","OM"]],["Vanuatu",-15.16,166.9,["Van.","Republic of Vanuatu","VUT","VU"]],["Cambodia",12.68,104.88,["Camb.","Kingdom of Cambodia","KHM","KH"]],["Thailand",15.02,101.01,["Thai.","Kingdom of Thailand","THA","TH"]],["Laos",18.44,103.75,["Lao PDR","Lao People's Democratic Republic","LAO","LA"]],["Myanmar",21.02,96.51,["Myan.","Republic of the Union of Myanmar","MMR","MM"]],["Vietnam",16.66,106.29,["Viet.","Socialist Republic of Vietnam","VNM","VN"]],["North Korea",40.14,127.17,["Dem. Rep. Korea","N.K.","Democratic People's Republic of Korea","PRK","KP"]],["South Korea",36.43,127.82,["Republic of Korea","S.K.","KOR","KR"]],["Mongolia",46.82,102.95,["Mong.","MNG","MN"]],["India",22.93,79.59,["Republic of India","IND","IN"]],["Bangladesh",23.84,90.27,["Bang.","People's Republic of Bangladesh","BGD","BD"]],["Bhutan",27.43,90.47,["Kingdom of Bhutan","BTN","BT"]],["Nepal",28.24,84.01,["NPL","NP"]],["Pakistan",29.97,69.41,["Pak.","Islamic Republic of Pakistan","PAK","PK"]],["Afghanistan",33.86,66.09,["Afg.","Islamic State of Afghanistan","AFG","AF"]],["Tajikistan",38.58,71.03,["Tjk.","Republic of Tajikistan","TJK","TJ"]],["Kyrgyzstan",41.51,74.62,["Kgz.","Kyrgyz Republic","KGZ","KG"]],["Turkmenistan",39.09,59.28,["Turkm.","TKM","TM"]],["Iran",32.52,54.29,["Islamic Republic of Iran","IRN","IR"]],["Syria",35.01,38.54,["Syrian Arab Republic","SYR","SY"]],["Armenia",40.22,45.0,["Arm.","Republic of Armenia","ARM","AM"]],["Sweden",62.81,16.6,["Swe.","Kingdom of Sweden","SWE","SE"]],["Belarus",53.51,27.98,["Bela.","Republic of Belarus","BLR","BY"]],["Ukraine",49.15,31.23,["Ukr.","UKR","UA"]],["Poland",52.15,19.31,["Pol.","Republic of Poland","POL","PL"]],["Austria",47.61,14.08,["Aust.","Republic of Austria","AUT","AT"]],["Hungary",47.2,19.36,["Hun.","Republic of Hungary","HUN","HU"]],["Moldova",47.2,28.41,["Mda.","Republic of Moldova","MDA","MD"]],["Romania",45.86,24.94,["Rom.","ROU","RO"]],["Lithuania",55.28,23.88,["Lith.","Republic of Lithuania","LTU","LT"]],["Latvia",56.81,24.83,["Lat.","Republic of Latvia","LVA","LV"]],["Estonia",58.64,25.82,["Est.","Republic of Estonia","EST","EE"]],["Germany",51.13,10.29,["Ger.","Federal Republic of Germany","DEU","DE"]],["Bulgaria",42.75,25.2,["Bulg.","Republic of Bulgaria","BGR","BG"]],["Greece",39.34,22.56,["Hellenic Republic","GRC","GR"]],["Turkey",38.99,35.39,["Tur.","Republic of Turkey","TUR","TR"]],["Albania",41.14,20.03,["Alb.","Republic of Albania","ALB","AL"]],["Croatia",45.02,16.57,["Cro.","Republic of Croatia","HRV","HR"]],["Switzerland",46.79,8.12,["Switz.","Swiss Confederation","CHE","CH"]],["Luxembourg",49.72,5.96,["Lux.","Grand Duchy of Luxembourg","LUX","LU"]],["Belgium",50.65,4.58,["Belg.","Kingdom of Belgium","BEL","BE"]],["Netherlands",52.3,5.51,["Neth.","Kingdom of the Netherlands","NLD","NL"]],["Portugal",39.63,-8.06,["Port.","Portuguese Republic","PRT","PT"]],["Spain",40.35,-3.62,["Sp.","Kingdom of Spain","ESP","ES"]],["Ireland",53.18,-8.01,["Ire.","IRL","IE"]],["New Caledonia",-21.26,165.53,["New C.","NCL","NC"]],["Solomon Is.",-7.89,159.1,["Solomon Islands","S. Is.","SLB","SB"]],["New Zealand",-43.99,170.51,["N.Z.","NZL","NZ"]],["Australia",-25.56,134.38,["Auz.","Commonwealth of Australia","AUS","AU"]],["Sri Lanka",7.7,80.67,["Sri L.","Democratic Socialist Republic of Sri Lanka","LKA","LK"]],["China",36.61,103.87,["People's Republic of China","CHN","CN"]],["Taiwan",23.74,120.97,["TWN","CN-TW"]],["Italy",43.47,12.22,["Italian Republic","ITA","IT"]],["Denmark",56.22,9.31,["Den.","Kingdom of Denmark","DNK","DK"]],["United Kingdom",53.88,-2.66,["U.K.","United Kingdom of Great Britain and Northern Ireland","GBR","GB"]],["Iceland",65.07,-18.76,["Republic of Iceland","ISL","IS"]],["Azerbaijan",40.28,47.68,["Aze.","Republic of Azerbaijan","AZE","AZ"]],["Georgia",42.16,43.48,["Geo.","GEO","GE"]],["Philippines",15.75,121.54,["Phil.","Republic of the Philippines","PHL","PH"]],["Malaysia",3.55,114.68,["Malay.","MYS","MY"]],["Brunei",4.71,114.89,["Brunei Darussalam","Negara Brunei Darussalam","BRN","BN"]],["Slovenia",46.13,14.94,["Slo.","Republic of Slovenia","SVN","SI"]],["Finland",64.5,26.21,["Fin.","Republic of Finland","FIN","FI"]],["Slovakia",48.73,19.51,["Svk.","Slovak Republic","SVK","SK"]],["Czechia",49.78,15.33,["Czech Republic","Cz.","CZE","CZ"]],["Eritrea",15.43,38.68,["Erit.","State of Eritrea","ERI","ER"]],["Japan",36.02,136.88,["JPN","JP"]],["Paraguay",-23.25,-58.39,["Para.","Republic of Paraguay","PRY","PY"]],["Yemen",15.91,47.54,["Yem.","Republic of Yemen","YEM","YE"]],["Saudi Arabia",24.12,44.52,["Saud.","Kingdom of Saudi Arabia","SAU","SA"]],["N. Cyprus",35.31,33.45,["Northern Cyprus","N. Cy.","Turkish Republic of Northern Cyprus"]],["Cyprus",34.84,33.03,["Cyp.","Republic of Cyprus","CYP","CY"]],["Morocco",29.89,-8.42,["Mor.","Kingdom of Morocco","MAR","MA"]],["Egypt",26.51,29.84,["Arab Republic of Egypt","EGY","EG"]],["Libya",27.0,17.97,["LBY","LY"]],["Ethiopia",8.65,39.55,["Eth.","Federal Democratic Republic of Ethiopia","ETH","ET"]],["Djibouti",11.77,42.5,["Dji.","Republic of Djibouti","DJI","DJ"]],["Somaliland",9.76,46.23,["Solnd.","Republic of Somaliland"]],["Uganda",1.3,32.36,["Uga.","Republic of Uganda","UGA","UG"]],["Rwanda",-2.01,29.92,["Rwa.","Republic of Rwanda","RWA","RW"]],["Bosnia and Herz.",44.18,17.82,["Bosnia and Herzegovina","B.H.","BIH","BA"]],["North Macedonia",41.61,21.7,["N. Mac.","Republic of North Macedonia","MKD","MK"]],["Serbia",44.23,20.82,["Republic of Serbia","Serb.","SRB","RS"]],["Montenegro",42.79,19.29,["Mont.","MNE","ME"]],["Kosovo",42.58,20.9,["Kos.","Republic of Kosovo"]],["Trinidad and Tobago",10.56,-61.29,["Tr.T.","Republic of Trinidad and Tobago","TTO","TT"]],["S. Sudan",7.29,30.2,["South Sudan","S. Sud.","Republic of South Sudan","SSD","SS"]]],"cities":[["Vatican City",41.9,12.45],["San Marino",43.94,12.44],["Vaduz",47.13,9.52],["Lobamba",-26.47,31.2],["Luxembourg",49.61,6.13],["Palikir",6.92,158.15],["Majuro",7.1,171.38],["Funafuti",-8.52,179.22],["Melekeok",7.49,134.63],["Bir Lehlou",26.12,-9.65],["Monaco",43.74,7.41],["Tarawa",1.34,173.02],["Moroni",-11.7,43.24],["Andorra",42.51,1.53],["Port-of-Spain",10.65,-61.52],["Kigali",-1.95,30.06],["Mbabane",-26.32,31.13],["Juba",4.83,31.58],["The Hague",52.08,4.27],["Ljubljana",46.06,14.51],["Bratislava",48.15,17.12],["Doha",25.29,51.53],["Podgorica",42.47,19.27],["Sri Jayawardenepura Kotte",6.9,79.95],["Baguio",16.43,120.57],["Dodoma",-6.18,35.75],["Bern",46.92,7.47],["Laayoune",27.15,-13.2],["Pristina",42.67,21.17],["Roseau",15.3,-61.39],["Djibouti",11.6,43.15],["Putrajaya",2.93,101.7],["Kyoto",35.03,135.75],["Banjul",13.45,-16.59],["Skopje",42.0,21.43],["Bridgetown",13.1,-59.62],["Porto-Novo",6.48,2.62],["Bujumbura",-3.38,29.36],["Kingstown",13.16,-61.22],["Castries",14.01,-60.99],["Basseterre",17.3,-62.72],["Port Louis",-20.17,57.5],["Saint George's",12.05,-61.74],["Manama",26.24,50.58],["Saint John's",17.12,-61.85],["Montevideo",-34.91,-56.19],["Lomé",6.13,1.22],["Tunis",36.8,10.18],["Abu Dhabi",24.47,54.37],["Ashgabat",37.95,58.38],["Lusaka",-15.41,28.28],["Harare",-17.82,31.04],["Dili",-8.56,125.58],["Port Vila",-17.73,168.32],["Tegucigalpa",14.1,-87.22],["Georgetown",6.8,-58.17],["Reykjavík",64.14,-21.94],["Port-au-Prince",18.54,-72.34],["Kampala",0.32,32.58],["Paramaribo",5.84,-55.17],["Niamey",13.52,2.11],["Dushanbe",38.56,68.77],["Asunción",-25.29,-57.63],["Managua",12.15,-86.27],["Freetown",8.47,-13.24],["Islamabad",33.69,73.08],["Kathmandu",27.72,85.31],["Bloemfontein",-29.12,26.23],["Pretoria",-25.7,28.23],["Port Moresby",-9.46,147.19],["Honiara",-9.44,159.95],["Panama City",8.97,-79.53],["Rabat",34.03,-6.84],["Chișinău",47.01,28.86],["Maputo",-25.95,32.59],["Mogadishu",2.07,45.36],["Muscat",23.59,58.38],["Colombo",6.93,79.86],["Ulaanbaatar",47.92,106.91],["Windhoek",-22.57,17.08],["Abuja",9.05,7.49],["Bissau",11.87,-15.6],["Amman",31.95,35.93],["Vilnius",54.68,25.32],["Riga",56.95,24.1],["Bishkek",42.88,74.58],["Maseru",-29.32,27.48],["Antananarivo",-18.91,47.51],["Quito",-0.21,-78.5],["San José",9.93,-84.08],["San Salvador",13.7,-89.22],["Kingston",17.98,-76.77],["N'Djamena",12.12,15.05],["Malabo",3.75,8.78],["Asmara",15.33,38.93],["Zagreb",45.8,16.0],["Tallinn",59.43,24.73],["Lilongwe",-13.98,33.78],["Guatemala City",14.62,-90.53],["Libreville",0.39,9.46],["Suva",-18.13,178.44],["Valparaíso",-33.05,-71.62],["Nouakchott",18.09,-15.98],["Bamako",12.65,-8.0],["Beirut",33.87,35.51],["Tbilisi",41.73,44.79],["Nur-Sultan",51.18,71.43],["Vientiane",17.97,102.6],["Brazzaville",-4.26,15.28],["Conakry",9.53,-13.68],["Yamoussoukro",6.82,-5.28],["Ottawa",45.42,-75.7],["Belgrade",44.82,20.47],["Bandar Seri Begawan",4.88,114.93],["Sucre",-19.04,-65.26],["Belmopan",17.25,-88.77],["Bangui",4.37,18.56],["Yaoundé",3.87,11.51],["Tirana",41.33,19.82],["Yerevan",40.18,44.51],["Baku",40.4,49.86],["Phnom Penh",11.55,104.91],["La Paz",-16.5,-68.15],["Cotonou",6.36,2.4],["Sofia",42.69,23.31],["Minsk",53.9,27.56],["Thimphu",27.47,89.64],["Gaborone",-24.65,25.91],["Canberra",-35.28,149.13],["Ouagadougou",12.37,-1.53],["Sarajevo",43.85,18.38],["Naypyidaw",19.77,96.12],["Nuku'alofa",-21.14,-175.22],["Hargeisa",9.56,44.07],["Victoria",-4.62,55.45],["São Tomé",0.34,6.73],["Apia",-13.84,-171.77],["Valletta",35.9,14.51],["Malé",4.17,73.51],["Jerusalem",31.78,35.21],["Praia",14.92,-23.52],["Nassau",25.08,-77.35],["Nicosia",35.17,33.37],["Wellington",-41.29,174.78],["Hanoi",21.04,105.85],["Ankara",39.93,32.86],["Budapest",47.5,19.08],["Sanaa",15.36,44.2],["Bucharest",44.44,26.1],["Damascus",33.5,36.3],["Lisbon",38.72,-9.15],["Khartoum",15.59,32.53],["Oslo",59.92,10.75],["Warsaw",52.23,21.01],["Pyongyang",39.02,125.75],["Dar es Salaam",-6.8,39.27],["Dublin",53.35,-6.26],["Monrovia",6.31,-10.8],["Kuala Lumpur",3.14,101.69],["Havana",23.13,-82.37],["Prague",50.09,14.42],["Kuwait City",29.37,47.98],["Santo Domingo",18.47,-69.93],["Accra",5.55,-0.22],["Tripoli",32.89,13.18],["Tel Aviv",32.08,34.77],["Helsinki",60.16,24.93],["København",55.68,12.56],["Abidjan",5.32,-4.02],["Brasília",-15.78,-47.92],["Brussels",50.84,4.33],["Dhaka",23.73,90.41],["Luanda",-8.84,13.23],["Algiers",36.77,3.05],["Yangon",16.79,96.16],["San Francisco",37.78,-122.4],["Denver",39.74,-104.99],["Houston",29.74,-95.35],["Miami",25.79,-80.23],["Atlanta",33.74,-84.37],["Chicago",41.85,-87.64],["Caracas",10.5,-66.92],["Kyiv",50.44,30.51],["Dubai",25.21,55.29],["Tashkent",41.3,69.27],["Madrid",40.4,-3.69],["Geneva",46.21,6.14],["Stockholm",59.32,18.07],["Bangkok",13.75,100.51],["Lima",-12.05,-77.05],["Dakar",14.72,-17.48],["Johannesburg",-26.17,28.03],["Amsterdam",52.35,4.91],["Casablanca",33.6,-7.62],["Seoul",37.57,127.0],["Manila",14.61,120.98],["Monterrey",25.67,-100.33],["Berlin",52.52,13.4],["Ürümqi",43.81,87.57],["Chengdu",30.67,104.07],["Ōsaka",34.69,135.5],["Kinshasa",-4.33,15.31],["New Delhi",28.6,77.2],["Bengaluru",12.97,77.56],["Athens",37.99,23.73],["Baghdad",33.34,44.39],["Addis Ababa",9.04,38.7],["Tehran",35.67,51.42],["Vancouver",49.28,-123.12],["Toronto",43.66,-79.39],["Buenos Aires",-34.61,-58.43],["Kabul",34.52,69.18],["Vienna",48.2,16.36],["Melbourne",-37.82,144.97],["Taipei",25.04,121.57],["Auckland",-36.85,174.76],["Los Angeles",34.05,-118.23],["Washington,  D.C.",38.9,-77.01],["New York",40.72,-74.0],["London",51.5,-0.12],["Istanbul",41.02,28.97],["Riyadh",24.63,46.72],["Cape Town",-33.92,18.43],["Moscow",55.75,37.61],["Mexico City",19.44,-99.13],["Lagos",6.45,3.39],["Rome",41.9,12.48],["Beijing",39.9,116.39],["Nairobi",-1.28,36.81],["Jakarta",-6.17,106.83],["Bogota",4.6,-74.09],["Cairo",30.05,31.25],["Shanghai",31.22,121.43],["Tokyo",35.69,139.75],["Mumbai",19.07,72.88],["Paris",48.86,2.35],["Santiago",-33.44,-70.65],["Kolkata",22.57,88.37],["Rio de Janeiro",-22.91,-43.21],["São Paulo",-23.56,-46.63],["Sydney",-33.87,151.21],["Singapore",1.29,103.85],["Hong Kong",22.31,114.18]]};
+    /* ================= Tools: shared ================= */
+    const L = (en, idn) => (S.lang === "id" ? idn : en);
+    const dec = (s) => { try { return decodeURIComponent(s); } catch (e) { return s; } };
+    const lsRead = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    const lsWrite = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+    const ico = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+
+    const TOOL_DEFS = [
+      { id: "timeline", en: "Timeline", idn: "Garis waktu", dEn: "Every dated event in the lore on one zoomable line.", dId: "Semua peristiwa bertanggal dalam lore, di satu garis yang bisa di-zoom.",
+        icon: ico('<path d="M3 12h18"/><path d="M7 12V8M12 12v6M17 12V7"/><circle cx="7" cy="7" r="1.5"/><circle cx="12" cy="19" r="1.5"/><circle cx="17" cy="6" r="1.5"/>') },
+      { id: "compare", en: "Compare characters", idn: "Bandingkan karakter", dEn: "Put up to four characters side by side.", dId: "Bandingkan hingga empat karakter berdampingan.",
+        icon: ico('<rect x="3" y="5" width="7" height="14" rx="1.5"/><rect x="14" y="5" width="7" height="14" rx="1.5"/><path d="M12 8v8"/>') },
+      { id: "map", en: "Gate map", idn: "Peta Gate", dEn: "Gate locations on a dot-matrix world map.", dId: "Lokasi Gate di peta dunia titik-titik.",
+        icon: ico('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>') },
+      { id: "paths", en: "Reading paths", idn: "Jalur baca", dEn: "Guided reading orders for newcomers.", dId: "Urutan baca terpandu untuk pembaca baru.",
+        icon: ico('<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>') },
+      { id: "power", en: "Powerscale", idn: "Powerscale", dEn: "Rate characters and simulate matchups.", dId: "Nilai karakter dan simulasikan duel.",
+        icon: ico('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>') }
+    ];
+    const toolName = (d) => L(d.en, d.idn), toolDesc = (d) => L(d.dEn, d.dId);
+
+    const LANES = ["World & Lore", "Factions & Organizations", "Characters", "Military, Tech & Vehicles"];
+    const CAT_VAR = { "World & Lore": "--c-lore", "Factions & Organizations": "--c-fac", "Characters": "--c-chr", "Military, Tech & Vehicles": "--c-tech" };
+    const catColor = (c) => `var(${CAT_VAR[c] || "--c-lore"})`;
+    const PAL = ["#3de0ff", "#ff6fae", "#ffb454", "#8f6bff"];
+
+    function toolsBlock() {
+      return `<section class="grp"><div class="grp-head"><a class="grp-link" href="#tools">${esc(L("Tools", "Alat"))}</a><span class="count">${TOOL_DEFS.length}</span></div>
+        <div class="grp-body"><ul>${TOOL_DEFS.map((d) => `<li><a href="#${d.id}" class="${S.activeTool === d.id ? "active" : ""}"><span>${esc(toolName(d))}</span></a></li>`).join("")}</ul></div></section>`;
+    }
+
+    function toolShell(id, title, html, railHtml) {
+      teardown(); S.token++;
+      S.activeFile = ""; S.activeCat = ""; S.activeTool = id; S.toolClick = null; S.toolInput = null;
+      document.title = `${title} | PostZero Wiki`;
+      updateNav(); renderSidebar(); hcHide();
+      setView(html); rail.innerHTML = railHtml || "";
+      window.scrollTo(0, 0);
+      return S.token;
+    }
+    const toolHead = (title, desc) => `<div class="tool-head"><div class="crumb"><a href="#home">PostZero Wiki</a> &rsaquo; <a href="#tools">${esc(L("Tools", "Alat"))}</a></div><h1>${esc(title)}</h1><p>${esc(desc)}</p></div>`;
+    const loaderHtml = (id, msg) => `<div class="state"><div class="loader"></div><span id="${id}">${esc(msg)}</span></div>`;
+    const railBox = (title, inner) => `<div class="box"><h3>${esc(title)}</h3>${inner}</div>`;
+
+    function toolRoute(h) {
+      if (h === "#tools") return renderTools;
+      if (h === "#timeline") return renderTimeline;
+      if (h.startsWith("#compare")) return () => renderCompare(h.startsWith("#compare=") ? h.slice(9).split(",").map((x) => findFile(dec(x))).filter(Boolean) : null);
+      if (h === "#map" || h.startsWith("#map=")) return () => renderMap(h.startsWith("#map=") ? dec(h.slice(5)) : "");
+      if (h === "#paths") return renderPaths;
+      if (h.startsWith("#path=")) return () => renderPath(dec(h.slice(6)));
+      if (h === "#power" || h.startsWith("#power=")) return () => renderPower(h.startsWith("#power=") ? h.slice(7).split(",").map(dec) : null);
+      return null;
+    }
+
+    function renderTools() {
+      toolShell("tools", L("Tools", "Alat"), `${toolHead(L("Tools", "Alat"), L("Interactive ways to explore the archive.", "Cara interaktif untuk menjelajahi arsip."))}
+        <div class="tool-grid">${TOOL_DEFS.map((d) => `<a class="tool-card glow" href="#${d.id}"><span class="ico">${d.icon}</span><b>${esc(toolName(d))}</b><span>${esc(toolDesc(d))}</span></a>`).join("")}</div>`, "");
+    }
+    function homeTools() {
+      const v = main.querySelector(".view"); if (!v) return;
+      v.insertAdjacentHTML("beforeend", `<section class="tool-strip"><h2>${esc(L("Explore with tools", "Jelajahi dengan alat"))}</h2>
+        <div class="tool-grid">${TOOL_DEFS.map((d) => `<a class="tool-card glow" href="#${d.id}"><span class="ico">${d.icon}</span><b>${esc(toolName(d))}</b><span>${esc(toolDesc(d))}</span></a>`).join("")}</div></section>`);
+    }
+
+    /* ---------- data helpers ---------- */
+    function loadWikiData() {
+      if (S.dataP) return S.dataP;
+      const get = (n) => fetch(RAW + "wiki-data/" + n + ".json?t=" + Math.floor(Date.now() / 300000)).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      S.dataP = Promise.all([get("timeline"), get("gates"), get("paths"), get("powerscale")]).then(([timeline, gates, paths, power]) => (S.data = { timeline, gates, paths, power }));
+      return S.dataP;
+    }
+    async function loadTexts(files, onProg) {
+      const q = files.filter((f) => !S.text.has(f));
+      let done = files.length - q.length;
+      if (onProg) onProg(done, files.length);
+      const worker = async () => {
+        while (q.length) {
+          const f = q.shift();
+          try { await getText(f, "en"); } catch (e) { S.failed.add("en:" + f); }
+          done++; if (onProg) onProg(done, files.length);
+        }
+      };
+      await Promise.all([worker(), worker(), worker(), worker()]);
+    }
+    function entitiesIn(text, except) {
+      const out = [];
+      for (const f of S.files) {
+        const ti = cleanTitle(f);
+        if (f === except || !ti.includes(" ") || ti.length < 6) continue;
+        if (text.includes(ti)) out.push(f);
+      }
+      return out;
+    }
+    function mdTables(text) {
+      const lines = text.replace(/\r\n/g, "\n").split("\n"), out = [];
+      const isRow = (l) => /^\s*\|.*\|\s*$/.test(l || "");
+      const split = (l) => l.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+      for (let i = 0; i < lines.length; i++) {
+        if (isRow(lines[i]) && /^[\s|:-]+$/.test(lines[i + 1] || "") && (lines[i + 1] || "").includes("-")) {
+          const head = split(lines[i]), rows = [];
+          let j = i + 2;
+          while (j < lines.length && isRow(lines[j])) { rows.push(split(lines[j])); j++; }
+          out.push({ head, rows, line: i });
+          i = j - 1;
+        }
+      }
+      return out;
+    }
+    const stripCode = (t) => t.replace(/^\uFEFF/, "").replace(/```[\s\S]*?```|~~~[\s\S]*?~~~/g, "");
+    const initials = (name) => name.split(/[\s(]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+
+    /* ================= Timeline ================= */
+    const MONTHS = "(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?|januari|februari|maret|mei|juni|juli|agustus|oktober|desember)";
+    const RE_LEAD = new RegExp("^(?:\\d{4}-\\d{2}(?:-\\d{2})?|(?:\\d{1,2}\\s+)?" + MONTHS + "\\.?,?\\s+\\d{4}|\\d{4}(?:\\s*[-–—]\\s*(?:\\d{4}|present|now|sekarang))?|(?:PZ|AZ|BZ|Year|Tahun)\\s*-?\\d+(?:\\s*[-–—]\\s*-?\\d+)?)", "i");
+    const MONTH_IDX = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, mei: 4, jun: 5, jul: 6, aug: 7, agu: 7, sep: 8, oct: 9, okt: 9, nov: 10, dec: 11, des: 11 };
+
+    function yearsOf(tok, zero) {
+      let m;
+      if ((m = tok.match(/^(?:PZ|AZ|Year|Tahun)\s*(-?\d+)(?:\s*[-–—]\s*(-?\d+))?/i))) return [zero + +m[1], m[2] !== undefined ? zero + +m[2] : null];
+      if ((m = tok.match(/^BZ\s*(\d+)(?:\s*[-–—]\s*(\d+))?/i))) return [zero - +m[1], m[2] ? zero - +m[2] : null];
+      const ys = tok.match(/\d{4}/g);
+      if (!ys) return null;
+      const y1 = +ys[0];
+      if (y1 < 1000 || y1 > 2999) return null;
+      let y2 = ys[1] && !/^\d{4}-\d{2}/.test(tok) ? +ys[1] : null;
+      if (/[-–—]\s*(present|now|sekarang)/i.test(tok)) y2 = new Date().getFullYear();
+      return [y1, y2];
+    }
+    function monthFrac(tok) {
+      let m = tok.match(/^\d{4}-(\d{2})/);
+      if (m) return Math.min(11, Math.max(0, +m[1] - 1)) / 12;
+      m = tok.match(new RegExp(MONTHS, "i"));
+      return m ? (MONTH_IDX[m[0].slice(0, 3).toLowerCase()] || 0) / 12 : 0;
+    }
+
+    function eventsFromText(file, text, zero) {
+      const out = [], lines = text.replace(/\r\n/g, "\n").split("\n");
+      let fence = false, head = null;
+      const push = (tok, title, body, line) => {
+        const yr = yearsOf(tok, zero); if (!yr) return;
+        title = mdClean(title).replace(/^[:：–—|\s-]+/, ""); body = mdClean(body);
+        if ((title + body).length < 6) return;
+        out.push({ y: yr[0], y2: yr[1], date: mdClean(tok), frac: monthFrac(tok), title: cutTo(title || body, 110), text: body || title, file, line });
+      };
+      const para = (i) => {   // first paragraph under a heading
+        let j = i + 1; const b = [];
+        while (j < lines.length && !lines[j].trim()) j++;
+        for (; j < lines.length && lines[j].trim() && !/^#{1,6}\s/.test(lines[j]) && b.join(" ").length < 420; j++) b.push(lines[j]);
+        return b.join(" ");
+      };
+      for (let i = 0; i < lines.length; i++) {
+        const raw = lines[i];
+        if (/^\s*(```|~~~)/.test(raw)) { fence = !fence; continue; }
+        if (fence || !raw.trim()) continue;
+        if (/^\s*\|.*\|\s*$/.test(raw)) {
+          if (/^[\s|:-]+$/.test(raw)) continue;
+          const cells = raw.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+          if (/^[\s|:-]+$/.test(lines[i + 1] || "") && (lines[i + 1] || "").includes("-")) { head = cells.map((c) => fold(mdClean(c))); continue; }
+          let di = -1;
+          for (let c = 0; c < Math.min(cells.length, 3) && di < 0; c++) {
+            const cl = mdClean(cells[c]), mm = cl.match(RE_LEAD);
+            if (cl.length <= 34 && mm && cl.slice(mm[0].length).trim().length <= 8) di = c;
+          }
+          if (di < 0) continue;
+          const rest = cells.filter((_, c) => c !== di).map(mdClean).filter(Boolean);
+          const ti = head ? head.findIndex((h, c) => c !== di && /(event|peristiwa|kejadian|title|judul|name|nama)/.test(h)) : -1;
+          const title = ti >= 0 && cells[ti] ? mdClean(cells[ti]) : rest[0] || "";
+          push(mdClean(cells[di]), title, rest.filter((x) => x !== title).join(" — "), i);
+          continue;
+        }
+        head = null;
+        let m = raw.match(/^(#{1,6})\s+(.*)$/);
+        if (m) {
+          const h = mdClean(m[2]);
+          let mm = h.match(RE_LEAD);
+          if (mm && yearsOf(mm[0], zero)) push(mm[0], h.slice(mm[0].length).replace(/^[\s:：–—-]+/, "") || h, para(i), i);
+          else if ((mm = h.match(/\((\d{4}(?:\s*[-–—]\s*\d{4})?)\)\s*$/))) push(mm[1], h.replace(mm[0], "").trim(), para(i), i);
+          continue;
+        }
+        const s = mdClean(raw.replace(/^\s*(?:[-*+]|\d+[.)])\s+/, "").replace(/^\s*>\s*/, ""));
+        const mm = s.match(RE_LEAD);
+        if (mm && yearsOf(mm[0], zero)) {
+          const rest = s.slice(mm[0].length);
+          if (/^[\s:：–—|)\]-]/.test(rest)) {
+            const t = rest.replace(/^[\s:：–—|)\]-]+/, "");
+            if (t.length >= 6) { const cut = t.search(/[.!?](\s|$)/); push(mm[0], cut > 8 && cut < 110 ? t.slice(0, cut) : t, t, i); }
+          }
+        }
+      }
+      return out;
+    }
+
+    async function buildTimeline(withAll, onProg) {
+      await loadWikiData();
+      const data = S.data.timeline || {};
+      const zero = (data.era && +data.era.zeroYear) || 2001;
+      const codex = S.files.find((f) => /timeline|chronolog/i.test(cleanTitle(f))) || "";
+      const sources = withAll ? S.files.filter((f) => categorize(f) !== "General") : codex ? [codex] : [];
+      await loadTexts(sources, onProg);
+      const evs = [], seen = new Set();
+      const diag = { codex, fromCodex: 0, fromOthers: 0, manual: 0, scanned: sources.length };
+      const add = (e) => { const k = e.y + "|" + fold(e.title).slice(0, 60); if (seen.has(k)) return false; seen.add(k); evs.push(e); return true; };
+      for (const f of sources) {
+        const text = S.text.get(f); if (!text) continue;
+        for (const e of eventsFromText(f, text, zero)) {
+          e.ents = entitiesIn(e.title + " " + e.text, f);
+          e.cat = f === codex ? (e.ents.length ? categorize(e.ents[0]) : "World & Lore") : categorize(f);
+          if (!CAT_VAR[e.cat]) e.cat = "World & Lore";
+          if (add(e)) { if (f === codex) diag.fromCodex++; else diag.fromOthers++; }
+        }
+      }
+      const catKey = { lore: "World & Lore", factions: "Factions & Organizations", characters: "Characters", tech: "Military, Tech & Vehicles" };
+      (data.events || []).forEach((m) => {
+        const yr = yearsOf(String(m.date || m.year || ""), zero); if (!yr) return;
+        const file = m.file ? findFile(m.file) || "" : "";
+        const cat = catKey[m.category] || (LANES.includes(m.category) ? m.category : file ? categorize(file) : "World & Lore");
+        if (add({ y: yr[0], y2: yr[1], date: String(m.date || m.year), frac: monthFrac(String(m.date || "")), title: m.title || "", text: m.text || m.title || "", file, ents: entitiesIn((m.title || "") + " " + (m.text || ""), file), cat: CAT_VAR[cat] ? cat : "World & Lore", manual: true })) diag.manual++;
+      });
+      evs.sort((a, b) => a.y + a.frac - (b.y + b.frac) || a.title.localeCompare(b.title));
+      evs.forEach((e, i) => { e._i = i; e._s = fold(e.title + " " + e.text + " " + e.ents.map(cleanTitle).join(" ")); });
+      return { events: evs, zero, diag };
+    }
+
+    function tlFiltered() {
+      const T = S.tl, q = fold(T.q.trim());
+      return T.events.filter((e) => T.cats.has(e.cat) && (!q || e._s.includes(q)));
+    }
+    function tlTrackHtml(evs) {
+      const T = S.tl, ppy = T.ppy, PAD = 56;
+      const x = (y) => (y - T.min) * ppy + PAD, W = Math.max(640, (T.max - T.min) * ppy + PAD * 2);
+      const step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 500].find((s) => s * ppy >= 64) || 500;
+      let ticks = "";
+      for (let y = Math.ceil(T.min / step) * step; y <= T.max; y += step) ticks += `<div class="tl-tick" style="left:${x(y)}px"><span>${y}</span></div>`;
+      let lanes = "";
+      for (const lane of LANES) {
+        const le = evs.filter((e) => e.cat === lane);
+        if (!le.length) continue;
+        const rows = [];
+        const items = le.map((e) => {
+          const left = x(e.y + e.frac), w = Math.min(210, 30 + e.title.length * 6.3);
+          let r = rows.findIndex((edge) => edge + 10 <= left);
+          if (r < 0) { r = rows.length; rows.push(0); }
+          rows[r] = left + w;
+          return `<button class="tl-ev${T.sel === e._i ? " sel" : ""}" data-i="${e._i}" style="left:${left}px;top:${34 + r * 28}px;--c:${catColor(lane)}" title="${esc(e.date + " · " + e.title)}"><i></i><span>${esc(e.title)}</span></button>` +
+            (e.y2 ? `<b class="tl-range" style="left:${left}px;width:${Math.max(6, (e.y2 - e.y) * ppy)}px;top:${42 + r * 28}px;--c:${catColor(lane)}"></b>` : "");
+        }).join("");
+        lanes += `<div class="tl-lane" style="height:${rows.length * 28 + 46}px"><span class="tl-lane-name" style="--c:${catColor(lane)}">${esc(catName(lane))}</span>${items}</div>`;
+      }
+      const zx = x(T.zero);
+      return `<div class="tl-canvas" style="width:${W}px"><div class="tl-pre" style="width:${Math.max(0, zx)}px"></div>${ticks}<div class="tl-zero" style="left:${zx}px"><span>${esc(L("Cascade Zero", "Cascade Zero"))} · ${T.zero}</span></div><div class="tl-lanes">${lanes}</div></div>`;
+    }
+    function tlDetailHtml() {
+      const e = S.tl.events[S.tl.sel];
+      if (!e) return `<div class="tl-hint">${esc(L("Select an event to read it here.", "Pilih peristiwa untuk membacanya di sini."))}</div>`;
+      return `<div class="tl-card" style="--c:${catColor(e.cat)}">
+        <div class="tl-card-top"><span class="badge">${esc(e.date)}</span><span class="badge">${esc(catName(e.cat))}</span>
+          <span class="tl-nav"><button class="btn small" type="button" data-tl-nav="-1" aria-label="${esc(L("Previous event", "Peristiwa sebelumnya"))}">&larr;</button><button class="btn small" type="button" data-tl-nav="1" aria-label="${esc(L("Next event", "Peristiwa berikutnya"))}">&rarr;</button></span></div>
+        <h3>${esc(e.title)}</h3>${e.text && e.text !== e.title ? `<p>${esc(e.text)}</p>` : ""}
+        ${e.ents.length ? `<div class="hc-chips">${e.ents.slice(0, 8).map((f) => `<a class="hc-chip rel" href="#file=${enc(f)}">${esc(cleanTitle(f))}</a>`).join("")}</div>` : ""}
+        ${e.file ? `<p class="tl-src">${esc(L("Source", "Sumber"))}: <a href="#file=${enc(e.file)}">${esc(cleanTitle(e.file))}</a></p>` : ""}</div>`;
+    }
+    function tlListHtml(evs) {
+      const T = S.tl, shown = evs.slice(0, T.limit);
+      let last = null, html = "";
+      for (const e of shown) {
+        if (e.y !== last) { html += `<li class="tl-year">${e.y}</li>`; last = e.y; }
+        html += `<li><button type="button" class="tl-item${T.sel === e._i ? " sel" : ""}" data-i="${e._i}" style="--c:${catColor(e.cat)}"><i></i><span><b>${esc(e.title)}</b>${e.text && e.text !== e.title ? `<small>${esc(cutTo(e.text, 150))}</small>` : ""}</span></button></li>`;
+      }
+      if (evs.length > shown.length) html += `<li><button type="button" class="btn small" data-tl-more>${esc(L(`Show ${Math.min(200, evs.length - shown.length)} more`, `Tampilkan ${Math.min(200, evs.length - shown.length)} lagi`))}</button></li>`;
+      return html;
+    }
+    function tlPaint() {
+      const T = S.tl, evs = tlFiltered(), sc = $("tlScroll"), left = sc ? sc.scrollLeft : 0;
+      $("tlTrackBox").innerHTML = evs.length ? tlTrackHtml(evs) : `<div class="state">${esc(L("No events match.", "Tidak ada peristiwa yang cocok."))}</div>`;
+      if (sc) sc.scrollLeft = left;
+      $("tlDetail").innerHTML = tlDetailHtml();
+      $("tlCount").textContent = L(`${evs.length} of ${T.events.length} events`, `${evs.length} dari ${T.events.length} peristiwa`);
+      $("tlList").innerHTML = tlListHtml(evs);
+    }
+    function tlZoom(factor, anchorX) {
+      const sc = $("tlScroll"), T = S.tl, cx = anchorX == null ? sc.clientWidth / 2 : anchorX;
+      const yearAt = T.min + (sc.scrollLeft + cx - 56) / T.ppy;
+      T.ppy = Math.min(600, Math.max(1.2, T.ppy * factor));
+      tlPaint();
+      sc.scrollLeft = (yearAt - T.min) * T.ppy + 56 - cx;
+    }
+    function tlFit() { const sc = $("tlScroll"), T = S.tl; T.ppy = Math.min(300, Math.max(1.2, (sc.clientWidth - 112) / Math.max(1, T.max - T.min))); tlPaint(); sc.scrollLeft = 0; }
+    function tlCenterOn(year, smooth) { const sc = $("tlScroll"), T = S.tl; sc.scrollTo({ left: Math.max(0, (year - T.min) * T.ppy + 56 - sc.clientWidth / 2), behavior: smooth && !reduceMotion ? "smooth" : "auto" }); }
+    function tlSelect(i, center) {
+      const T = S.tl; T.sel = i; tlPaint();
+      const e = T.events[i]; if (e && center) tlCenterOn(e.y + e.frac, true);
+    }
+    function tlDiagHtml(d) {
+      const none = !d.fromCodex && !d.fromOthers && !d.manual;
+      return `<details class="diag"${none ? " open" : ""}><summary>${esc(L("How the data is read", "Cara data dibaca"))}</summary>
+        <p>${esc(L(`Timeline file: ${d.codex ? cleanTitle(d.codex) : "none found"}. Events found: ${d.fromCodex} from it, ${d.fromOthers} from other articles, ${d.manual} added by hand.`,
+                   `File garis waktu: ${d.codex ? cleanTitle(d.codex) : "tidak ditemukan"}. Peristiwa ditemukan: ${d.fromCodex} dari file itu, ${d.fromOthers} dari artikel lain, ${d.manual} ditambahkan manual.`))}</p>
+        <p>${esc(L("The reader picks up list items, table rows and headings that start with a date, for example: ", "Pembaca mengambil butir daftar, baris tabel, dan judul yang diawali tanggal, misalnya: "))}<code>- 2001: The Cascade opens the first Gates</code>, <code>| 2003 | Event | Details |</code>, <code>## 2005 – Title</code>, <code>PZ 12: ...</code>.
+        ${esc(L("Extra or corrected events go in wiki-data/timeline.json.", "Peristiwa tambahan atau koreksi ditulis di wiki-data/timeline.json."))}</p></details>`;
+    }
+
+    async function renderTimeline() {
+      const token = toolShell("timeline", L("Timeline", "Garis waktu"), `${toolHead(L("Timeline", "Garis waktu"), L("Every dated event in the lore on one zoomable line.", "Semua peristiwa bertanggal dalam lore, di satu garis yang bisa di-zoom."))}${loaderHtml("tlProg", L("Reading the timeline...", "Membaca garis waktu..."))}`, "");
+      const prog = (a, b) => { const n = $("tlProg"); if (n) n.textContent = L(`Reading articles ${a}/${b}...`, `Membaca artikel ${a}/${b}...`); };
+      let res = await buildTimeline(false, prog);
+      let withAll = false;
+      if (res.diag.fromCodex + res.diag.manual < 5) { withAll = true; res = await buildTimeline(true, prog); }
+      if (token !== S.token) return;
+      const ys = res.events.map((e) => e.y2 || e.y);
+      const lo = ys.length ? Math.min(...res.events.map((e) => e.y)) : res.zero - 5, hi = ys.length ? Math.max(...ys) : res.zero + 25;
+      const near = (res.zero >= lo - 100 && res.zero <= hi + 100);
+      S.tl = { events: res.events, zero: res.zero, diag: res.diag, withAll, cats: new Set(LANES), q: "", ppy: 20, min: Math.floor((near ? Math.min(lo, res.zero) : lo) - 2), max: Math.ceil((near ? Math.max(hi, res.zero) : hi) + 2), sel: null, limit: 200 };
+      setView(`${toolHead(L("Timeline", "Garis waktu"), L("Every dated event in the lore on one zoomable line.", "Semua peristiwa bertanggal dalam lore, di satu garis yang bisa di-zoom."))}
+        <div class="tl-controls">
+          <input id="tlSearch" class="t-input" type="search" placeholder="${esc(L("Search events", "Cari peristiwa"))}" aria-label="${esc(L("Search events", "Cari peristiwa"))}">
+          <div class="t-chips">${LANES.map((c) => `<button type="button" class="t-chip on" data-tl-cat="${esc(c)}" aria-pressed="true" style="--c:${catColor(c)}"><i></i>${esc(catName(c))}</button>`).join("")}</div>
+          <div class="t-actions">
+            <button type="button" class="btn small" data-tl-zoom="0.7" aria-label="Zoom out">&minus;</button><button type="button" class="btn small" data-tl-zoom="1.4" aria-label="Zoom in">+</button>
+            <button type="button" class="btn small" data-tl-fit>${esc(L("Fit all", "Lihat semua"))}</button><button type="button" class="btn small" data-tl-zero>${esc(L("Go to Zero", "Ke Zero"))}</button>
+            <button type="button" class="btn small" data-tl-all aria-pressed="${withAll}">${esc(L("All articles", "Semua artikel"))}</button>
+          </div>
+          <span class="t-count" id="tlCount"></span>
+        </div>
+        <div class="tl-wrap"><div class="tl-scroll" id="tlScroll"><div id="tlTrackBox"></div></div></div>
+        <div id="tlDetail"></div>${tlDiagHtml(res.diag)}
+        <ol class="tl-list" id="tlList"></ol>`);
+      rail.innerHTML = railBox(L("Legend", "Legenda"), LANES.map((c) => `<p><span class="lg-dot" style="--c:${catColor(c)}"></span>${esc(catName(c))}</p>`).join("") + `<p class="hint">${esc(L("Drag to pan. Ctrl + scroll or the +/- buttons to zoom. Click an event to read it.", "Geser untuk menggulir. Ctrl + scroll atau tombol +/- untuk zoom. Klik peristiwa untuk membacanya."))}</p>`);
+      const sc = $("tlScroll");
+      S.tl.ppy = Math.min(300, Math.max(1.2, (sc.clientWidth - 112) / Math.max(1, S.tl.max - S.tl.min)));
+      tlPaint();
+      let drag = null, moved = false;
+      sc.addEventListener("pointerdown", (e) => { if (e.button !== 0 || e.target.closest("button")) return; drag = { x: e.clientX, l: sc.scrollLeft }; moved = false; sc.classList.add("drag"); });
+      window.addEventListener("pointermove", S.tlMove = (e) => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 3) moved = true; sc.scrollLeft = drag.l - dx; });
+      window.addEventListener("pointerup", S.tlUp = () => { drag = null; sc.classList.remove("drag"); });
+      sc.addEventListener("wheel", (e) => { if (!e.ctrlKey) return; e.preventDefault(); tlZoom(e.deltaY < 0 ? 1.2 : 1 / 1.2, e.clientX - sc.getBoundingClientRect().left); }, { passive: false });
+      S.toolCleanup = () => { window.removeEventListener("pointermove", S.tlMove); window.removeEventListener("pointerup", S.tlUp); };
+      $("tlSearch").addEventListener("input", (e) => { S.tl.q = e.target.value; S.tl.limit = 200; tlPaint(); });
+      S.toolClick = (e) => {
+        const T = S.tl, b = e.target.closest("[data-i],[data-tl-cat],[data-tl-zoom],[data-tl-fit],[data-tl-zero],[data-tl-all],[data-tl-more],[data-tl-nav]");
+        if (!b || moved) { moved = false; return; }
+        if (b.dataset.i !== undefined) tlSelect(+b.dataset.i, !b.classList.contains("tl-item") ? false : true);
+        else if (b.dataset.tlCat) { const c = b.dataset.tlCat; if (T.cats.has(c)) T.cats.delete(c); else T.cats.add(c); b.setAttribute("aria-pressed", String(T.cats.has(c))); b.classList.toggle("on", T.cats.has(c)); T.limit = 200; tlPaint(); }
+        else if (b.dataset.tlZoom) tlZoom(+b.dataset.tlZoom);
+        else if (b.hasAttribute("data-tl-fit")) tlFit();
+        else if (b.hasAttribute("data-tl-zero")) tlCenterOn(T.zero, true);
+        else if (b.hasAttribute("data-tl-more")) { T.limit += 200; tlPaint(); }
+        else if (b.dataset.tlNav) { const evs = tlFiltered(), at = evs.findIndex((x) => x._i === T.sel), n = evs[Math.min(evs.length - 1, Math.max(0, at + +b.dataset.tlNav))]; if (n) tlSelect(n._i, true); }
+        else if (b.hasAttribute("data-tl-all")) {
+          b.disabled = true; $("tlCount").textContent = L("Loading...", "Memuat...");
+          buildTimeline(!T.withAll, (a, c) => { $("tlCount").textContent = L(`Reading ${a}/${c}...`, `Membaca ${a}/${c}...`); }).then((r) => {
+            if (token !== S.token) return;
+            T.withAll = !T.withAll; T.events = r.events; T.diag = r.diag; T.sel = null; b.disabled = false; b.setAttribute("aria-pressed", String(T.withAll)); tlPaint();
+            const d = main.querySelector(".diag"); if (d) d.outerHTML = tlDiagHtml(r.diag);
+          });
+        }
+      };
+    }
+
+    /* ================= Powerscale ================= */
+    const mkLad = (arr) => arr.map(([tag, en, idn, kw]) => ({ tag, en, idn, kw: kw || [] }));
+    const LAD = {};
+    LAD.ap = mkLad([
+      ["11-C", "Below average human", "Di bawah manusia rata-rata", ["below average human"]],
+      ["11-B", "Average human", "Manusia rata-rata", ["average human", "normal human", "ordinary human"]],
+      ["11-A", "Athletic human", "Manusia atletis", ["athletic human"]],
+      ["10-C", "Peak human / street level", "Puncak manusia / level jalanan", ["peak human", "street level", "street-level"]],
+      ["10-B", "Wall level", "Level dinding", ["wall level", "wall-level"]],
+      ["10-A", "Small building level", "Level bangunan kecil", ["small building"]],
+      ["9-C", "Building level", "Level bangunan", ["building level", "building-level"]],
+      ["9-B", "Large building level", "Level gedung besar", ["large building"]],
+      ["9-A", "City block level", "Level blok kota", ["city block"]],
+      ["8-C", "Multi-city block level", "Level beberapa blok kota", ["multi-city block", "multi city block"]],
+      ["8-B", "Small town level", "Level kota kecil", ["small town"]],
+      ["8-A", "Town level", "Level kota", ["town level", "town-level"]],
+      ["7-C", "City level", "Level kota besar", ["city level", "city-level"]],
+      ["7-B", "Mountain level", "Level gunung", ["mountain level", "mountain-level"]],
+      ["7-A", "Large mountain level", "Level gunung besar", ["large mountain"]],
+      ["6-C", "Island level", "Level pulau", ["island level", "island-level"]],
+      ["6-B", "Country level", "Level negara", ["country level", "country-level"]],
+      ["6-A", "Continent level", "Level benua", ["continent level", "continental level"]],
+      ["5-C", "Moon level", "Level bulan", ["moon level"]],
+      ["5-B", "Small planet level", "Level planet kecil", ["small planet"]],
+      ["5-A", "Planet level", "Level planet", ["planet level", "planetary level"]],
+      ["4-C", "Star level", "Level bintang", ["star level"]],
+      ["4-B", "Solar system level", "Level tata surya", ["solar system"]],
+      ["3-A", "Galaxy level", "Level galaksi", ["galaxy level"]],
+      ["2-A", "Universe level", "Level alam semesta", ["universe level"]]
+    ]);
+    LAD.dur = LAD.ap;
+    LAD.spd = mkLad([
+      ["Normal Human", "Normal human", "Manusia biasa", ["normal human", "human speed"]],
+      ["Athletic Human", "Athletic human", "Manusia atletis", ["athletic human"]],
+      ["Superhuman", "Superhuman", "Supermanusia", ["superhuman"]],
+      ["Subsonic", "Subsonic", "Subsonik", ["subsonic"]],
+      ["Transonic", "Transonic", "Transonik", ["transonic"]],
+      ["Supersonic", "Supersonic", "Supersonik", ["supersonic"]],
+      ["Hypersonic", "Hypersonic", "Hipersonik", ["hypersonic"]],
+      ["Massively Hypersonic", "Massively hypersonic", "Hipersonik masif", ["massively hypersonic"]],
+      ["Sub-Relativistic", "Sub-relativistic", "Sub-relativistik", ["sub-relativistic", "subrelativistic"]],
+      ["Relativistic", "Relativistic", "Relativistik", ["relativistic"]],
+      ["FTL", "Faster than light (FTL)", "Lebih cepat dari cahaya (FTL)", ["ftl", "faster than light", "faster-than-light"]],
+      ["Massively FTL", "Massively FTL", "FTL masif", ["massively ftl", "mftl"]],
+      ["Immeasurable", "Immeasurable", "Tak terukur", ["immeasurable", "infinite speed"]]
+    ]);
+    LAD.sta = mkLad([
+      ["Low", "Low", "Rendah", ["low"]], ["Average", "Average", "Rata-rata", ["average"]], ["High", "High", "Tinggi", ["high"]],
+      ["Superhuman", "Superhuman", "Supermanusia", ["superhuman"]], ["Extremely High", "Extremely high", "Sangat tinggi", ["extremely high", "very high"]],
+      ["Limitless", "Limitless", "Tak terbatas", ["limitless", "unlimited", "infinite"]]
+    ]);
+    LAD.rng = mkLad([
+      ["Melee", "Melee", "Jarak dekat", ["melee"]], ["Extended Melee", "Extended melee", "Jarak dekat diperluas", ["extended melee"]],
+      ["Several Meters", "Several meters", "Beberapa meter", ["several meters", "few meters"]], ["Tens of Meters", "Tens of meters", "Puluhan meter", ["tens of meters", "dozens of meters"]],
+      ["Hundreds of Meters", "Hundreds of meters", "Ratusan meter", ["hundreds of meters"]], ["Kilometers", "Kilometers", "Kilometer", ["kilometers", "kilometres"]],
+      ["Tens of Kilometers", "Tens of kilometers", "Puluhan kilometer", ["tens of kilometers", "tens of kilometres"]], ["Hundreds of Kilometers", "Hundreds of kilometers", "Ratusan kilometer", ["hundreds of kilometers"]],
+      ["Continental", "Continental", "Skala benua", ["continental"]], ["Planetary", "Planetary", "Skala planet", ["planetary"]], ["Stellar+", "Stellar or more", "Skala bintang atau lebih", ["stellar"]]
+    ]);
+    LAD.int = mkLad([
+      ["Mindless", "Mindless", "Tanpa pikiran", ["mindless"]], ["Animal", "Animal", "Setingkat hewan", ["animal", "feral"]], ["Average", "Average", "Rata-rata", ["average"]],
+      ["Gifted", "Gifted", "Berbakat", ["gifted", "above average"]], ["Genius", "Genius", "Jenius", ["genius"]], ["Supergenius", "Supergenius", "Superjenius", ["supergenius", "super-genius"]],
+      ["Nigh-Omniscient", "Nigh-omniscient", "Nyaris mahatahu", ["nigh-omniscient", "omniscient"]]
+    ]);
+    const PS_STATS = ["ap", "spd", "dur", "sta", "rng", "int"];
+    const PS_NAMES = { ap: ["Attack Potency", "Potensi serangan"], spd: ["Speed", "Kecepatan"], dur: ["Durability", "Ketahanan"], sta: ["Stamina", "Stamina"], rng: ["Range", "Jangkauan"], int: ["Intelligence", "Kecerdasan"], hax: ["Special abilities", "Kemampuan khusus"] };
+    const RANK_PROFILE = {
+      E: { ap: "11-A", dur: "11-A", spd: "Normal Human", sta: "Average", rng: "Melee", int: "Average", hax: 0 },
+      D: { ap: "10-C", dur: "10-C", spd: "Athletic Human", sta: "High", rng: "Melee", int: "Average", hax: 0.5 },
+      C: { ap: "10-B", dur: "10-B", spd: "Superhuman", sta: "High", rng: "Extended Melee", int: "Average", hax: 1 },
+      B: { ap: "9-C", dur: "9-C", spd: "Subsonic", sta: "High", rng: "Several Meters", int: "Gifted", hax: 2 },
+      A: { ap: "9-A", dur: "9-A", spd: "Supersonic", sta: "Superhuman", rng: "Tens of Meters", int: "Gifted", hax: 3 },
+      S: { ap: "8-A", dur: "8-A", spd: "Hypersonic", sta: "Superhuman", rng: "Hundreds of Meters", int: "Genius", hax: 4 },
+      SS: { ap: "7-B", dur: "7-B", spd: "Massively Hypersonic", sta: "Extremely High", rng: "Kilometers", int: "Genius", hax: 6 },
+      SSS: { ap: "6-B", dur: "6-B", spd: "Sub-Relativistic", sta: "Extremely High", rng: "Tens of Kilometers", int: "Supergenius", hax: 7 }
+    };
+    const PS_LABELS = [
+      ["ap", /^(attack potency|ap|potensi serangan|tier|daya serang)$/], ["spd", /^(speed|kecepatan)$/], ["dur", /^(durability|ketahanan|daya tahan tubuh)$/],
+      ["sta", /^(stamina|endurance|ketahanan fisik)$/], ["rng", /^(range|jangkauan)$/], ["int", /^(intelligence|kecerdasan|intellect)$/],
+      ["hax", /^(hax|special abilities rating|kemampuan khusus)$/], ["rank", /^(rank|class|grade|hunter rank|peringkat|kelas|peringkat hunter)$/]
+    ];
+    const psW = () => Object.assign({ ap: 0.22, dur: 0.22, spd: 0.2, sta: 0.07, rng: 0.1, int: 0.07, hax: 0.12 }, (S.data.power && S.data.power.weights) || {});
+    const rungLabel = (k, i) => { const r = LAD[k][i]; if (!r) return "—"; return (k === "ap" || k === "dur" ? r.tag + " · " : "") + L(r.en, r.idn); };
+
+    function parseRung(kind, val) {
+      const lad = LAD[kind]; if (!lad || val === undefined || val === null || val === "") return -1;
+      if (typeof val === "number") return Math.min(lad.length - 1, Math.max(0, Math.round(val)));
+      const s = fold(String(val)).replace(/\s+/g, " ");
+      if (kind === "ap" || kind === "dur") {
+        const m = s.match(/\b(1[01]|[0-9])\s*-\s*([abc])\b/);
+        if (m) { const i = lad.findIndex((r) => r.tag === m[1] + "-" + m[2].toUpperCase()); if (i >= 0) return i; }
+      }
+      let best = -1, bl = 0;
+      lad.forEach((r, i) => [r.en, r.idn, r.tag, ...r.kw].forEach((kw) => { kw = fold(kw); if (kw.length > bl && s.includes(kw)) { bl = kw.length; best = i; } }));
+      return best;
+    }
+    function rankOf(s) {
+      s = String(s);
+      if (s.length > 16 && !/rank|class|grade|peringkat|kelas/i.test(s)) return null;
+      const m = s.match(/(?:^|[^A-Za-z])(SSS|SS|S|A|B|C|D|E)(?![A-Za-z])/);
+      return m ? m[1] : null;
+    }
+    function psFromText(text) {
+      const out = { stats: {}, hax: null, rank: null };
+      if (!text) return out;
+      const lines = stripCode(text).split("\n").slice(0, 900);
+      for (const l of lines) {
+        const f = factOf(l); if (!f) continue;
+        const key = fold(f[0]).replace(/[^a-z ]/g, "").trim();
+        for (const [k, re] of PS_LABELS) {
+          if (!re.test(key)) continue;
+          if (k === "rank") { if (!out.rank) out.rank = rankOf(f[1]); }
+          else if (k === "hax") { const n = parseFloat(f[1]); if (out.hax == null && !isNaN(n)) out.hax = Math.min(10, Math.max(0, n)); }
+          else if (out.stats[k] === undefined) { const v = parseRung(k, f[1]); if (v >= 0) out.stats[k] = v; }
+          break;
+        }
+      }
+      if (!out.rank) { const m = lines.slice(0, 150).join("\n").match(/\b(SSS|SS|S|A|B|C|D|E)[- ]Rank\b/); if (m) out.rank = m[1]; }
+      return out;
+    }
+    function psRate(file) {
+      const title = cleanTitle(file), cfg = S.data.power || {}, chars = cfg.characters || {};
+      const man = chars[title] || chars[Object.keys(chars).find((k) => fold(k) === fold(title))] || null;
+      const edit = S.psEdits[title] || null;
+      const ft = psFromText(S.text.get(file) || "");
+      const rank = (edit && edit.rank) || (man && man.rank) || ft.rank || null;
+      const prof = rank ? (cfg.rankProfiles && cfg.rankProfiles[rank]) || RANK_PROFILE[rank] : null;
+      const r = { file, title, rank, rungs: {}, src: {}, hax: null, haxSrc: "", notes: (man && man.notes) || "", abilities: (man && man.abilities) || [], weak: (man && man.weaknesses) || [] };
+      for (const k of PS_STATS) {
+        let v = -1, src = "";
+        if (edit && edit[k] !== undefined && edit[k] !== "") { v = parseRung(k, edit[k]); src = "edit"; }
+        else if (man && man[k] !== undefined) { v = parseRung(k, man[k]); src = "json"; }
+        else if (ft.stats[k] !== undefined) { v = ft.stats[k]; src = "text"; }
+        else if (prof && prof[k] !== undefined) { v = parseRung(k, prof[k]); src = "rank"; }
+        if (v >= 0) { r.rungs[k] = v; r.src[k] = src; }
+      }
+      if (edit && edit.hax !== undefined && edit.hax !== "") { r.hax = +edit.hax; r.haxSrc = "edit"; }
+      else if (man && man.hax !== undefined) { r.hax = +man.hax; r.haxSrc = "json"; }
+      else if (ft.hax != null) { r.hax = ft.hax; r.haxSrc = "text"; }
+      else if (prof && prof.hax !== undefined) { r.hax = prof.hax; r.haxSrc = "rank"; }
+      const srcs = Object.values(r.src).concat(r.haxSrc ? [r.haxSrc] : []);
+      r.source = ["edit", "json", "text", "rank"].find((s) => srcs.includes(s)) || "";
+      r.rating = psOverall(r);
+      return r;
+    }
+    function psOverall(r) {
+      const W = psW(); let s = 0, w = 0;
+      for (const k of PS_STATS) if (r.rungs[k] !== undefined) { s += W[k] * (r.rungs[k] / (LAD[k].length - 1)); w += W[k]; }
+      if (r.hax != null) { s += W.hax * (r.hax / 10); w += W.hax; }
+      return w ? Math.round((s / w) * 1000) / 10 : null;
+    }
+    function psDuel(a, b) {
+      const W = psW(), rows = [], notes = [];
+      let sum = 0, wsum = 0;
+      const nrm = (r, k) => (r.rungs[k] === undefined ? null : r.rungs[k] / (LAD[k].length - 1));
+      for (const k of PS_STATS) {
+        const na = nrm(a, k), nb = nrm(b, k), row = { k, a: a.rungs[k], b: b.rungs[k], na, nb, c: 0 };
+        if (na != null && nb != null) { row.c = W[k] * (na - nb); sum += row.c; wsum += W[k]; }
+        rows.push(row);
+      }
+      const hr = { k: "hax", a: a.hax, b: b.hax, na: a.hax == null ? null : a.hax / 10, nb: b.hax == null ? null : b.hax / 10, c: 0 };
+      if (hr.na != null && hr.nb != null) { hr.c = W.hax * (hr.na - hr.nb); sum += hr.c; wsum += W.hax; }
+      rows.push(hr);
+      let x = wsum ? (9 * sum) / wsum : 0;
+      const hurt = (att, def) => (att.rungs.ap !== undefined && def.rungs.dur !== undefined ? att.rungs.ap - def.rungs.dur : null);
+      const gAB = hurt(a, b), gBA = hurt(b, a), haxA = (a.hax || 0) - (b.hax || 0);
+      if (gAB != null && gAB <= -4 && haxA < 3) { x -= 2.5; notes.push({ t: "weak", who: "a", gap: -gAB }); }
+      if (gBA != null && gBA <= -4 && -haxA < 3) { x += 2.5; notes.push({ t: "weak", who: "b", gap: -gBA }); }
+      const p = Math.min(0.99, Math.max(0.01, 1 / (1 + Math.exp(-x))));
+      const m = Math.max(p, 1 - p), verdict = m >= 0.9 ? "stomp" : m >= 0.75 ? "clear" : m >= 0.58 ? "slight" : "even";
+      return { p, rows, notes, verdict, x, partial: wsum < 0.6 };
+    }
+    const psSaveEdits = () => lsWrite("pz:ps-edits", JSON.stringify(S.psEdits));
+    const psChars = () => filesIn("Characters");
+    function psExport() {
+      const cfg = S.data.power || {}, out = { weights: cfg.weights || undefined, rankProfiles: cfg.rankProfiles || undefined, characters: {} };
+      Object.entries(cfg.characters || {}).forEach(([k, v]) => { out.characters[k] = Object.assign({}, v); });
+      Object.entries(S.psEdits).forEach(([k, v]) => { out.characters[k] = Object.assign(out.characters[k] || {}, Object.fromEntries(Object.entries(v).filter(([, x]) => x !== "" && x != null))); });
+      Object.keys(out.characters).forEach((k) => { if (!Object.keys(out.characters[k]).length) delete out.characters[k]; });
+      return JSON.stringify(out, null, 2);
+    }
+    const SRC_BADGE = { edit: ["manual", "manual"], json: ["json", "json"], text: ["from text", "dari teks"], rank: ["rank estimate", "estimasi rank"], "": ["unrated", "belum dinilai"] };
+    const srcBadge = (s) => `<span class="badge src-${s || "none"}">${esc(L(SRC_BADGE[s || ""][0], SRC_BADGE[s || ""][1]))}</span>`;
+
+    function pwTabs() {
+      const T = [["duel", L("Duel", "Duel")], ["rank", L("Ranking", "Peringkat")], ["edit", L("Editor", "Editor")], ["how", L("How it works", "Cara hitung")]];
+      return `<div class="seg" role="tablist">${T.map(([id, n]) => `<button type="button" role="tab" data-pw-tab="${id}" aria-pressed="${S.pw.tab === id}">${esc(n)}</button>`).join("")}</div>`;
+    }
+    function pwSelect(id, cur, chars) {
+      return `<select id="${id}" class="t-input" data-pw-sel="${id}">${chars.map((f) => { const r = psRate(f); return `<option value="${esc(f)}"${f === cur ? " selected" : ""}>${esc(cleanTitle(f))}${r.source ? "" : " · " + esc(L("unrated", "belum dinilai"))}</option>`; }).join("")}</select>`;
+    }
+    function pwStatCell(k, r) {
+      if (k === "hax") return r.hax == null ? "—" : `${r.hax}/10${r.haxSrc === "rank" ? " ~" : ""}`;
+      const v = r.rungs[k];
+      return v === undefined ? "—" : esc(rungLabel(k, v)) + (r.src[k] === "rank" ? " ~" : "");
+    }
+    function pwDuelHtml() {
+      const chars = psChars();
+      if (chars.length < 2) return `<div class="state">${esc(L("Not enough characters to run a duel.", "Karakter belum cukup untuk duel."))}</div>`;
+      const A = S.pw.a, B = S.pw.b, ra = psRate(A), rb = psRate(B), d = psDuel(ra, rb);
+      const pa = Math.round(d.p * 100), winner = d.p >= 0.5 ? ra : rb, loser = d.p >= 0.5 ? rb : ra;
+      const vtxt = { stomp: L("Stomp", "Menang telak"), clear: L("Clear advantage", "Unggul jelas"), slight: L("Slight advantage", "Sedikit unggul"), even: L("Too close to call", "Sangat berimbang") }[d.verdict];
+      const rows = d.rows.map((r) => {
+        const diff = r.na != null && r.nb != null ? r.na - r.nb : 0, w = Math.round(Math.abs(diff) * 100 / 2);
+        const nm = L(PS_NAMES[r.k][0], PS_NAMES[r.k][1]);
+        return `<div class="pw-row"><span class="pw-val a">${pwStatCell(r.k, ra)}</span><span class="pw-mid"><b>${esc(nm)}</b><span class="pw-bar"><i class="a" style="width:${diff > 0 ? w : 0}%"></i><i class="b" style="width:${diff < 0 ? w : 0}%"></i></span></span><span class="pw-val b">${pwStatCell(r.k, rb)}</span></div>`;
+      }).join("");
+      const notes = d.notes.map((n) => { const who = n.who === "a" ? ra : rb, opp = n.who === "a" ? rb : ra; return `<li>${esc(L(`${who.title} can barely hurt ${opp.title}: attack potency is ${n.gap} steps below ${opp.title}'s durability.`, `${who.title} nyaris tidak bisa melukai ${opp.title}: potensi serangannya ${n.gap} tingkat di bawah ketahanan ${opp.title}.`))}</li>`; });
+      if (ra.source === "rank" || rb.source === "rank") notes.push(`<li>${esc(L("Values marked ~ are estimated from Hunter rank. Set exact values in the Editor for a sharper result.", "Nilai bertanda ~ adalah estimasi dari rank Hunter. Isi nilai pasti di Editor untuk hasil yang lebih tajam."))}</li>`);
+      if (!ra.source || !rb.source) notes.push(`<li>${esc(L("At least one fighter has no data yet, so the result is only a coin flip. Add stats in the Editor.", "Setidaknya satu petarung belum punya data, jadi hasilnya hanya tebakan. Tambahkan statistik di Editor."))}</li>`);
+      if (d.partial && ra.source && rb.source) notes.push(`<li>${esc(L("Several stats are missing, so only the known ones were compared.", "Beberapa statistik kosong, jadi hanya yang diketahui yang dibandingkan."))}</li>`);
+      const extra = (r) => `${r.notes ? `<p>${esc(r.notes)}</p>` : ""}${r.abilities.length ? `<p><b>${esc(L("Abilities", "Kemampuan"))}:</b> ${esc(r.abilities.join(", "))}</p>` : ""}${r.weak.length ? `<p><b>${esc(L("Weaknesses", "Kelemahan"))}:</b> ${esc(r.weak.join(", "))}</p>` : ""}`;
+      return `<div class="pw-pick">${pwSelect("pwA", A, chars)}<button class="btn small" type="button" data-pw-swap aria-label="${esc(L("Swap fighters", "Tukar petarung"))}">&#8646;</button>${pwSelect("pwB", B, chars)}<button class="btn small" type="button" data-pw-rand>${esc(L("Random duel", "Duel acak"))}</button></div>
+        <div class="pw-head"><div class="pw-fighter a"><b>${esc(ra.title)}</b>${ra.rank ? `<span class="badge">${esc(ra.rank)}-Rank</span>` : ""}${srcBadge(ra.source)}<span class="pw-rate">${ra.rating == null ? "—" : ra.rating}</span></div>
+          <div class="pw-vs">VS</div>
+          <div class="pw-fighter b"><b>${esc(rb.title)}</b>${rb.rank ? `<span class="badge">${esc(rb.rank)}-Rank</span>` : ""}${srcBadge(rb.source)}<span class="pw-rate">${rb.rating == null ? "—" : rb.rating}</span></div></div>
+        <div class="pw-gauge" id="pwGauge" data-p="${pa}"><i class="a" style="width:50%"><span>${pa}%</span></i><i class="b" style="width:50%"><span>${100 - pa}%</span></i></div>
+        <p class="pw-verdict">${esc(d.verdict === "even" ? vtxt : `${winner.title}: ${vtxt}`)}${d.verdict !== "even" ? ` <small>${esc(L("over", "atas"))} ${esc(loser.title)}</small>` : ""}</p>
+        <div class="pw-rows">${rows}</div>
+        ${notes.length ? `<ul class="pw-notes">${notes.join("")}</ul>` : ""}
+        ${extra(ra) || extra(rb) ? `<div class="pw-extra"><div>${extra(ra)}</div><div>${extra(rb)}</div></div>` : ""}`;
+    }
+    function pwRankHtml() {
+      const list = psChars().map(psRate).sort((a, b) => (b.rating ?? -1) - (a.rating ?? -1));
+      return `<div class="pw-board">${list.map((r, i) => `<button type="button" class="pw-line" data-pw-pick="${esc(r.file)}"><span class="pw-pos">${r.rating == null ? "–" : i + 1}</span><span class="pw-name"><b>${esc(r.title)}</b>${r.rank ? `<small>${esc(r.rank)}-Rank</small>` : ""}</span>
+        <span class="pw-meter"><i style="width:${r.rating || 0}%"></i></span><span class="pw-num">${r.rating == null ? "—" : r.rating}</span><span class="pw-tier">${r.rungs.ap !== undefined ? esc(LAD.ap[r.rungs.ap].tag) : ""}</span>${srcBadge(r.source)}</button>`).join("")}</div>
+        <p class="hint">${esc(L("Click a row to use that character as fighter A in the Duel tab.", "Klik baris untuk memakai karakter itu sebagai petarung A di tab Duel."))}</p>`;
+    }
+    function pwEditHtml() {
+      const chars = psChars();
+      const sel = (name, k, r) => { const cur = S.psEdits[name] && S.psEdits[name][k] !== undefined ? S.psEdits[name][k] : "";
+        return `<select data-pw-edit="${esc(name)}|${k}"><option value="">${esc(L("auto", "otomatis"))}${r.rungs[k] !== undefined && !cur ? ": " + esc(rungLabel(k, r.rungs[k])) : ""}</option>${LAD[k].map((x, i) => `<option value="${i}"${String(cur) === String(i) ? " selected" : ""}>${esc(rungLabel(k, i))}</option>`).join("")}</select>`; };
+      const rows = chars.map((f) => { const r = psRate(f), n = r.title, e = S.psEdits[n] || {};
+        return `<tr><th>${esc(n)}<br>${srcBadge(r.source)}</th>
+          <td><select data-pw-edit="${esc(n)}|rank"><option value="">${esc(L("auto", "otomatis"))}${r.rank && !e.rank ? ": " + esc(r.rank) : ""}</option>${["E", "D", "C", "B", "A", "S", "SS", "SSS"].map((x) => `<option${e.rank === x ? " selected" : ""}>${x}</option>`).join("")}</select></td>
+          ${PS_STATS.map((k) => `<td>${sel(n, k, r)}</td>`).join("")}
+          <td><input type="number" min="0" max="10" step="0.5" value="${e.hax !== undefined && e.hax !== "" ? esc(e.hax) : ""}" placeholder="${r.hax != null ? r.hax : ""}" data-pw-edit="${esc(n)}|hax"></td>
+          <td><button type="button" class="btn small" data-pw-reset="${esc(n)}">${esc(L("Reset", "Reset"))}</button></td></tr>`; }).join("");
+      return `<p class="hint">${esc(L("Changes are saved in this browser only. To make them permanent, export the JSON and save it as wiki-data/powerscale.json in the repository.", "Perubahan hanya tersimpan di browser ini. Agar permanen, ekspor JSON lalu simpan sebagai wiki-data/powerscale.json di repositori."))}</p>
+        <div class="table-wrap"><table class="pw-edit"><thead><tr><th>${esc(L("Character", "Karakter"))}</th><th>Rank</th>${PS_STATS.map((k) => `<th>${esc(L(PS_NAMES[k][0], PS_NAMES[k][1]))}</th>`).join("")}<th>Hax</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+        <div class="pw-export"><textarea id="pwJson" spellcheck="false" aria-label="JSON">${esc(psExport())}</textarea>
+          <div class="t-actions"><button class="btn small" type="button" data-pw-copy>${esc(L("Copy JSON", "Salin JSON"))}</button><button class="btn small" type="button" data-pw-download>${esc(L("Download", "Unduh"))}</button><button class="btn small" type="button" data-pw-import>${esc(L("Apply pasted JSON", "Terapkan JSON yang ditempel"))}</button></div></div>`;
+    }
+    function pwHowHtml() {
+      const W = psW();
+      return `<div class="pw-how"><p>${esc(L("Each stat sits on a ladder of steps, for example attack potency runs from \"Below average human\" up to \"Universe level\" in 25 steps. A stat is turned into a 0 to 1 position on its ladder.", "Tiap statistik berada di sebuah tangga bertingkat, misalnya potensi serangan dari \"Di bawah manusia rata-rata\" sampai \"Level alam semesta\" dalam 25 tingkat. Statistik diubah menjadi posisi 0 sampai 1 pada tangganya."))}</p>
+        <p>${esc(L("The Power Rating is the weighted average of the stats that are known. A duel takes the weighted difference between the two fighters, with attack potency of one side effectively measured against the durability of the other, and turns it into a win chance with a logistic curve. If one fighter's attack potency is 4 or more steps below the other's durability and special abilities don't make up the gap, that fighter is treated as unable to hurt the opponent.", "Power Rating adalah rata-rata berbobot dari statistik yang diketahui. Duel mengambil selisih berbobot antara dua petarung, dengan potensi serangan satu pihak diukur terhadap ketahanan pihak lain, lalu mengubahnya menjadi peluang menang lewat kurva logistik. Jika potensi serangan seorang petarung 4 tingkat atau lebih di bawah ketahanan lawan dan kemampuan khusus tidak menutupi selisihnya, petarung itu dianggap tidak bisa melukai lawannya."))}</p>
+        <div class="table-wrap"><table><thead><tr><th>${esc(L("Stat", "Statistik"))}</th><th>${esc(L("Weight", "Bobot"))}</th><th>${esc(L("Ladder", "Tangga"))}</th></tr></thead><tbody>
+          ${PS_STATS.map((k) => `<tr><td>${esc(L(PS_NAMES[k][0], PS_NAMES[k][1]))}</td><td>${W[k]}</td><td>${esc(rungLabel(k, 0))} → ${esc(rungLabel(k, LAD[k].length - 1))}</td></tr>`).join("")}
+          <tr><td>${esc(L(PS_NAMES.hax[0], PS_NAMES.hax[1]))}</td><td>${W.hax}</td><td>0 → 10</td></tr></tbody></table></div>
+        <p class="hint">${esc(L("This is a story tool inspired by the tiering idea of VS Battles style wikis. The ladders and weights are approximations and can be changed in wiki-data/powerscale.json. Results are estimates, not canon.", "Ini alat cerita yang terinspirasi gagasan tiering wiki bergaya VS Battles. Tangga dan bobotnya hanyalah pendekatan dan bisa diubah di wiki-data/powerscale.json. Hasilnya estimasi, bukan kanon."))}</p></div>`;
+    }
+    function pwPaint() {
+      $("pwTabs").innerHTML = pwTabs();
+      const body = $("pwBody");
+      body.innerHTML = { duel: pwDuelHtml, rank: pwRankHtml, edit: pwEditHtml, how: pwHowHtml }[S.pw.tab]();
+      const g = $("pwGauge");
+      if (g) requestAnimationFrame(() => requestAnimationFrame(() => { const p = +g.dataset.p; g.children[0].style.width = p + "%"; g.children[1].style.width = 100 - p + "%"; }));
+      if (S.pw.tab === "duel") history.replaceState(null, "", `#power=${enc(cleanTitle(S.pw.a))},${enc(cleanTitle(S.pw.b))}`);
+    }
+    async function renderPower(pair) {
+      const token = toolShell("power", L("Powerscale", "Powerscale"), `${toolHead(L("Powerscale", "Powerscale"), L("Rate characters and simulate matchups.", "Nilai karakter dan simulasikan duel."))}${loaderHtml("pwProg", L("Reading character files...", "Membaca file karakter..."))}`, "");
+      const chars = psChars();
+      await loadWikiData();
+      await loadTexts(chars, (a, b) => { const n = $("pwProg"); if (n) n.textContent = L(`Reading character files ${a}/${b}...`, `Membaca file karakter ${a}/${b}...`); });
+      if (token !== S.token) return;
+      const byName = (x) => findFile(x) || chars.find((f) => cleanTitle(f) === x) || chars.find((f) => fold(cleanTitle(f)) === fold(x)) || "";
+      const ranked = chars.map(psRate).sort((a, b) => (b.rating ?? -1) - (a.rating ?? -1)).map((r) => r.file);
+      S.pw.a = (pair && byName(pair[0])) || S.pw.a || ranked[0] || ""; S.pw.b = (pair && byName(pair[1])) || S.pw.b || ranked[1] || "";
+      if (S.pw.a === S.pw.b) S.pw.b = ranked.find((f) => f !== S.pw.a) || "";
+      if (pair) S.pw.tab = "duel";
+      setView(`${toolHead(L("Powerscale", "Powerscale"), L("Rate characters and simulate matchups. Estimates for storytelling, not canon.", "Nilai karakter dan simulasikan duel. Estimasi untuk bercerita, bukan kanon."))}<div id="pwTabs" class="pw-tabs"></div><div id="pwBody"></div>`);
+      rail.innerHTML = railBox(L("About", "Tentang"), `<p>${esc(L("Values come from, in order: your edits, wiki-data/powerscale.json, stat lines in the character article, and finally an estimate from Hunter rank.", "Nilai diambil berurutan dari: editanmu, wiki-data/powerscale.json, baris statistik di artikel karakter, lalu estimasi dari rank Hunter."))}</p>`);
+      pwPaint();
+      const bd = $("pwBody");
+      bd.addEventListener("change", (e) => {
+        const s = e.target;
+        if (s.dataset.pwSel) { S.pw[s.dataset.pwSel === "pwA" ? "a" : "b"] = s.value; pwPaint(); return; }
+        if (s.dataset.pwEdit) {
+          const [name, k] = s.dataset.pwEdit.split("|"), e2 = (S.psEdits[name] = S.psEdits[name] || {});
+          if (s.value === "") delete e2[k]; else e2[k] = k === "rank" ? s.value : k === "hax" ? +s.value : +s.value;
+          if (!Object.keys(e2).length) delete S.psEdits[name];
+          psSaveEdits(); const keepY = scrollY; pwPaint(); window.scrollTo(0, keepY);
+        }
+      });
+      S.toolClick = (e) => {
+        const b = e.target.closest("[data-pw-tab],[data-pw-swap],[data-pw-rand],[data-pw-pick],[data-pw-reset],[data-pw-copy],[data-pw-download],[data-pw-import]");
+        if (!b) return;
+        if (b.dataset.pwTab) { S.pw.tab = b.dataset.pwTab; pwPaint(); }
+        else if (b.hasAttribute("data-pw-swap")) { [S.pw.a, S.pw.b] = [S.pw.b, S.pw.a]; pwPaint(); }
+        else if (b.hasAttribute("data-pw-rand")) { const c = psChars(), a = c[Math.floor(Math.random() * c.length)]; S.pw.a = a; S.pw.b = c.filter((f) => f !== a)[Math.floor(Math.random() * (c.length - 1))]; pwPaint(); }
+        else if (b.dataset.pwPick) { if (b.dataset.pwPick === S.pw.b) S.pw.b = S.pw.a; S.pw.a = b.dataset.pwPick; S.pw.tab = "duel"; pwPaint(); window.scrollTo(0, 0); }
+        else if (b.dataset.pwReset) { delete S.psEdits[b.dataset.pwReset]; psSaveEdits(); pwPaint(); }
+        else if (b.hasAttribute("data-pw-copy")) { const v = $("pwJson").value; (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => toast(L("JSON copied", "JSON disalin")), () => { $("pwJson").select(); toast(L("Press Ctrl+C to copy", "Tekan Ctrl+C untuk menyalin")); }); }
+        else if (b.hasAttribute("data-pw-download")) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([$("pwJson").value], { type: "application/json" })); a.download = "powerscale.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+        else if (b.hasAttribute("data-pw-import")) {
+          try {
+            const j = JSON.parse($("pwJson").value), ch = j.characters || {};
+            S.psEdits = {}; Object.entries(ch).forEach(([k, v]) => { S.psEdits[k] = Object.fromEntries(Object.entries(v).filter(([kk]) => [...PS_STATS, "hax", "rank"].includes(kk))); });
+            psSaveEdits(); pwPaint(); toast(L("JSON applied", "JSON diterapkan"));
+          } catch (er) { toast(L("That is not valid JSON", "JSON tidak valid")); }
+        }
+      };
+    }
+
+    /* ================= Compare characters ================= */
+    function allFacts(text) {
+      const src = stripCode(text), lines = src.split("\n"), out = [], seen = new Set();
+      const add = (k, v) => {
+        k = mdClean(k).replace(/:$/, "").trim(); v = mdClean(v);
+        if (!k || !v || k.length > 34) return;
+        const key = fold(k).replace(/[^a-z0-9 ]/g, "").trim();
+        if (!key || seen.has(key)) return; seen.add(key); out.push({ key, label: k, value: cutTo(v, 170) });
+      };
+      lines.slice(0, 700).forEach((l) => { const f = factOf(l); if (f) add(f[0], f[1]); });
+      mdTables(src).forEach((tb) => { if (tb.head.length === 2 && tb.rows.length <= 40) tb.rows.forEach((r) => r.length >= 2 && add(r[0], r[1])); });
+      return out;
+    }
+    function radarSvg(items) {
+      const axes = PS_STATS, N = axes.length, R = 110, cx = 150, cy = 140;
+      const pt = (i, v) => { const a = -Math.PI / 2 + (i * 2 * Math.PI) / N; return [cx + Math.cos(a) * R * v, cy + Math.sin(a) * R * v]; };
+      const grid = [0.25, 0.5, 0.75, 1].map((g) => `<polygon points="${axes.map((_, i) => pt(i, g).join(",")).join(" ")}" class="rd-grid"/>`).join("");
+      const spokes = axes.map((k, i) => { const [x, y] = pt(i, 1), [lx, ly] = pt(i, 1.16); return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" class="rd-grid"/><text x="${lx}" y="${ly}" class="rd-lab" text-anchor="middle" dominant-baseline="middle">${esc(L(PS_NAMES[k][0], PS_NAMES[k][1]).replace("Attack Potency", "Attack").replace("Potensi serangan", "Serangan"))}</text>`; }).join("");
+      const polys = items.map((it) => `<polygon points="${axes.map((k, i) => pt(i, it.vals[i] == null ? 0 : Math.max(0.03, it.vals[i])).join(",")).join(" ")}" fill="${it.color}" fill-opacity=".16" stroke="${it.color}" stroke-width="2"/>`).join("");
+      return `<svg class="radar" viewBox="0 0 300 280" role="img" aria-label="${esc(L("Stat comparison", "Perbandingan statistik"))}">${grid}${spokes}${polys}</svg>`;
+    }
+    async function cmpPaint() {
+      const out = $("cmpOut"), sel = S.cmp.sel, token = S.token;
+      if (sel.length < 2) { out.innerHTML = `<div class="state">${esc(L("Pick at least two characters to compare.", "Pilih minimal dua karakter untuk dibandingkan."))}</div>`; return; }
+      out.innerHTML = loaderHtml("cmpProg", L("Reading character files...", "Membaca file karakter..."));
+      await loadTexts(sel);
+      if (token !== S.token) return;
+      const data = sel.map((f, i) => { const text = S.text.get(f) || ""; return { f, i, name: cleanTitle(f), text, facts: allFacts(text), ents: entitiesIn(text, f), ps: psRate(f), ex: excerpt(stripCode(text), 300), color: PAL[i] }; });
+      const cols = data.length;
+      const head = `<tr><th></th>${data.map((d) => `<th><a href="#file=${enc(d.f)}"><span class="av" style="--c:${d.color}">${esc(initials(d.name))}</span>${esc(d.name)}</a></th>`).join("")}</tr>`;
+      const byKey = new Map();
+      data.forEach((d, i) => d.facts.forEach((f, order) => { let r = byKey.get(f.key); if (!r) { r = { label: f.label, vals: Array(cols).fill(null), n: 0, order }; byKey.set(f.key, r); } if (!r.vals[i]) { r.vals[i] = f.value; r.n++; } }));
+      const frows = [...byKey.values()].sort((a, b) => b.n - a.n || a.order - b.order).slice(0, 40);
+      const diffCls = (vals) => (new Set(vals.filter(Boolean).map((v) => fold(v))).size > 1 ? " diff" : "");
+      const hasPs = data.some((d) => d.ps.source);
+      const psRows = hasPs ? [...PS_STATS, "hax"].map((k) => `<tr class="${diffCls(data.map((d) => pwStatCell(k, d.ps)))}"><th>${esc(L(PS_NAMES[k][0], PS_NAMES[k][1]))}</th>${data.map((d) => `<td>${pwStatCell(k, d.ps)}</td>`).join("")}</tr>`).join("") +
+        `<tr><th>${esc(L("Power Rating", "Power Rating"))}</th>${data.map((d) => `<td><b>${d.ps.rating == null ? "—" : d.ps.rating}</b> ${srcBadge(d.ps.source)}</td>`).join("")}</tr>` : "";
+      const common = data.slice(1).reduce((acc, d) => acc.filter((f) => d.ents.includes(f)), data[0].ents);
+      const mention = (a, b) => { const t = b.name; let n = 0, i = -1; while ((i = a.text.indexOf(t, i + 1)) !== -1 && n < 99) n++; return n; };
+      const matrix = `<table class="cmp-matrix"><thead><tr><th>${esc(L("Mentions →", "Menyebut →"))}</th>${data.map((d) => `<th>${esc(d.name)}</th>`).join("")}</tr></thead><tbody>${data.map((a) => `<tr><th>${esc(a.name)}</th>${data.map((b) => `<td>${a === b ? "·" : mention(a, b) || "–"}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+      out.innerHTML = `<div class="cmp-top">${hasPs ? `<div class="cmp-radar">${radarSvg(data.map((d) => ({ color: d.color, vals: PS_STATS.map((k) => (d.ps.rungs[k] === undefined ? null : d.ps.rungs[k] / (LAD[k].length - 1))) })))}
+          <div class="cmp-legend">${data.map((d) => `<span><i style="background:${d.color}"></i>${esc(d.name)}</span>`).join("")}</div></div>` : ""}
+        <div class="cmp-sum">${data.map((d) => `<div class="cmp-s" style="--c:${d.color}"><b>${esc(d.name)}</b><p>${esc(d.ex || "—")}</p></div>`).join("")}</div></div>
+        <div class="table-wrap"><table class="cmp-table"><thead>${head}</thead><tbody>
+          ${psRows ? `<tr class="cmp-sec"><th colspan="${cols + 1}">${esc(L("Powerscale", "Powerscale"))}</th></tr>${psRows}` : ""}
+          <tr class="cmp-sec"><th colspan="${cols + 1}">${esc(L("Profile facts", "Fakta profil"))}</th></tr>
+          ${frows.length ? frows.map((r) => `<tr class="${diffCls(r.vals).trim()}"><th>${esc(r.label)}</th>${r.vals.map((v) => `<td>${v ? esc(v) : "—"}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${cols + 1}" class="hint">${esc(L("No \"Label: value\" lines or two-column tables were found in these articles.", "Tidak ditemukan baris \"Label: nilai\" atau tabel dua kolom di artikel ini."))}</td></tr>`}
+          <tr class="cmp-sec"><th colspan="${cols + 1}">${esc(L("Connections", "Keterkaitan"))}</th></tr>
+          <tr><th>${esc(L("Mentions", "Menyebut"))}</th>${data.map((d) => `<td><div class="hc-chips">${d.ents.slice(0, 8).map((f) => `<a class="hc-chip${common.includes(f) ? " rel" : ""}" href="#file=${enc(f)}">${esc(cleanTitle(f))}</a>`).join("") || "—"}</div></td>`).join("")}</tr>
+          <tr><th>${esc(L("In common", "Kesamaan"))}</th><td colspan="${cols}">${common.length ? `<div class="hc-chips">${common.slice(0, 12).map((f) => `<a class="hc-chip rel" href="#file=${enc(f)}">${esc(cleanTitle(f))}</a>`).join("")}</div>` : "—"}</td></tr>
+        </tbody></table></div>
+        <h3 class="cmp-h">${esc(L("Who mentions whom", "Siapa menyebut siapa"))}</h3><div class="table-wrap">${matrix}</div>
+        ${hasPs ? `<p class="hint">${esc(L("Open the Powerscale tool to simulate a duel between these characters.", "Buka alat Powerscale untuk mensimulasikan duel antar karakter ini."))} <a href="#power=${enc(data[0].name)},${enc(data[1].name)}">${esc(L("Duel", "Duel"))}: ${esc(data[0].name)} vs ${esc(data[1].name)}</a></p>` : ""}`;
+    }
+    async function renderCompare(initial) {
+      const chars = filesIn("Characters");
+      S.cmp.sel = (initial && initial.length ? initial : S.cmp.sel).filter((f) => S.files.includes(f)).slice(0, 4);
+      const chip = (f) => `<button type="button" class="t-chip${S.cmp.sel.includes(f) ? " on" : ""}" data-cmp="${esc(f)}" aria-pressed="${S.cmp.sel.includes(f)}" style="--c:${PAL[Math.max(0, S.cmp.sel.indexOf(f))]}"><span class="av">${esc(initials(cleanTitle(f)))}</span>${esc(cleanTitle(f))}</button>`;
+      const token = toolShell("compare", L("Compare characters", "Bandingkan karakter"), `${toolHead(L("Compare characters", "Bandingkan karakter"), L("Pick two to four characters. Facts, stats and connections line up side by side.", "Pilih dua sampai empat karakter. Fakta, statistik, dan keterkaitan disejajarkan."))}
+        <div class="t-chips cmp-pick" id="cmpPick">${chars.map(chip).join("") || `<span class="hint">${esc(L("No character articles found.", "Artikel karakter tidak ditemukan."))}</span>`}</div><div id="cmpOut"></div>`,
+        railBox(L("Tip", "Tips"), `<p>${esc(L("Rows that differ between characters are highlighted. Stats come from the Powerscale tool.", "Baris yang berbeda antar karakter disorot. Statistik berasal dari alat Powerscale."))}</p>`));
+      S.toolClick = (e) => {
+        const b = e.target.closest("[data-cmp]"); if (!b) return;
+        const f = b.dataset.cmp, at = S.cmp.sel.indexOf(f);
+        if (at >= 0) S.cmp.sel.splice(at, 1); else if (S.cmp.sel.length < 4) S.cmp.sel.push(f); else { toast(L("Up to four characters.", "Maksimal empat karakter.")); return; }
+        $("cmpPick").innerHTML = chars.map(chip).join("");
+        history.replaceState(null, "", S.cmp.sel.length ? "#compare=" + S.cmp.sel.map(enc).join(",") : "#compare");
+        cmpPaint();
+      };
+      await loadWikiData(); if (token !== S.token) return;
+      cmpPaint();
+    }
+
+    /* ================= Gate map ================= */
+    const MAPW = 1000, LAT_TOP = 85, LAT_BOT = -58, MAPH = Math.round((MAPW * (LAT_TOP - LAT_BOT)) / 360);
+    const mx = (lon) => ((lon + 180) / 360) * MAPW, my = (lat) => ((LAT_TOP - lat) / (LAT_TOP - LAT_BOT)) * MAPH;
+    const EXTRA_PLACES = [
+      ["Tokyo", 35.68, 139.69], ["Osaka", 34.69, 135.5], ["Kyoto", 35.01, 135.77], ["Yokohama", 35.44, 139.64], ["Nagoya", 35.18, 136.91], ["Sapporo", 43.06, 141.35], ["Fukuoka", 33.59, 130.4], ["Hiroshima", 34.39, 132.46], ["Nagasaki", 32.75, 129.88], ["Okinawa", 26.21, 127.68], ["Hokkaido", 43.2, 142.9], ["Kyushu", 32.8, 130.7], ["Honshu", 36, 138], ["Shikoku", 33.7, 133.5],
+      ["Seoul", 37.57, 126.98], ["Busan", 35.18, 129.08], ["Incheon", 37.46, 126.71], ["Jeju", 33.5, 126.53], ["Pyongyang", 39.04, 125.76],
+      ["Beijing", 39.9, 116.4], ["Shanghai", 31.23, 121.47], ["Guangzhou", 23.13, 113.26], ["Shenzhen", 22.54, 114.06], ["Hong Kong", 22.32, 114.17], ["Chengdu", 30.57, 104.07], ["Chongqing", 29.56, 106.55], ["Wuhan", 30.59, 114.31], ["Xian", 34.34, 108.94], ["Taipei", 25.03, 121.57], ["Taiwan", 23.7, 121], ["Macau", 22.2, 113.54],
+      ["Singapore", 1.35, 103.82], ["Kuala Lumpur", 3.14, 101.69], ["Bangkok", 13.76, 100.5], ["Hanoi", 21.03, 105.85], ["Ho Chi Minh City", 10.82, 106.63], ["Manila", 14.6, 120.98],
+      ["Jakarta", -6.21, 106.85], ["Surabaya", -7.25, 112.75], ["Bandung", -6.92, 107.61], ["Medan", 3.59, 98.67], ["Semarang", -6.97, 110.42], ["Makassar", -5.15, 119.43], ["Palembang", -2.98, 104.76], ["Denpasar", -8.65, 115.22], ["Bali", -8.34, 115.09], ["Pontianak", -0.03, 109.34], ["Balikpapan", -1.24, 116.83], ["Manado", 1.47, 124.84], ["Yogyakarta", -7.8, 110.36], ["Batam", 1.05, 104.03], ["Banda Aceh", 5.55, 95.32], ["Jayapura", -2.53, 140.72], ["Kalimantan", 0, 114], ["Borneo", 0.96, 114.55], ["Sumatra", -0.59, 101.34], ["Java", -7.5, 110], ["Sulawesi", -1.43, 121.45], ["Papua", -4.27, 138.08], ["Lombok", -8.65, 116.32],
+      ["Mumbai", 19.08, 72.88], ["Delhi", 28.61, 77.21], ["Bangalore", 12.97, 77.59], ["Kolkata", 22.57, 88.36], ["Chennai", 13.08, 80.27], ["Himalaya", 28, 86],
+      ["Dubai", 25.2, 55.27], ["Abu Dhabi", 24.45, 54.38], ["Tehran", 35.69, 51.39], ["Baghdad", 33.31, 44.37], ["Istanbul", 41.01, 28.98], ["Jerusalem", 31.77, 35.21], ["Tel Aviv", 32.08, 34.78], ["Riyadh", 24.71, 46.68],
+      ["Moscow", 55.76, 37.62], ["Saint Petersburg", 59.93, 30.34], ["Vladivostok", 43.12, 131.89], ["Novosibirsk", 55.03, 82.92], ["Siberia", 61, 99],
+      ["London", 51.51, -0.13], ["Paris", 48.86, 2.35], ["Berlin", 52.52, 13.4], ["Rome", 41.9, 12.5], ["Madrid", 40.42, -3.7], ["Amsterdam", 52.37, 4.9], ["Brussels", 50.85, 4.35], ["Vienna", 48.21, 16.37], ["Zurich", 47.38, 8.54], ["Geneva", 46.2, 6.14], ["Stockholm", 59.33, 18.07], ["Oslo", 59.91, 10.75], ["Helsinki", 60.17, 24.94], ["Copenhagen", 55.68, 12.57], ["Warsaw", 52.23, 21.01], ["Prague", 50.08, 14.44], ["Kyiv", 50.45, 30.52], ["Athens", 37.98, 23.73], ["Lisbon", 38.72, -9.14], ["Dublin", 53.35, -6.26], ["Edinburgh", 55.95, -3.19], ["Alps", 46.5, 9.5], ["Mediterranean", 35, 18],
+      ["New York", 40.71, -74.01], ["Los Angeles", 34.05, -118.24], ["San Francisco", 37.77, -122.42], ["Seattle", 47.61, -122.33], ["Chicago", 41.88, -87.63], ["Houston", 29.76, -95.37], ["Miami", 25.76, -80.19], ["Washington", 38.91, -77.04], ["Boston", 42.36, -71.06], ["Las Vegas", 36.17, -115.14], ["Denver", 39.74, -104.99], ["Atlanta", 33.75, -84.39], ["Dallas", 32.78, -96.8], ["Honolulu", 21.31, -157.86], ["Hawaii", 20.8, -156.3], ["Alaska", 64.2, -149.5], ["Toronto", 43.65, -79.38], ["Vancouver", 49.28, -123.12], ["Montreal", 45.5, -73.57], ["Mexico City", 19.43, -99.13], ["Havana", 23.11, -82.37],
+      ["Sao Paulo", -23.55, -46.63], ["Rio de Janeiro", -22.91, -43.17], ["Buenos Aires", -34.6, -58.38], ["Santiago", -33.45, -70.67], ["Lima", -12.05, -77.04], ["Bogota", 4.71, -74.07], ["Amazon", -3.4, -60],
+      ["Cairo", 30.04, 31.24], ["Lagos", 6.52, 3.38], ["Nairobi", -1.29, 36.82], ["Johannesburg", -26.2, 28.05], ["Cape Town", -33.92, 18.42], ["Casablanca", 33.57, -7.59], ["Addis Ababa", 9.03, 38.74], ["Sahara", 23.4, 12],
+      ["Sydney", -33.87, 151.21], ["Melbourne", -37.81, 144.96], ["Perth", -31.95, 115.86], ["Brisbane", -27.47, 153.03], ["Auckland", -36.85, 174.76],
+      ["Pacific Ocean", 0, -160], ["Atlantic Ocean", 0, -30], ["Indian Ocean", -20, 80], ["Arctic", 80, 0], ["Greenland", 72, -40]
+    ];
+    const COUNTRY_ALIASES = [["USA", 39.8, -98.6], ["Britain", 54, -2], ["England", 52.5, -1.5], ["Scotland", 56.5, -4], ["Korea", 36.5, 127.8], ["Vietnam", 16, 107.8], ["Czech", 49.8, 15.5], ["Burma", 21.9, 96], ["Holland", 52.2, 5.3], ["UAE", 24.3, 54.3]];
+    const RANK_COL = { E: "#7f8bb8", D: "#4aa3ff", C: "#3de0ff", B: "#5ee6a8", A: "#ffd166", S: "#ff8a4c", SS: "#ff4f7b", SSS: "#d946ef", F: "#6b7280" };
+    const RANK_ORDER = ["SSS", "SS", "S", "A", "B", "C", "D", "E", "F", ""];
+    const rankColor = (r) => RANK_COL[r] || "#9aa6c8";
+
+    let GEOC;
+    const gnorm = (s) => fold(String(s)).replace(/[^a-z0-9]+/g, " ").trim();
+    function geocoder() {
+      if (GEOC) return GEOC;
+      const city = new Map(), ctry = new Map();
+      const put = (m, name, la, lo) => { const k = gnorm(name); if (k.length >= 3 && !m.has(k)) m.set(k, [la, lo, name]); };
+      EXTRA_PLACES.forEach(([n, la, lo]) => put(city, n, la, lo));
+      GEO.cities.forEach(([n, la, lo]) => put(city, n, la, lo));
+      COUNTRY_ALIASES.forEach(([n, la, lo]) => put(ctry, n, la, lo));
+      GEO.countries.forEach(([n, la, lo, al]) => { put(ctry, n, la, lo); al.forEach((a) => { if (!/^[A-Z]{2,3}$/.test(a)) put(ctry, a, la, lo); }); });
+      const re = (m) => new RegExp("(?<![a-z0-9])(?:" + [...m.keys()].sort((a, b) => b.length - a.length).map(escRe).join("|") + ")(?![a-z0-9])", "g");
+      return (GEOC = { city, ctry, cityRe: re(city), ctryRe: re(ctry) });
+    }
+    function geoFind(text, custom) {
+      const g = geocoder(), s = gnorm(text || ""); if (!s) return null;
+      if (custom) for (const [k, v] of custom) if ((" " + s + " ").includes(" " + k + " ")) return { lat: v[0], lon: v[1], place: v[2], kind: "custom" };
+      g.cityRe.lastIndex = 0; let m = g.cityRe.exec(s);
+      if (m) { const v = g.city.get(m[0]); return { lat: v[0], lon: v[1], place: v[2], kind: "city" }; }
+      g.ctryRe.lastIndex = 0; m = g.ctryRe.exec(s);
+      if (m) { const v = g.ctry.get(m[0]); return { lat: v[0], lon: v[1], place: v[2], kind: "country" }; }
+      return null;
+    }
+    function coordsIn(s) {
+      const m = String(s).match(/(-?\d{1,2}\.\d+)\s*°?\s*([NS])?\s*[,;/ ]\s*(-?\d{1,3}\.\d+)\s*°?\s*([EW])?/i);
+      if (!m) return null;
+      let la = +m[1], lo = +m[3];
+      if (m[2] && /s/i.test(m[2])) la = -Math.abs(la);
+      if (m[4] && /w/i.test(m[4])) lo = -Math.abs(lo);
+      return Math.abs(la) <= 90 && Math.abs(lo) <= 180 ? [la, lo] : null;
+    }
+    const gateRank = (str) => { const m = String(str || "").match(/(?:^|[^A-Za-z])(SSS|SS|S|A|B|C|D|E|F)(?:\+|-?\s?(?:rank|class|grade|tier))?(?![A-Za-z])/); return m ? m[1] : ""; };
+    const gateRankKw = (str) => { const m = String(str || "").match(/\b(SSS|SS|S|A|B|C|D|E|F)[- ]?(?:rank|class|grade)\b/) || String(str || "").match(/(?:rank|class|grade|peringkat|kelas)\s*[:：-]?\s*(SSS|SS|S|A|B|C|D|E|F)\b/i); return m ? m[1].toUpperCase() : ""; };
+    function gateStatus(s) {
+      s = fold(String(s || "")); if (!s) return "";
+      if (/clos|seal|clear|collaps|dead|destroy|tutup|hancur|bersih|musnah/.test(s)) return "closed";
+      if (/unstable|breach|overflow|break|rampage|tidak stabil|bocor/.test(s)) return "unstable";
+      if (/activ|open|stable|aktif|terbuka|stabil|monitor/.test(s)) return "active";
+      if (/unknown|unconfirm|tidak diketahui|belum/.test(s)) return "unknown";
+      return s.slice(0, 14);
+    }
+    const STATUS_TXT = { active: ["Active", "Aktif"], closed: ["Closed", "Tertutup"], unstable: ["Unstable", "Tidak stabil"], unknown: ["Unknown", "Tidak diketahui"], "": ["—", "—"] };
+    const statusName = (s) => (STATUS_TXT[s] ? L(STATUS_TXT[s][0], STATUS_TXT[s][1]) : s);
+
+    function gatesFromTable(tb, file) {
+      const H = tb.head.map((h) => fold(mdClean(h))), col = (re) => H.findIndex((h) => re.test(h));
+      let cName = col(/gate|name|nama|^id$|code|kode|designation/); if (cName < 0) cName = 0;
+      const cLoc = col(/location|lokasi|region|country|negara|city|kota|site|area|wilayah|position|territory|tempat/), cRank = col(/rank|class|grade|tier|level|threat|peringkat|kelas/), cStat = col(/status|state|condition|kondisi/), cLat = col(/^lat/), cLon = col(/^(lon|lng|long)/);
+      return tb.rows.map((r) => {
+        const all = r.map(mdClean), cell = (i) => (i >= 0 && all[i] !== undefined ? all[i] : "");
+        const loc = cLoc >= 0 ? cell(cLoc) : all.filter((_, i) => i !== cName).join(" ");
+        let ll = null;
+        if (cLat >= 0 && cLon >= 0) { const a = parseFloat(cell(cLat)), b = parseFloat(cell(cLon)); if (!isNaN(a) && !isNaN(b)) ll = [a, b]; }
+        if (!ll) ll = coordsIn(all.join(" "));
+        return { name: cell(cName), loc, rank: cRank >= 0 ? gateRank(cell(cRank)) : gateRankKw(all.join(" ")), status: gateStatus(cStat >= 0 ? cell(cStat) : ""), notes: all.filter((c, i) => c && i !== cName && i !== cLoc && i !== cRank && i !== cStat).join(" · "), ll, file, raw: all.join(" | ") };
+      }).filter((g) => g.name && !/^[-—–]+$/.test(g.name));
+    }
+    function gatesFromHeadings(text, file) {
+      const lines = text.replace(/\r\n/g, "\n").split("\n"), out = [];
+      lines.forEach((l, i) => {
+        const m = l.match(/^#{2,4}\s+(.+)$/); if (!m) return;
+        const title = mdClean(m[1]); if (!/gate/i.test(title)) return;
+        const body = []; for (let j = i + 1; j < lines.length && !/^#{1,4}\s/.test(lines[j]) && body.length < 40; j++) body.push(lines[j]);
+        const facts = {}; body.forEach((b) => { const f = factOf(b); if (f) facts[fold(f[0])] = f[1]; });
+        const pick = (re) => { const k = Object.keys(facts).find((x) => re.test(x)); return k ? facts[k] : ""; };
+        const plain = mdClean(body.join(" "));
+        out.push({ name: title.split(/\s[—–-]\s|[:：—–]/)[0].trim() || title, loc: pick(/location|lokasi|region|country|negara|city|kota|site/) || title.replace(/^.*?(?:\s[—–-]\s|[:：—–])\s*/, "") || plain.slice(0, 300),
+          rank: gateRank(pick(/rank|class|grade|tier|peringkat|kelas/)) || gateRankKw(title + " " + plain), status: gateStatus(pick(/status|state|kondisi/)),
+          notes: cutTo(mdClean(body.filter((b) => !factOf(b)).join(" ")), 200), ll: coordsIn(title + " " + plain), file, raw: title + " " + plain.slice(0, 300) });
+      });
+      return out;
+    }
+    function gatesFromBullets(text, file) {
+      return text.split("\n").filter((l) => /^\s*(?:[-*+]|\d+[.)])\s+/.test(l)).map((l) => mdClean(l.replace(/^\s*(?:[-*+]|\d+[.)])\s+/, "")))
+        .filter((l) => l.length > 6 && (/gate/i.test(l) || geoFind(l)))
+        .map((l) => ({ name: l.split(/[—–:(,]/)[0].trim().slice(0, 60) || l.slice(0, 40), loc: l, rank: gateRankKw(l), status: gateStatus(l), notes: l, ll: coordsIn(l), file, raw: l }));
+    }
+    async function buildGates(onProg) {
+      await loadWikiData();
+      const data = S.data.gates || {};
+      const files = S.files.filter((f) => /gate/i.test(cleanTitle(f)) && /(registry|location|list|daftar|catalog)/i.test(cleanTitle(f)));
+      await loadTexts(files, onProg);
+      const custom = new Map(Object.entries(data.places || {}).map(([n, v]) => [gnorm(n), [v[0], v[1], n]]));
+      const recs = [];
+      for (const f of files) {
+        const text = S.text.get(f); if (!text) continue;
+        let got = []; mdTables(text).forEach((tb) => got.push(...gatesFromTable(tb, f)));
+        if (!got.length) got = gatesFromHeadings(text, f);
+        if (!got.length) got = gatesFromBullets(text, f);
+        recs.push(...got);
+      }
+      (Array.isArray(data) ? data : data.gates || []).forEach((m) => recs.push({ name: m.name || "?", loc: m.location || m.place || "", rank: m.rank || "", status: gateStatus(m.status), notes: m.notes || "", ll: typeof m.lat === "number" && typeof m.lon === "number" ? [m.lat, m.lon] : null, file: m.article ? findFile(m.article) || "" : "", raw: "", manual: true }));
+      const seen = new Set(), gates = [], unmapped = [];
+      for (const r of recs) {
+        const key = fold(r.name) + "|" + fold(r.loc); if (seen.has(key)) continue; seen.add(key);
+        let ll = r.ll, hit = null;
+        if (!ll) { hit = geoFind(r.loc, custom) || geoFind(r.name, custom) || geoFind(r.raw, custom); if (hit) ll = [hit.lat, hit.lon]; }
+        if (ll) { r.lat = ll[0]; r.lon = ll[1]; r.acc = r.ll ? "exact" : hit.kind; r.place = hit ? hit.place : ""; r.i = gates.length; gates.push(r); } else unmapped.push(r);
+      }
+      const stack = new Map();   // gates that share a guessed spot are fanned out slightly so they stay clickable
+      gates.forEach((g) => { const k = g.lat.toFixed(1) + "," + g.lon.toFixed(1), n = stack.get(k) || 0; stack.set(k, n + 1); if (n) { const a = n * 2.4, rr = 1.2 + n * 0.6; g.lat += Math.sin(a) * rr * 0.6; g.lon += Math.cos(a) * rr; g.fan = true; } });
+      return { gates, unmapped, files };
+    }
+
+    let LAND;
+    function landPath() {
+      if (LAND) return LAND;
+      const runs = GEO.mask.split(",").map((h) => parseInt(h, 16)), bits = new Uint8Array(GEO.cols * GEO.rows);
+      let p = 0, v = 0; for (const r of runs) { if (v) bits.fill(1, p, p + r); p += r; v ^= 1; }
+      let d = "";
+      for (let j = 0; j < GEO.rows; j++) for (let i = 0; i < GEO.cols; i++) if (bits[j * GEO.cols + i]) d += `M${mx(GEO.lon0 + i * GEO.step).toFixed(1)} ${my(GEO.latTop - j * GEO.step).toFixed(1)}h0`;
+      return (LAND = d);
+    }
+    const mapVisible = () => { const M = S.map, q = fold(M.q.trim()); return M.gates.filter((g) => (!M.ranks.size || M.ranks.has(g.rank)) && (!M.status.size || M.status.has(g.status)) && (!q || fold(g.name + " " + g.loc + " " + g.place).includes(q))); };
+    function mapMarksHtml() {
+      const M = S.map;
+      return mapVisible().map((g) => { const c = rankColor(g.rank), closed = g.status === "closed";
+        return `<g class="gm ${g.status || ""}${M.sel === g.i ? " sel" : ""}" data-g="${g.i}" transform="translate(${mx(g.lon).toFixed(1)} ${my(g.lat).toFixed(1)})"><g class="gk"><circle class="ring" r="11" style="stroke:${c}"/><circle class="hit" r="9"/><circle class="core" r="${closed ? 3.2 : 4.2}" style="fill:${closed ? "none" : c};stroke:${c}"/>${M.sel === g.i ? `<text class="lbl" y="-14" text-anchor="middle">${esc(g.name)}</text>` : ""}<title>${esc(g.name)}${g.rank ? " · " + esc(g.rank) : ""}</title></g></g>`; }).join("");
+    }
+    function mapDetailHtml() {
+      const g = S.map.gates[S.map.sel];
+      if (!g) return `<div class="tl-hint">${esc(L("Click a Gate on the map or in the list.", "Klik sebuah Gate di peta atau di daftar."))}</div>`;
+      const acc = { exact: L("exact coordinates", "koordinat pasti"), city: L("approximate: placed at the city named in the text", "perkiraan: diletakkan di kota yang disebut di teks"), country: L("rough: placed at the middle of the country named in the text", "kasar: diletakkan di tengah negara yang disebut di teks"), custom: L("custom place from gates.json", "tempat kustom dari gates.json") }[g.acc] || "";
+      return `<div class="tl-card" style="--c:${rankColor(g.rank)}"><div class="tl-card-top">${g.rank ? `<span class="badge" style="border-color:${rankColor(g.rank)}">${esc(g.rank)}-Rank</span>` : ""}${g.status ? `<span class="badge">${esc(statusName(g.status))}</span>` : ""}</div>
+        <h3>${esc(g.name)}</h3>${g.loc ? `<p><b>${esc(L("Location", "Lokasi"))}:</b> ${esc(cutTo(g.loc, 160))}</p>` : ""}${g.notes ? `<p>${esc(cutTo(g.notes, 240))}</p>` : ""}
+        <p class="hint">${esc(g.lat.toFixed(2))}°, ${esc(g.lon.toFixed(2))}° · ${esc(acc)}${g.fan ? " · " + esc(L("shifted slightly to avoid overlap", "digeser sedikit agar tidak bertumpuk")) : ""}</p>
+        ${g.file ? `<p class="tl-src">${esc(L("Source", "Sumber"))}: <a href="#file=${enc(g.file)}">${esc(cleanTitle(g.file))}</a></p>` : ""}</div>`;
+    }
+    function mapListHtml() {
+      const vis = mapVisible().slice().sort((a, b) => RANK_ORDER.indexOf(a.rank) - RANK_ORDER.indexOf(b.rank) || a.name.localeCompare(b.name));
+      return vis.map((g) => `<li><button type="button" class="map-item${S.map.sel === g.i ? " sel" : ""}" data-g="${g.i}"><i style="background:${rankColor(g.rank)}"></i><span><b>${esc(g.name)}</b><small>${esc(cutTo(g.place || g.loc, 50))}</small></span>${g.rank ? `<em>${esc(g.rank)}</em>` : ""}</button></li>`).join("") || `<li class="hint">${esc(L("No Gates match the filters.", "Tidak ada Gate yang cocok dengan filter."))}</li>`;
+    }
+    function mapApplyView() {
+      const V = S.map.view, svg = $("mapSvg");
+      svg.setAttribute("viewBox", `${V.x.toFixed(2)} ${V.y.toFixed(2)} ${V.w.toFixed(2)} ${V.h.toFixed(2)}`);
+      svg.style.setProperty("--k", (V.w / MAPW).toFixed(4));
+    }
+    function mapClamp(V) { V.w = Math.min(MAPW, Math.max(MAPW / 40, V.w)); V.h = (V.w * MAPH) / MAPW; V.x = Math.min(MAPW - V.w, Math.max(0, V.x)); V.y = Math.min(MAPH - V.h, Math.max(0, V.y)); }
+    function mapZoomAt(cx, cy, f) {
+      const svg = $("mapSvg"), r = svg.getBoundingClientRect(), V = S.map.view;
+      const rx = (cx - r.left) / r.width, ry = (cy - r.top) / r.height, ux = V.x + rx * V.w, uy = V.y + ry * V.h;
+      const w = Math.min(MAPW, Math.max(MAPW / 40, V.w / f));
+      V.x = ux - rx * w; V.y = uy - ry * ((w * MAPH) / MAPW); V.w = w; mapClamp(V); mapApplyView();
+    }
+    function mapFly(to) {
+      const V = S.map.view, from = { ...V }, t0 = performance.now(), dur = reduceMotion ? 1 : 520;
+      const step = (now) => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        V.x = from.x + (to.x - from.x) * e; V.y = from.y + (to.y - from.y) * e; V.w = from.w + (to.w - from.w) * e; mapClamp(V); mapApplyView(); if (p < 1 && S.activeTool === "map") requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }
+    function mapSelect(i, fly) {
+      const M = S.map; M.sel = i; $("mapMarks").innerHTML = mapMarksHtml(); $("mapDetail").innerHTML = mapDetailHtml(); $("mapList").innerHTML = mapListHtml();
+      const g = M.gates[i]; if (g && fly) { const w = Math.min(M.view.w, MAPW / 5), h = (w * MAPH) / MAPW; mapFly({ x: mx(g.lon) - w / 2, y: my(g.lat) - h / 2, w }); }
+    }
+    function mapRepaint() { $("mapMarks").innerHTML = mapMarksHtml(); $("mapList").innerHTML = mapListHtml(); $("mapCount").textContent = L(`${mapVisible().length} of ${S.map.gates.length} Gates`, `${mapVisible().length} dari ${S.map.gates.length} Gate`); }
+
+    async function renderMap(focus) {
+      const ttl = L("Gate map", "Peta Gate"), desc = L("Gate locations on a dot-matrix world map.", "Lokasi Gate di peta dunia titik-titik.");
+      const token = toolShell("map", ttl, `${toolHead(ttl, desc)}${loaderHtml("mapProg", L("Reading the Gate registry...", "Membaca registri Gate..."))}`, "");
+      const R = await buildGates((a, b) => { const n = $("mapProg"); if (n) n.textContent = L(`Reading registry ${a}/${b}...`, `Membaca registri ${a}/${b}...`); });
+      if (token !== S.token) return;
+      S.map = { gates: R.gates, unmapped: R.unmapped, files: R.files, view: { x: 0, y: 0, w: MAPW, h: MAPH }, sel: null, ranks: new Set(), status: new Set(), q: "" };
+      const M = S.map, ranks = RANK_ORDER.filter((r) => r && M.gates.some((g) => g.rank === r)), stats = ["active", "unstable", "closed", "unknown"].filter((s) => M.gates.some((g) => g.status === s));
+      const grid = []; for (let lo = -150; lo <= 180; lo += 30) grid.push(`M${mx(lo)} 0V${MAPH}`); for (let la = 60; la >= -30; la -= 30) grid.push(`M0 ${my(la)}H${MAPW}`);
+      const diag = `<details class="diag"${!M.gates.length ? " open" : ""}><summary>${esc(L("How the data is read", "Cara data dibaca"))}</summary>
+        <p>${esc(L(`Registry file: ${R.files.length ? R.files.map(cleanTitle).join(", ") : "none found (a file with \"Gate\" and \"Registry\" or \"Location\" in its name)"}. Gates found: ${M.gates.length + M.unmapped.length}, placed on the map: ${M.gates.length}, without a location: ${M.unmapped.length}.`,
+          `File registri: ${R.files.length ? R.files.map(cleanTitle).join(", ") : "tidak ditemukan (file dengan kata \"Gate\" dan \"Registry\" atau \"Location\" di namanya)"}. Gate ditemukan: ${M.gates.length + M.unmapped.length}, tampil di peta: ${M.gates.length}, tanpa lokasi: ${M.unmapped.length}.`))}</p>
+        <p>${esc(L("Locations are matched to real countries and cities in the text. For invented places, or to fix a position, add them to wiki-data/gates.json (\"places\": {\"Name\": [lat, lon]}, or a full \"gates\" list).", "Lokasi dicocokkan dengan nama negara dan kota nyata di teks. Untuk tempat fiktif, atau memperbaiki posisi, tambahkan ke wiki-data/gates.json (\"places\": {\"Nama\": [lat, lon]}, atau daftar \"gates\" lengkap)."))}</p>
+        ${M.unmapped.length ? `<p><b>${esc(L("Without a location", "Tanpa lokasi"))}:</b> ${M.unmapped.slice(0, 12).map((g) => esc(g.name + (g.loc ? ` (${cutTo(g.loc, 30)})` : ""))).join("; ")}${M.unmapped.length > 12 ? "…" : ""}</p>` : ""}</details>`;
+      setView(`${toolHead(ttl, desc)}
+        <div class="map-controls"><input id="mapSearch" class="t-input" type="search" placeholder="${esc(L("Search Gates or places", "Cari Gate atau tempat"))}" aria-label="${esc(L("Search Gates", "Cari Gate"))}">
+          <div class="t-chips">${ranks.map((r) => `<button type="button" class="t-chip" data-map-rank="${r}" aria-pressed="false" style="--c:${rankColor(r)}"><i></i>${r}</button>`).join("")}${stats.map((s) => `<button type="button" class="t-chip" data-map-status="${s}" aria-pressed="false"><i></i>${esc(statusName(s))}</button>`).join("")}</div>
+          <div class="t-actions"><button type="button" class="btn small" data-map-zoom="1.6" aria-label="Zoom in">+</button><button type="button" class="btn small" data-map-zoom="0.62" aria-label="Zoom out">&minus;</button><button type="button" class="btn small" data-map-reset>${esc(L("Reset view", "Atur ulang"))}</button></div><span class="t-count" id="mapCount"></span></div>
+        <div class="map-layout"><div class="map-box"><svg id="mapSvg" viewBox="0 0 ${MAPW} ${MAPH}" role="img" aria-label="${esc(ttl)}"><path class="m-grid" d="${grid.join("")}"/><path class="m-land" d="${landPath()}"/><g id="mapMarks"></g></svg></div>
+          <aside class="map-side"><div id="mapDetail"></div><ul class="map-list" id="mapList"></ul></aside></div>${diag}`);
+      rail.innerHTML = railBox(L("Legend", "Legenda"), ranks.map((r) => `<p><span class="lg-dot" style="--c:${rankColor(r)}"></span>${r}-Rank</p>`).join("") + `<p class="hint">${esc(L("Solid dot: active. Hollow: closed. Fast pulse: unstable. Scroll to zoom, drag to pan.", "Titik penuh: aktif. Berongga: tertutup. Berdenyut cepat: tidak stabil. Scroll untuk zoom, geser untuk menggulir."))}</p>`);
+      const svg = $("mapSvg");
+      mapApplyView(); mapRepaint(); $("mapDetail").innerHTML = mapDetailHtml();
+      svg.addEventListener("wheel", (e) => { e.preventDefault(); mapZoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.25 : 0.8); }, { passive: false });
+      let drag = null, moved = false;
+      svg.addEventListener("pointerdown", (e) => { if (e.button !== 0) return; drag = { x: e.clientX, y: e.clientY, vx: M.view.x, vy: M.view.y }; moved = false; svg.classList.add("drag"); });
+      window.addEventListener("pointermove", S.mapMove = (e) => { if (!drag) return; const r = svg.getBoundingClientRect(), dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 4) moved = true; M.view.x = drag.vx - (dx / r.width) * M.view.w; M.view.y = drag.vy - (dy / r.height) * M.view.h; mapClamp(M.view); mapApplyView(); });
+      window.addEventListener("pointerup", S.mapUp = () => { drag = null; svg.classList.remove("drag"); });
+      S.toolCleanup = () => { window.removeEventListener("pointermove", S.mapMove); window.removeEventListener("pointerup", S.mapUp); };
+      $("mapSearch").addEventListener("input", (e) => { M.q = e.target.value; mapRepaint(); });
+      S.toolClick = (e) => {
+        const b = e.target.closest("[data-g],[data-map-rank],[data-map-status],[data-map-zoom],[data-map-reset]");
+        if (!b || (moved && b.closest("svg"))) { moved = false; return; }
+        if (b.dataset.g !== undefined) mapSelect(+b.dataset.g, true);
+        else if (b.dataset.mapRank || b.dataset.mapStatus) { const set = b.dataset.mapRank ? M.ranks : M.status, v = b.dataset.mapRank || b.dataset.mapStatus; if (set.has(v)) set.delete(v); else set.add(v); b.setAttribute("aria-pressed", String(set.has(v))); b.classList.toggle("on", set.has(v)); mapRepaint(); }
+        else if (b.dataset.mapZoom) { const r = svg.getBoundingClientRect(); mapZoomAt(r.left + r.width / 2, r.top + r.height / 2, +b.dataset.mapZoom); }
+        else if (b.hasAttribute("data-map-reset")) mapFly({ x: 0, y: 0, w: MAPW });
+      };
+      if (focus) { const g = M.gates.find((x) => fold(x.name) === fold(focus)); if (g) mapSelect(g.i, true); }
+    }
+
+    /* ================= Reading paths ================= */
+    const DEFAULT_PATHS = [
+      { id: "start", en: "Start here: the post-Zero world", idn: "Mulai dari sini: dunia pasca-Zero", dEn: "The big picture first: how the world works, its vocabulary and its history.", dId: "Gambaran besar dulu: cara dunia ini bekerja, istilahnya, dan sejarahnya.",
+        steps: ["World Setting", "Terminology", "Timeline Chronology Codex", "Terra Origin Universe Codex", "The Multiverse Theory Index", "Dead Zones Codex", "Demographics and Census", "Refugees Races", "Gate Ecology & Monster Bestiary", "Gate Early Warning System", "Major Gates Location Registry"] },
+      { id: "power", en: "Who holds the power", idn: "Siapa yang memegang kuasa", dEn: "Governments, corporations, guilds and the organizations that run the world.", dId: "Pemerintah, korporasi, guild, dan organisasi yang menjalankan dunia.",
+        steps: ["Factions of the Post-Zero World", "Major Entities & International Level Groups Appendix", "Guilds of the Post-Zero World", "GSC National Branches", "GSC Special Military Forces", "Interworld Resource Development Authority", "Economy & Trade Codex", "Chaebol Group", "Tachibana Conglomerate Group", "Mizuno Group", "Otoboshi Group", "NemTex USA", "Rhodes Island Pharmaceuticals", "Arcadia Foundation", "The House"] },
+      { id: "hunters", en: "The Hunter world", idn: "Dunia para Hunter", dEn: "How Hunters are ranked, organized and deployed.", dId: "Bagaimana para Hunter diperingkat, diorganisasi, dan dikerahkan.",
+        steps: ["Hunter Classification Codex", "S-Rank Hunters Registry", "IHA Structure & Role", "IHA Elite Field Units", "IHRI Codex", "IFM Codex", "DAIRA Codex"] },
+      { id: "science", en: "Science and technology", idn: "Sains dan teknologi", dEn: "The science, technology and hardware behind the setting.", dId: "Sains, teknologi, dan perangkat keras di balik dunia ini.",
+        steps: ["Post-Zero Extended Periodic Table", "Chemistry Minerals and Elements Codex", "Astronomy Data", "Civilian Magi-Tech & Infrastructure Codex", "Military Data", "Vehicle", "Earth-Available Vessels", "Mars Habitable Complex Proposal"] },
+      { id: "people", en: "Meet the characters", idn: "Mengenal para karakter", dEn: "The people behind the stories.", dId: "Orang-orang di balik cerita.",
+        steps: ["S-Rank Hunters Registry", "Yukino Mika", "Yuna Takahashi", "Yuri Takahashi", "Tachibana Mirei", "Tamara Mizuki", "Lónghuá Qíxiào", "Sorasaki Hina", "Suzuran (Lisa)", "Yuri's Corporation"] }
+    ];
+    const byTitle = (name) => { const n = fold(String(name)); return S.files.find((f) => fold(cleanTitle(f)) === n) || ""; };
+    function allPaths() {
+      const extra = (S.data.paths && (Array.isArray(S.data.paths) ? S.data.paths : S.data.paths.paths)) || [], map = new Map(DEFAULT_PATHS.map((p) => [p.id, p]));
+      extra.forEach((p) => { if (p && p.id && Array.isArray(p.steps)) map.set(p.id, { id: p.id, en: p.title || p.id, idn: p.titleId || p.title || p.id, dEn: p.description || "", dId: p.descriptionId || p.description || "", steps: p.steps }); });
+      return [...map.values()].map((p) => ({ ...p, files: p.steps.map((s) => { const o = typeof s === "string" ? { file: s } : s; return { file: byTitle(o.file) || findFile(o.file) || "", note: (S.lang === "id" ? o.noteId || o.note : o.note) || "" }; }).filter((s) => s.file) })).filter((p) => p.files.length);
+    }
+    const pathDone = (p) => p.files.filter((s) => S.visited.has(s.file)).length;
+    function markVisited(f) { if (!f || S.visited.has(f)) return; S.visited.add(f); lsWrite("pz:visited", JSON.stringify([...S.visited])); }
+    function pathBar(file) {
+      if (!S.activePath) return "";
+      const p = allPaths().find((x) => x.id === S.activePath); if (!p) return "";
+      const i = p.files.findIndex((s) => s.file === file); if (i < 0) return "";
+      const prev = p.files[i - 1], next = p.files[i + 1];
+      return `<div class="path-bar"><span class="path-t"><b>${esc(L(p.en, p.idn))}</b> · ${esc(L(`step ${i + 1} of ${p.files.length}`, `langkah ${i + 1} dari ${p.files.length}`))}</span><span class="path-prog"><i style="width:${Math.round(((i + 1) / p.files.length) * 100)}%"></i></span>
+        <span class="path-nav">${prev ? `<a class="btn small" href="#file=${enc(prev.file)}">&larr; ${esc(cutTo(cleanTitle(prev.file), 28))}</a>` : ""}${next ? `<a class="btn small primary" href="#file=${enc(next.file)}">${esc(cutTo(cleanTitle(next.file), 28))} &rarr;</a>` : `<a class="btn small primary" href="#path=${enc(p.id)}">${esc(L("Finish", "Selesai"))}</a>`}<a class="btn small" href="#paths" aria-label="${esc(L("Leave path", "Keluar jalur"))}">&times;</a></span></div>`;
+    }
+    async function renderPaths() {
+      const ttl = L("Reading paths", "Jalur baca"), desc = L("Guided reading orders for newcomers.", "Urutan baca terpandu untuk pembaca baru.");
+      const token = toolShell("paths", ttl, `${toolHead(ttl, desc)}${loaderHtml("ptProg", "...")}`, "");
+      await loadWikiData(); if (token !== S.token) return;
+      S.activePath = ""; sessionStorage.removeItem("pz:activePath");
+      const ps = allPaths();
+      setView(`${toolHead(ttl, desc)}<div class="tool-grid">${ps.map((p) => { const d = pathDone(p), pct = Math.round((d / p.files.length) * 100), next = p.files.find((s) => !S.visited.has(s.file)) || p.files[0];
+        return `<article class="tool-card glow path-card"><span class="ring" style="--p:${pct}">${pct}%</span><b>${esc(L(p.en, p.idn))}</b><span>${esc(L(p.dEn, p.dId))}</span>
+          <small>${esc(L(`${d} of ${p.files.length} read`, `${d} dari ${p.files.length} dibaca`))}</small>
+          <span class="path-actions"><a class="btn small primary" data-path-step="${esc(p.id)}" href="#file=${enc(next.file)}">${esc(d === 0 ? L("Start", "Mulai") : d >= p.files.length ? L("Read again", "Baca lagi") : L("Continue", "Lanjutkan"))}</a><a class="btn small" href="#path=${enc(p.id)}">${esc(L("Details", "Rincian"))}</a></span></article>`; }).join("")}</div>`);
+      rail.innerHTML = railBox(L("About paths", "Tentang jalur"), `<p>${esc(L("Reading progress is kept in this browser. Missing articles are skipped. You can add or change paths in wiki-data/paths.json.", "Progres membaca disimpan di browser ini. Artikel yang tidak ada dilewati. Kamu bisa menambah atau mengubah jalur di wiki-data/paths.json."))}</p>`);
+      S.toolClick = (e) => { const a = e.target.closest("[data-path-step]"); if (a) { S.activePath = a.dataset.pathStep; sessionStorage.setItem("pz:activePath", S.activePath); } };
+    }
+    async function renderPath(id) {
+      const token = toolShell("paths", L("Reading paths", "Jalur baca"), loaderHtml("ptProg", "..."), "");
+      await loadWikiData(); if (token !== S.token) return;
+      const p = allPaths().find((x) => x.id === id);
+      if (!p) { setView(`<div class="state"><h2>${esc(L("Path not found", "Jalur tidak ditemukan"))}</h2><a class="btn" href="#paths">${esc(L("All paths", "Semua jalur"))}</a></div>`); return; }
+      const d = pathDone(p), pct = Math.round((d / p.files.length) * 100);
+      setView(`${toolHead(L(p.en, p.idn), L(p.dEn, p.dId))}
+        <div class="path-head"><span class="ring" style="--p:${pct}">${pct}%</span><div><b>${esc(L(`${d} of ${p.files.length} articles read`, `${d} dari ${p.files.length} artikel dibaca`))}</b><p class="hint" id="ptTime"></p></div>
+          <button type="button" class="btn small" data-path-reset>${esc(L("Mark all unread", "Tandai belum dibaca"))}</button></div>
+        <ol class="path-steps">${p.files.map((s, i) => `<li class="${S.visited.has(s.file) ? "seen" : ""}"><span class="path-n">${S.visited.has(s.file) ? "&#10003;" : i + 1}</span><a href="#file=${enc(s.file)}" data-path-step="${esc(p.id)}"><b>${esc(cleanTitle(s.file))}</b></a><span class="cat">${esc(catName(categorize(s.file)))}</span><small data-min="${esc(s.file)}"></small>${s.note ? `<p>${esc(s.note)}</p>` : ""}</li>`).join("")}</ol>`);
+      rail.innerHTML = railBox(L("Path", "Jalur"), `<p><a href="#paths">&larr; ${esc(L("All paths", "Semua jalur"))}</a></p>`);
+      S.toolClick = (e) => {
+        const a = e.target.closest("[data-path-step]"); if (a) { S.activePath = a.dataset.pathStep; sessionStorage.setItem("pz:activePath", S.activePath); return; }
+        if (e.target.closest("[data-path-reset]")) { p.files.forEach((s) => S.visited.delete(s.file)); lsWrite("pz:visited", JSON.stringify([...S.visited])); renderPath(id); }
+      };
+      loadTexts(p.files.map((s) => s.file)).then(() => {
+        if (token !== S.token) return;
+        let total = 0;
+        main.querySelectorAll("[data-min]").forEach((el) => { const tx = S.text.get(el.dataset.min); if (!tx) return; const m = Math.max(1, Math.round((tx.trim().match(/\S+/g) || []).length / 200)); total += m; el.textContent = L(`${m} min`, `${m} menit`); });
+        const n = $("ptTime"); if (n) n.textContent = L(`About ${total} minutes in total`, `Sekitar ${total} menit seluruhnya`);
+      });
+    }
+
+    function loadToolState() {
+      try { S.visited = new Set(JSON.parse(lsRead("pz:visited") || "[]")); } catch (e) { S.visited = new Set(); }
+      try { S.psEdits = JSON.parse(lsRead("pz:ps-edits") || "{}") || {}; } catch (e) { S.psEdits = {}; }
+      try { S.activePath = sessionStorage.getItem("pz:activePath") || ""; } catch (e) { S.activePath = ""; }
+    }
+
     /* ================= Boot ================= */
     async function init() {
+      loadToolState();
       applyStatic();
       buildNav();
       bind();
       initHoverCard();
+      main.addEventListener("click", (e) => { if (S.toolClick) S.toolClick(e); });
       S.files = (await loadFileList()).filter((f) => !EXCLUDE.has(f));
       buildIndexMaps();
       await loadManifest();
       route();
       startIndexing();
+      loadWikiData();
     }
     init();
   })();
